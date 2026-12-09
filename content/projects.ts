@@ -4,17 +4,21 @@ import type { Project } from "./types";
  * Your work, in the order the playhead plays it.
  * Each entry becomes one clip on its track. See HOW-TO-ADD-WORK.md.
  *
- * Everything below is a placeholder (sample: true). Replace these with real
- * work before you publish the site.
+ * Entries with `sample: true` are placeholders. Replace them with real work
+ * before you publish the site.
  */
 export const PROJECTS: Project[] = [
   {
-    id: "sample-reel",
-    title: "Sample reel",
+    id: "wiper-story",
+    title: "The wiper patent",
     track: "animation",
-    description: "A 15-second cartoon that introduces a shop's new product.",
-    media: { type: "images", srcs: ["/work/samples/animation-1.svg"] },
-    sample: true,
+    description:
+      "An animated history short about the woman who patented the windshield wiper before cars caught on.",
+    media: {
+      type: "video",
+      src: "/work/animation/wiper-story.mp4",
+      poster: "/work/animation/wiper-story.jpg",
+    },
   },
   {
     id: "sample-website",
@@ -48,12 +52,15 @@ export const PROJECTS: Project[] = [
     sample: true,
   },
   {
-    id: "sample-mascot",
-    title: "Sample mascot intro",
+    id: "tomato-pill",
+    title: "The tomato pill craze",
     track: "animation",
-    description: "A brand mascot waving hello, made for the start of every video.",
-    media: { type: "images", srcs: ["/work/samples/animation-2.svg"] },
-    sample: true,
+    description: "An animated history short about the 1800s tomato cure sold as medicine.",
+    media: {
+      type: "video",
+      src: "/work/animation/tomato-pill.mp4",
+      poster: "/work/animation/tomato-pill.jpg",
+    },
   },
   {
     id: "sample-poster",
