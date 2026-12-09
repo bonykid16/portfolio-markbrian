@@ -32,3 +32,15 @@ test("seek, toggle and pause", () => {
   act(() => result.current.pause());
   expect(result.current.playing).toBe(false);
 });
+
+test("does not advance while inactive (hero scrolled out of view)", () => {
+  const { result, rerender } = renderHook(({ active }) => usePlayhead(48, true, active), {
+    initialProps: { active: false },
+  });
+  act(() => vi.advanceTimersByTime(1000));
+  expect(result.current.time).toBe(0);
+  expect(result.current.playing).toBe(true);
+  rerender({ active: true });
+  act(() => vi.advanceTimersByTime(1000));
+  expect(result.current.time).toBeGreaterThan(0.8);
+});

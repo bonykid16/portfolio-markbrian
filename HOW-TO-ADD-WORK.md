@@ -141,6 +141,18 @@ Mga larawan: JPG o WebP, hindi lalaki sa mga 1600px ang haba.
 
 Huwag ibahagi ang `.env.local` kahit kanino. Hindi ito kasama sa ia-upload sa GitHub.
 
+Kapag walang key, may lalabas na babala tuwing `npm run build`. Huwag i-publish hangga't may babalang iyon.
+
+### Backup na contact link
+
+Kung hindi maipadala ang form (halimbawa, may problema ang Web3Forms), puwedeng magpakita ang site ng ibang paraan para makontak ka. Sa `content\site.ts`, hanapin ang `fallback` at punan ito:
+
+```ts
+fallback: { label: "Message me on Facebook", href: "https://facebook.com/pangalan-ng-page-mo" },
+```
+
+Puwede ring email: `href: "mailto:ikaw@example.com"`. Kapag walang laman ang `href`, hindi ito lalabas.
+
 ---
 
 ## 5. Unang pag-publish online (isang beses lang)

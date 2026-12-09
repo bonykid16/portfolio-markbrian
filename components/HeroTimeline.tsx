@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Monitor } from "@/components/Monitor";
 import { Timeline } from "@/components/Timeline";
 import { PROJECTS } from "@/content/projects";
@@ -13,7 +13,17 @@ import { clipAt, formatTimecode, layoutClips, type Clip } from "@/lib/timeline";
 export function HeroTimeline({ projects = PROJECTS }: { projects?: Project[] }) {
   const reducedMotion = usePrefersReducedMotion();
   const { clips, total } = useMemo(() => layoutClips(projects), [projects]);
-  const { time, playing, seek, toggle, pause } = usePlayhead(total, true);
+  const section = useRef<HTMLElement>(null);
+  // Stop the frame loop while the hero is off-screen, so the rest of the page stays light.
+  const [onScreen, setOnScreen] = useState(true);
+  useEffect(() => {
+    const el = section.current;
+    if (!el || typeof IntersectionObserver === "undefined") return;
+    const io = new IntersectionObserver(([entry]) => setOnScreen(entry.isIntersecting));
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+  const { time, playing, seek, toggle, pause } = usePlayhead(total, true, onScreen);
   // A clip the visitor picked keeps playing its own media while the playhead is paused.
   const [picked, setPicked] = useState(false);
 
@@ -36,7 +46,7 @@ export function HeroTimeline({ projects = PROJECTS }: { projects?: Project[] }) 
   };
 
   return (
-    <section id="work" aria-labelledby="hero-heading" className="mx-auto max-w-6xl px-5 pt-8 md:px-8 md:pt-14">
+    <section ref={section} id="work" aria-labelledby="hero-heading" className="mx-auto max-w-6xl px-5 pt-8 md:px-8 md:pt-14">
       <div className="grid gap-10 md:grid-cols-[1.3fr_0.7fr] md:items-end md:gap-12">
         <div className="max-w-2xl">
           <h1

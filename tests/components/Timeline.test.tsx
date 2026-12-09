@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { Timeline } from "@/components/Timeline";
 import type { Project, TrackId } from "@/content/types";
@@ -107,4 +107,26 @@ test("ruler has no label at the very end (it would overflow the timeline)", () =
   render(<Timeline {...makeProps(eight)} />);
   expect(screen.getByText("00:36")).toBeInTheDocument();
   expect(screen.queryByText("00:48")).toBeNull();
+});
+
+test("stops following the playhead once the visitor scrolls the timeline", () => {
+  const eight = Array.from({ length: 8 }, (_, i) => p(`c${i}`, "web", `Clip ${i}`));
+  const base = { ...makeProps(eight), playing: true };
+  const { rerender } = render(<Timeline {...base} time={0} />);
+  const scroller = screen.getByRole("group", { name: "Project timeline" }).firstElementChild as HTMLDivElement;
+  Object.defineProperty(scroller, "scrollWidth", { configurable: true, value: 1036 });
+  Object.defineProperty(scroller, "clientWidth", { configurable: true, value: 300 });
+
+  rerender(<Timeline {...base} time={30} />);
+  expect(scroller.scrollLeft).toBeGreaterThan(0);
+
+  fireEvent.pointerDown(scroller);
+  scroller.scrollLeft = 0;
+  rerender(<Timeline {...base} time={40} />);
+  expect(scroller.scrollLeft).toBe(0);
+
+  // Pressing Play again resumes following.
+  rerender(<Timeline {...base} time={40} playing={false} />);
+  rerender(<Timeline {...base} time={41} playing={true} />);
+  expect(scroller.scrollLeft).toBeGreaterThan(0);
 });

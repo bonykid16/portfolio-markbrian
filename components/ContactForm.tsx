@@ -27,7 +27,15 @@ const FIELD_ORDER: Field[] = ["name", "email", "message"];
 const inputClass =
   "mt-1.5 w-full rounded-[4px] border border-line bg-panel px-3 py-2.5 text-[15px] text-ink placeholder:text-muted/70 aria-[invalid=true]:border-error";
 
-export function ContactForm({ submit = submitContact }: { submit?: typeof submitContact }) {
+type Fallback = { label: string; href: string };
+
+export function ContactForm({
+  submit = submitContact,
+  fallback = SITE.contact.fallback,
+}: {
+  submit?: typeof submitContact;
+  fallback?: Fallback;
+}) {
   const [values, setValues] = useState<ContactInput>(EMPTY);
   const [errors, setErrors] = useState<ContactErrors>({});
   const [status, setStatus] = useState<Status>("idle");
@@ -183,7 +191,19 @@ export function ContactForm({ submit = submitContact }: { submit?: typeof submit
           </button>
           <p aria-live="polite" className="text-sm">
             {status === "sent" && SITE.contact.success}
-            {status === "error" && <span className="text-error">{SITE.contact.error}</span>}
+            {status === "error" && (
+              <span className="text-error">
+                {SITE.contact.error}
+                {fallback.href && (
+                  <>
+                    {" "}
+                    <a href={fallback.href} className="font-medium underline underline-offset-2">
+                      {fallback.label}
+                    </a>
+                  </>
+                )}
+              </span>
+            )}
           </p>
         </div>
       </form>

@@ -31,17 +31,27 @@ export function Timeline({
   onToggle,
 }: TimelineProps) {
   const scroller = useRef<HTMLDivElement>(null);
+  // Follow the playhead until the visitor scrolls or touches the timeline; pressing Play resumes.
+  const follow = useRef(true);
+
+  useEffect(() => {
+    if (playing) follow.current = true;
+  }, [playing]);
 
   // While playing, keep the playhead in view when the timeline is wider than the screen.
   useEffect(() => {
     const el = scroller.current;
-    if (!el || !playing || total <= 0 || el.scrollWidth <= el.clientWidth) return;
+    if (!el || !playing || !follow.current || total <= 0 || el.scrollWidth <= el.clientWidth) return;
     const laneWidth = el.scrollWidth - LABEL_WIDTH;
     const x = LABEL_WIDTH + (time / total) * laneWidth;
     const left = el.scrollLeft + LABEL_WIDTH;
     const right = el.scrollLeft + el.clientWidth - 24;
     if (x < left || x > right) el.scrollLeft = x - LABEL_WIDTH - 24;
   }, [time, total, playing]);
+
+  const stopFollowing = () => {
+    follow.current = false;
+  };
 
   const onKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
     if (e.key === " " && e.target === e.currentTarget) {
@@ -61,7 +71,14 @@ export function Timeline({
       onKeyDown={onKeyDown}
       className="rounded-[4px] border border-line bg-panel"
     >
-      <div ref={scroller} className="overflow-x-auto">
+      <div
+        ref={scroller}
+        className="overflow-x-auto"
+        onPointerDown={stopFollowing}
+        onWheel={stopFollowing}
+        onTouchStart={stopFollowing}
+        onFocus={stopFollowing}
+      >
         <div
           role="table"
           aria-label="Projects by service"

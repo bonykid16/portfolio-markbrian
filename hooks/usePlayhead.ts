@@ -11,13 +11,16 @@ export type Playhead = {
   pause(): void;
 };
 
-/** A looping playhead driven by requestAnimationFrame. */
-export function usePlayhead(total: number, startPlaying: boolean): Playhead {
+/**
+ * A looping playhead driven by requestAnimationFrame.
+ * `active` false (e.g. the hero is off-screen) stops the frame loop without changing `playing`.
+ */
+export function usePlayhead(total: number, startPlaying: boolean, active = true): Playhead {
   const [time, setTime] = useState(0);
   const [playing, setPlaying] = useState(startPlaying);
 
   useEffect(() => {
-    if (!playing || total <= 0) return;
+    if (!playing || !active || total <= 0) return;
     let frame = 0;
     let last: number | null = null;
     const tick = (ts: number) => {
@@ -30,7 +33,7 @@ export function usePlayhead(total: number, startPlaying: boolean): Playhead {
     };
     frame = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(frame);
-  }, [playing, total]);
+  }, [playing, active, total]);
 
   const seek = useCallback(
     (t: number) => setTime(total > 0 ? Math.min(Math.max(t, 0), total - 0.001) : 0),

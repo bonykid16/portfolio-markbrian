@@ -65,3 +65,14 @@ test("error text uses the accessible error color, not the playhead red", async (
   await userEvent.click(screen.getByRole("button", { name: "Send message" }));
   expect(screen.getByText("Enter your name.")).toHaveClass("text-error");
 });
+
+test("a failed send offers another way to reach me when one is set", async () => {
+  const submit = vi.fn().mockResolvedValue({ ok: false });
+  render(<ContactForm submit={submit} fallback={{ label: "Message me on Facebook", href: "https://facebook.com/example" }} />);
+  await fillValid();
+  await userEvent.click(screen.getByRole("button", { name: "Send message" }));
+  expect(await screen.findByRole("link", { name: "Message me on Facebook" })).toHaveAttribute(
+    "href",
+    "https://facebook.com/example",
+  );
+});
