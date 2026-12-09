@@ -25,7 +25,7 @@ const EMPTY: ContactInput = {
 const FIELD_ORDER: Field[] = ["name", "email", "message"];
 
 const inputClass =
-  "mt-1.5 w-full rounded-[4px] border border-line bg-panel px-3 py-2.5 text-[15px] text-ink placeholder:text-muted/70 aria-[invalid=true]:border-playhead";
+  "mt-1.5 w-full rounded-[4px] border border-line bg-panel px-3 py-2.5 text-[15px] text-ink placeholder:text-muted/70 aria-[invalid=true]:border-error";
 
 export function ContactForm({ submit = submitContact }: { submit?: typeof submitContact }) {
   const [values, setValues] = useState<ContactInput>(EMPTY);
@@ -183,7 +183,7 @@ export function ContactForm({ submit = submitContact }: { submit?: typeof submit
           </button>
           <p aria-live="polite" className="text-sm">
             {status === "sent" && SITE.contact.success}
-            {status === "error" && <span className="text-playhead">{SITE.contact.error}</span>}
+            {status === "error" && <span className="text-error">{SITE.contact.error}</span>}
           </p>
         </div>
       </form>
@@ -194,7 +194,7 @@ export function ContactForm({ submit = submitContact }: { submit?: typeof submit
 function ErrorText({ field, message }: { field: Field; message?: string }) {
   if (!message) return null;
   return (
-    <p id={`${field}-error`} className="mt-1 text-sm text-playhead">
+    <p id={`${field}-error`} className="mt-1 text-sm text-error">
       {message}
     </p>
   );

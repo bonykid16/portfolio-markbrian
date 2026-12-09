@@ -101,3 +101,10 @@ test("active clip is marked", () => {
   );
   expect(screen.getByRole("button", { name: /Sample reel/ })).not.toHaveAttribute("aria-current");
 });
+
+test("ruler has no label at the very end (it would overflow the timeline)", () => {
+  const eight = Array.from({ length: 8 }, (_, i) => p(`c${i}`, "web", `Clip ${i}`));
+  render(<Timeline {...makeProps(eight)} />);
+  expect(screen.getByText("00:36")).toBeInTheDocument();
+  expect(screen.queryByText("00:48")).toBeNull();
+});

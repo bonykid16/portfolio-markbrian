@@ -51,7 +51,7 @@ export function Timeline({
   };
 
   const ticks: number[] = [];
-  for (let t = 0; t <= total; t += TICK_EVERY) ticks.push(t);
+  for (let t = 0; t < total; t += TICK_EVERY) ticks.push(t);
 
   return (
     <div
@@ -81,7 +81,7 @@ export function Timeline({
                 {playing ? "Pause" : "Play"}
               </button>
             </div>
-            <div className="relative h-full flex-1 text-[10px] text-[#7a7974]" aria-hidden="true">
+            <div className="relative h-full flex-1 text-[10px] text-muted" aria-hidden="true">
               {ticks.map((t) => (
                 <span
                   key={t}

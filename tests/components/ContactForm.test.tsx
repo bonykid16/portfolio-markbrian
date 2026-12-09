@@ -59,3 +59,9 @@ test("double click sends once", async () => {
   resolve({ ok: true });
   expect(await screen.findByText("Message sent. I'll reply within 1–2 days.")).toBeInTheDocument();
 });
+
+test("error text uses the accessible error color, not the playhead red", async () => {
+  render(<ContactForm submit={vi.fn()} />);
+  await userEvent.click(screen.getByRole("button", { name: "Send message" }));
+  expect(screen.getByText("Enter your name.")).toHaveClass("text-error");
+});
