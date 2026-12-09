@@ -39,3 +39,9 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# brainstorm mockups and plan workspaces
+.superpowers/
+
+# keep the example env file
+!.env.example
