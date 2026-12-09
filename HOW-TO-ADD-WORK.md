@@ -1,0 +1,194 @@
+# Gabay: paano magdagdag ng gawa at i-publish ang site
+
+Para ito sa iyo, Mark. Sunud-sunod ang mga hakbang. Lahat ng command ay itatype sa PowerShell sa loob ng folder na `D:\AI Website\portfolio`.
+
+---
+
+## 1. Patakbuhin ang site sa PC mo
+
+Una mong gagawin (isang beses lang):
+
+```powershell
+npm install
+```
+
+Tuwing gusto mong makita ang site:
+
+```powershell
+npm run dev
+```
+
+Buksan ang **http://localhost:3000** sa browser. Habang tumatakbo ito, kusang nag-a-update ang page tuwing may babaguhin ka. Para ihinto, pindutin ang `Ctrl + C` sa PowerShell.
+
+---
+
+## 2. Magdagdag ng project
+
+Bawat project ay isang **clip** sa timeline. Dalawang bagay lang ang gagawin mo.
+
+### Hakbang A: Ilagay ang file sa tamang folder
+
+| Klase ng gawa | Folder |
+|---|---|
+| Animated reel | `public\work\animation\` |
+| Video edit | `public\work\video\` |
+| Social media design | `public\work\social\` |
+| Website (screenshot) | `public\work\web\` |
+
+Gumawa ng folder kung wala pa. Gumamit ng maiikling pangalan na walang space, halimbawa `kape-reel.mp4`.
+
+### Hakbang B: Isulat ito sa listahan
+
+Buksan ang `content\projects.ts`. Bawat `{ ... }` ay isang project. Ang pagkakasunod-sunod sa listahan ang pagkakasunod-sunod na dadaanan ng playhead. Kopyahin ang isa sa mga halimbawa sa ibaba at palitan ang laman.
+
+**Maikling video o reel** (file na nasa site mismo):
+
+```ts
+{
+  id: "kape-reel",                       // walang space, hindi puwedeng maulit
+  title: "Kape ni Juan reel",            // lalabas sa clip at monitor
+  track: "animation",                    // animation | video | social | web
+  client: "Kape ni Juan",                // puwedeng tanggalin
+  description: "15-second cartoon para sa opening ng café.",
+  media: {
+    type: "video",
+    src: "/work/animation/kape-reel.mp4",
+    poster: "/work/animation/kape-reel.jpg", // larawan habang naglo-load (optional)
+  },
+},
+```
+
+**Mahabang video na nasa YouTube:**
+
+```ts
+{
+  id: "resort-vlog",
+  title: "Resort vlog",
+  track: "video",
+  description: "10-minute vlog para sa isang beach resort.",
+  media: {
+    type: "youtube",
+    id: "dQw4w9WgXcQ",                   // ang code pagkatapos ng "v=" sa YouTube link
+    poster: "/work/video/resort-vlog.jpg",
+  },
+},
+```
+
+**Mga design (isa o higit pang larawan):**
+
+```ts
+{
+  id: "sale-pubmats",
+  title: "Summer sale pubmats",
+  track: "social",
+  description: "Tatlong post para sa weekend sale.",
+  media: {
+    type: "images",
+    srcs: ["/work/social/sale-1.jpg", "/work/social/sale-2.jpg", "/work/social/sale-3.jpg"],
+  },
+},
+```
+
+**Website:**
+
+```ts
+{
+  id: "clinic-site",
+  title: "Barangay clinic website",
+  track: "web",
+  description: "Site na may schedule at mapa.",
+  media: {
+    type: "site",
+    screenshot: "/work/web/clinic-phone.jpg", // screenshot ng site sa phone (patayo)
+    url: "https://halimbawa.com",
+  },
+},
+```
+
+Mahalaga: sa `src`, `poster`, `srcs` at `screenshot`, **huwag isama ang `public`** sa simula. Ang file na `public\work\web\clinic-phone.jpg` ay isusulat bilang `/work/web/clinic-phone.jpg`.
+
+### Ang mga sample
+
+Ang mga project na may `sample: true` ay placeholder lang. May tatak itong "Sample" sa site. Burahin mo ang mga ito habang dumarami ang tunay mong gawa. **Huwag i-publish ang site kung puro sample pa lang ang laman.**
+
+Kapag walang project ang isang track, "Coming soon" ang lalabas doon.
+
+---
+
+## 3. Ihanda ang mga video
+
+Para mabilis ang site:
+
+- **MP4**, H.264, **720p**, at mas maliit sa **8 MB** bawat file.
+- Libreng paraan: i-download ang **HandBrake** (handbrake.fr), buksan ang video, piliin ang preset na **Fast 720p30**, at i-save.
+- Walang tunog ang mga video sa monitor (naka-mute para kusang tumakbo).
+- **Mas mahaba sa isang minuto?** I-upload sa YouTube at gamitin ang `youtube` na klase sa itaas.
+
+Mga larawan: JPG o WebP, hindi lalaki sa mga 1600px ang haba.
+
+---
+
+## 4. I-set up ang contact form (Web3Forms)
+
+1. Pumunta sa **web3forms.com** at ilagay ang email kung saan mo gustong matanggap ang mga mensahe. Ikaw mismo ang gagawa nito.
+2. Ipapadala nila sa email mo ang isang **access key**.
+3. Sa folder ng site, kopyahin ang `.env.example` at pangalanan itong `.env.local`.
+4. Buksan ang `.env.local` at idikit ang key:
+   ```
+   NEXT_PUBLIC_WEB3FORMS_KEY=ang-key-mo-dito
+   ```
+5. I-restart ang `npm run dev`, tapos subukang magpadala ng mensahe sa sarili mong site.
+
+Huwag ibahagi ang `.env.local` kahit kanino. Hindi ito kasama sa ia-upload sa GitHub.
+
+---
+
+## 5. Unang pag-publish online (isang beses lang)
+
+Kailangan mo ng sarili mong **GitHub** at **Vercel** account. Libre ang dalawa.
+
+1. **Gumawa ng GitHub account** sa github.com.
+2. **Gumawa ng bagong repository** (halimbawa `portfolio`). Piliin ang *Private* kung ayaw mong makita ng iba ang code.
+3. Sa PowerShell, sa folder ng site (palitan ang `USERNAME`):
+   ```powershell
+   git remote add origin https://github.com/USERNAME/portfolio.git
+   ```
+   ```powershell
+   git push -u origin master
+   ```
+4. **Gumawa ng Vercel account** sa vercel.com at mag-sign in gamit ang GitHub.
+5. I-click ang **Add New → Project**, piliin ang `portfolio` repo, at i-click ang **Import**.
+6. Bago i-deploy, buksan ang **Environment Variables** at idagdag:
+   - Name: `NEXT_PUBLIC_WEB3FORMS_KEY`
+   - Value: ang access key mo
+7. I-click ang **Deploy**. Pagkatapos ng isa o dalawang minuto, makakakuha ka ng link na tulad ng `portfolio-xxxx.vercel.app`.
+
+---
+
+## 6. Pag-update ng site pagkatapos
+
+Tuwing may bagong project:
+
+```powershell
+git add -A
+```
+```powershell
+git commit -m "Add Kape ni Juan reel"
+```
+```powershell
+git push
+```
+
+Kusang ia-update ng Vercel ang site sa loob ng mga isang minuto.
+
+---
+
+## 7. Baguhin ang mga salita sa site
+
+Lahat ng text (headline, services, mga hakbang, form) ay nasa `content\site.ts`. Palitan lang ang nasa loob ng mga `"..."`.
+
+Bago i-publish, patakbuhin ito para matiyak na walang sira:
+
+```powershell
+npm run build
+```
