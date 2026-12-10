@@ -49,3 +49,6 @@ next-env.d.ts
 # Full-size originals: too big for GitHub/Vercel. The site uses the compressed copies.
 public/work/animation/Wiper.mp4
 public/work/animation/tomato_pill.mp4
+
+# Personal info source file; only chosen answers go into content/.
+info/
