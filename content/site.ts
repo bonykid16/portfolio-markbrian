@@ -2,11 +2,12 @@ import type { TrackId } from "./types";
 
 /** All the words on the page. Edit them here without touching components. */
 export const SITE = {
-  name: "Mark",
+  name: "Mark Bonilla",
 
   nav: [
-    { label: "Work", href: "#work" },
+    { label: "Work", href: "#selected-work" },
     { label: "Services", href: "#services" },
+    { label: "About", href: "#about" },
     { label: "Contact", href: "#contact" },
   ],
 
@@ -15,6 +16,11 @@ export const SITE = {
     sub: "I handle the whole project, from the first draft to the final export. Click any clip below to see the work.",
     cta: "Message me",
     timelineNote: "Each track is one service. Each clip is one project.",
+  },
+
+  work: {
+    heading: "Selected work",
+    intro: "Websites I designed and built for small businesses.",
   },
 
   services: {
@@ -51,6 +57,38 @@ export const SITE = {
       { title: "Revisions", body: "You point out what to change, and I fix it." },
       { title: "Final files", body: "You get the finished files, ready to post or publish." },
     ],
+  },
+
+  about: {
+    heading: "Who you'll work with",
+    paragraphs: [
+      "I'm Mark Bonilla, a web designer and video editor in the Philippines. I also make AI-assisted ads and animated short stories. It started as a hobby; now I use those skills to help small businesses reach more customers.",
+      "Before I build anything, I plan the project with you and get your approval.",
+    ],
+    facts: [
+      { label: "Based in", value: "Philippines" },
+      { label: "Available for", value: "Freelance, part-time or full-time" },
+      { label: "Languages", value: "English, Filipino" },
+      { label: "Replies", value: "Within a day" },
+    ],
+    toolsHeading: "Tools I use",
+    // logo: a file in public/tools/ (official app icons). color: the glow on hover, taken from the logo.
+    tools: [
+      { name: "Blender", logo: "/tools/blender.svg", color: "#E87D0D" },
+      { name: "Premiere Pro", logo: "/tools/premiere-pro.svg", color: "#9999FF" },
+      { name: "After Effects", logo: "/tools/after-effects.svg", color: "#9999FF" },
+      { name: "CapCut", logo: "/tools/capcut.svg", color: "#1F1F22" },
+      { name: "Photoshop", logo: "/tools/photoshop.svg", color: "#31A8FF" },
+      { name: "Canva", logo: "/tools/canva.png", color: "#00C4CC" },
+      { name: "Next.js", logo: "/tools/nextjs.svg", color: "#1F1F22" },
+      { name: "React", logo: "/tools/react.svg", color: "#61DAFB" },
+      { name: "WordPress", logo: "/tools/wordpress.svg", color: "#21759B" },
+      { name: "Visual Studio", logo: "/tools/visual-studio.svg", color: "#7252AA" },
+      { name: "Microsoft Office", logo: "/tools/microsoft-365.svg", color: "#0078D4" },
+      { name: "Slack", logo: "/tools/slack.svg", color: "#E01E5A" },
+      { name: "Claude", logo: "/tools/claude.svg", color: "#D97757" },
+      { name: "OpenAI", logo: "/tools/openai.svg", color: "#1F1F22" },
+    ] as { name: string; logo?: string; color?: string }[],
   },
 
   contact: {

@@ -97,15 +97,18 @@ Buksan ang `content\projects.ts`. Bawat `{ ... }` ay isang project. Ang pagkakas
   title: "Barangay clinic website",
   track: "web",
   description: "Site na may schedule at mapa.",
+  year: "2026", // opsyonal: lalabas sa card
+  caseStudy: "https://halimbawa.com/kwento", // opsyonal: dagdag na link na "View case study"
   media: {
     type: "site",
-    screenshot: "/work/web/clinic-phone.jpg", // screenshot ng site sa phone (patayo)
+    screenshot: "/work/web/clinic-phone.jpg", // screenshot ng site sa phone (patayo), para sa monitor sa itaas
+    desktopScreenshot: "/work/web/clinic-desktop.jpg", // screenshot sa computer (pahiga, mga 1560x800), para sa card sa "Selected work"
     url: "https://halimbawa.com",
   },
 },
 ```
 
-Mahalaga: sa `src`, `poster`, `srcs` at `screenshot`, **huwag isama ang `public`** sa simula. Ang file na `public\work\web\clinic-phone.jpg` ay isusulat bilang `/work/web/clinic-phone.jpg`.
+Mahalaga: sa `src`, `poster`, `srcs`, `screenshot` at `desktopScreenshot`, **huwag isama ang `public`** sa simula. Ang file na `public\work\web\clinic-phone.jpg` ay isusulat bilang `/work/web/clinic-phone.jpg`.
 
 ### Ang mga sample
 

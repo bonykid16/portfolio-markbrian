@@ -9,7 +9,7 @@ const poppins = Poppins({
 });
 
 export const metadata: Metadata = {
-  title: "Mark: websites, video editing and animated reels",
+  title: "Mark Bonilla: websites, video editing and animated reels",
   description:
     "Websites, video edits, social media designs and animated reels for small businesses.",
 };

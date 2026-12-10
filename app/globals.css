@@ -32,3 +32,123 @@ html {
     scroll-behavior: auto;
   }
 }
+
+/* Tools strip: logos slide left on their own and stop while the pointer is over
+   the row. The logo under the pointer lifts and glows in its app's colour.
+   With reduced motion the row stands still and you swipe or scroll it. */
+.tools-strip {
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding-block: 18px 26px;
+  mask-image: linear-gradient(to right, transparent, #000 32px, #000 calc(100% - 32px), transparent);
+}
+.tools-strip::-webkit-scrollbar {
+  display: none;
+}
+.tools-track {
+  display: flex;
+  width: max-content;
+}
+.tools-list,
+.tools-copy {
+  display: flex;
+  gap: 1rem;
+  padding-right: 1rem;
+}
+.tools-copy {
+  display: none;
+}
+.tool-card {
+  display: flex;
+  width: 8.5rem;
+  flex: none;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.85rem;
+  padding-block: 0.5rem;
+  text-align: center;
+  color: var(--color-muted);
+  transition: color 0.3s;
+}
+.tool-card img {
+  width: 3.25rem;
+  height: 3.25rem;
+  transition:
+    transform 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.4),
+    filter 0.35s;
+}
+.tool-card:hover {
+  color: var(--color-ink);
+}
+.tool-card:hover img {
+  transform: translateY(-6px) scale(1.15);
+  filter: drop-shadow(0 10px 14px color-mix(in srgb, var(--brand) 55%, transparent));
+}
+@keyframes tools-slide {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .tools-strip {
+    overflow: hidden;
+  }
+  .tools-copy {
+    display: flex;
+  }
+  .tools-track {
+    animation: tools-slide 45s linear infinite;
+  }
+  .tools-strip:hover .tools-track {
+    animation-play-state: paused;
+  }
+}
+
+/* Selected work: website cards. At rest the screenshot is grey and the window
+   dots are plain; under the pointer the card lifts and both come into colour.
+   Phones have no pointer to hover with, so there the screenshot stays in colour. */
+@media (hover: hover) {
+  .site-card .site-shot {
+    filter: grayscale(1);
+  }
+}
+.site-card {
+  transition:
+    transform 0.3s cubic-bezier(0, 0, 0.2, 1),
+    border-color 0.3s,
+    box-shadow 0.3s;
+}
+.site-card .site-shot {
+  transition:
+    filter 0.45s,
+    transform 0.5s cubic-bezier(0, 0, 0.2, 1);
+}
+.site-card .site-dot {
+  transition: background-color 0.2s;
+}
+.site-card:hover {
+  border-color: color-mix(in srgb, var(--color-ink) 25%, transparent);
+  box-shadow:
+    0 12px 28px -6px rgb(0 0 0 / 0.08),
+    0 4px 12px -2px rgb(0 0 0 / 0.03);
+}
+.site-card:hover .site-shot {
+  filter: none;
+}
+.site-card:hover .site-dot:nth-child(1) {
+  background-color: #ff5f57;
+}
+.site-card:hover .site-dot:nth-child(2) {
+  background-color: #febc2e;
+}
+.site-card:hover .site-dot:nth-child(3) {
+  background-color: #28c840;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .site-card:hover {
+    transform: translateY(-4px);
+  }
+  .site-card:hover .site-shot {
+    transform: scale(1.018);
+  }
+}
