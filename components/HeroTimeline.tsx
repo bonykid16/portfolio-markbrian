@@ -47,7 +47,7 @@ export function HeroTimeline({ projects = PROJECTS }: { projects?: Project[] }) 
 
   return (
     <section ref={section} id="work" aria-labelledby="hero-heading" className="mx-auto max-w-6xl px-5 pt-8 md:px-8 md:pt-14">
-      <div className="grid gap-10 md:grid-cols-[1.3fr_0.7fr] md:items-end md:gap-12">
+      <div className="grid gap-10 md:grid-cols-[1.1fr_0.9fr] md:items-end md:gap-12">
         <div className="max-w-2xl">
           <h1
             id="hero-heading"

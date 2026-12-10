@@ -1,4 +1,3 @@
-import type { CSSProperties } from "react";
 import { SITE } from "@/content/site";
 
 export function About() {
@@ -59,7 +58,6 @@ function ToolList({ copy = false }: { copy?: boolean }) {
         <li
           key={tool.name}
           className="tool-card"
-          style={{ "--brand": tool.color ?? "#1F1F22" } as CSSProperties}
         >
           {tool.logo && (
             // eslint-disable-next-line @next/next/no-img-element -- tiny local SVG, nothing to optimise

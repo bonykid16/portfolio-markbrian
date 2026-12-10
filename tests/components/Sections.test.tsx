@@ -44,7 +44,6 @@ test("tools sit in one strip with a logo each, and a hidden copy for the loop", 
     "/tools/slack.svg",
   );
   expect(tools.querySelectorAll("li img")).toHaveLength(14);
-  expect(blender.style.getPropertyValue("--brand")).toBe("#E87D0D");
   const copy = container.querySelector('ul[aria-hidden="true"]')!;
   expect(copy).not.toBeNull();
   expect(copy.querySelectorAll("li")).toHaveLength(14);

@@ -34,7 +34,7 @@ html {
 }
 
 /* Tools strip: logos slide left on their own and stop while the pointer is over
-   the row. The logo under the pointer lifts and glows in its app's colour.
+   the row. The logo under the pointer stays bright while the others fade back.
    With reduced motion the row stands still and you swipe or scroll it. */
 .tools-strip {
   overflow-x: auto;
@@ -68,21 +68,21 @@ html {
   padding-block: 0.5rem;
   text-align: center;
   color: var(--color-muted);
-  transition: color 0.3s;
+  transition:
+    opacity 0.3s,
+    color 0.3s;
 }
 .tool-card img {
   width: 3.25rem;
   height: 3.25rem;
-  transition:
-    transform 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.4),
-    filter 0.35s;
 }
-.tool-card:hover {
+/* Spotlight: while the pointer is on a logo, every other logo fades back. */
+.tools-track:has(.tool-card:hover) .tool-card {
+  opacity: 0.3;
+}
+.tools-track:has(.tool-card:hover) .tool-card:hover {
+  opacity: 1;
   color: var(--color-ink);
-}
-.tool-card:hover img {
-  transform: translateY(-6px) scale(1.15);
-  filter: drop-shadow(0 10px 14px color-mix(in srgb, var(--brand) 55%, transparent));
 }
 @keyframes tools-slide {
   to {
@@ -151,4 +151,133 @@ html {
   .site-card:hover .site-shot {
     transform: scale(1.018);
   }
+}
+
+/* Hero device: a phone on small screens and a tablet from 768px up, with a silver rim,
+   black bezel, home bar and side buttons around the monitor. */
+.device {
+  --rim: 16.5cqw;
+  --bezel: 4.2cqw;
+  --screen-radius: 12.5cqw;
+  --screen-ratio: 9 / 19.5;
+  position: relative;
+  container-type: inline-size;
+}
+@media (min-width: 768px) {
+  .device {
+    --rim: 7cqw;
+    --bezel: 5.2cqw;
+    --screen-radius: 2.6cqw;
+    --screen-ratio: 41 / 59;
+  }
+}
+.device-rim {
+  border-radius: var(--rim);
+  padding: 3px;
+  background: linear-gradient(145deg, #d7dae0 0%, #9fa3ac 24%, #e6e8ed 52%, #8e929b 78%, #c7cbd2 100%);
+  box-shadow:
+    0 20px 44px -12px rgb(0 0 0 / 0.42),
+    0 6px 16px -4px rgb(0 0 0 / 0.22);
+}
+.device-bezel {
+  position: relative;
+  border-radius: calc(var(--rim) - 3px);
+  padding: var(--bezel);
+  background: #09090c;
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.08);
+}
+.device-screen {
+  position: relative;
+  aspect-ratio: var(--screen-ratio);
+  overflow: hidden;
+  border-radius: var(--screen-radius);
+  background: #000;
+}
+/* Phone: the island over the screen. Tablet: a camera dot in the top bezel. */
+.device-island {
+  position: absolute;
+  top: 2.2%;
+  left: 50%;
+  z-index: 20;
+  width: 31%;
+  height: 3.6%;
+  translate: -50% 0;
+  border-radius: 999px;
+  background: #050507;
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.06);
+  pointer-events: none;
+}
+.device-island::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: 14%;
+  height: 46%;
+  aspect-ratio: 1;
+  translate: 0 -50%;
+  border-radius: 999px;
+  background: #1a2230;
+  box-shadow: 0 0 0 1px rgb(48 71 102 / 0.6);
+}
+@media (min-width: 768px) {
+  .device-island {
+    display: none;
+  }
+  .device-bezel::before {
+    content: "";
+    position: absolute;
+    top: calc(var(--bezel) / 2);
+    left: 50%;
+    width: 1.6cqw;
+    aspect-ratio: 1;
+    translate: -50% -50%;
+    border-radius: 999px;
+    background: #1a2230;
+    box-shadow: 0 0 0 1px rgb(48 71 102 / 0.6);
+  }
+}
+.device-homebar {
+  position: absolute;
+  bottom: 1.6%;
+  left: 50%;
+  z-index: 20;
+  width: 36%;
+  height: 4px;
+  translate: -50% 0;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.4);
+  mix-blend-mode: difference;
+  pointer-events: none;
+}
+@media (min-width: 768px) {
+  .device-homebar {
+    bottom: 1.2%;
+    width: 26%;
+  }
+}
+.device-key {
+  position: absolute;
+  width: 3px;
+  border-radius: 2px;
+  background: linear-gradient(to bottom, #9da1aa, #e1e3e7 50%, #8b8f97);
+}
+.device-key-tablet {
+  display: none;
+}
+@media (min-width: 768px) {
+  .device-key-phone {
+    display: none;
+  }
+  .device-key-tablet {
+    display: block;
+  }
+}
+.device-floor {
+  display: block;
+  width: 82%;
+  height: 8px;
+  margin: -2px auto 0;
+  border-radius: 999px;
+  background: rgb(0 0 0 / 0.3);
+  filter: blur(5px);
 }

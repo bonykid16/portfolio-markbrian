@@ -13,37 +13,51 @@ type MonitorProps = {
 
 const IMAGE_SECONDS = 2;
 
-/** The 9:16 "program monitor" that shows whichever project the playhead is on. */
+/** The phone (or tablet on wide screens) that shows whichever project the playhead is on. */
 export function Monitor({ project, playing, timecode, reducedMotion }: MonitorProps) {
   return (
     <figure
       data-testid="monitor"
-      className="mx-auto w-full max-w-[min(20rem,calc(60vh*0.5625+1.25rem))]"
+      className="mx-auto w-full max-w-[min(17rem,29vh)] md:max-w-[min(25rem,40vh)]"
     >
-      <div className="rounded-[4px] bg-ink px-2.5 pt-2.5">
-        <div className="relative aspect-[9/16] overflow-hidden rounded-[2px] bg-black">
-          {project ? (
-            <MonitorMedia
-              key={project.id}
-              project={project}
-              playing={playing}
-              reducedMotion={reducedMotion}
-            />
-          ) : (
-            <p className="absolute inset-0 grid place-items-center px-4 text-center text-sm text-[#a9a8a3]">
-              Work coming soon
-            </p>
-          )}
-          {project?.sample && (
-            <span className="absolute left-2 top-2 rounded-[3px] bg-panel px-1.5 py-0.5 text-[11px] font-medium text-ink">
-              Sample
-            </span>
-          )}
+      {/* A phone on small screens, a tablet from the md breakpoint up (see globals.css). */}
+      <div className="device">
+        <span aria-hidden className="device-key device-key-phone left-[-2px] top-[15%] h-[5.5%]" />
+        <span aria-hidden className="device-key device-key-phone left-[-2px] top-[24%] h-[9%]" />
+        <span aria-hidden className="device-key device-key-phone left-[-2px] top-[35%] h-[9%]" />
+        <span aria-hidden className="device-key device-key-phone right-[-2px] top-[27%] h-[13%]" />
+        <span aria-hidden className="device-key device-key-tablet right-[-2px] top-[8%] h-[6%]" />
+        <span aria-hidden className="device-key device-key-tablet right-[-2px] top-[15.5%] h-[6%]" />
+        <div className="device-rim">
+          <div className="device-bezel">
+            <div className="device-screen">
+              {project ? (
+                <MonitorMedia
+                  key={project.id}
+                  project={project}
+                  playing={playing}
+                  reducedMotion={reducedMotion}
+                />
+              ) : (
+                <p className="absolute inset-0 grid place-items-center px-4 text-center text-sm text-[#a9a8a3]">
+                  Work coming soon
+                </p>
+              )}
+              {project?.sample && (
+                <span className="absolute left-[7%] top-[6.5%] z-10 rounded-[3px] bg-panel px-1.5 py-0.5 text-[11px] font-medium text-ink md:top-[3.5%]">
+                  Sample
+                </span>
+              )}
+              <span aria-hidden className="device-island" />
+              <span aria-hidden className="device-homebar" />
+            </div>
+          </div>
         </div>
-        <div className="flex items-center justify-between gap-3 py-1.5 text-[11px] text-[#a9a8a3]">
-          <span className="tabular-nums">{timecode}</span>
-          <span className="truncate">{project?.title ?? ""}</span>
-        </div>
+        <span aria-hidden className="device-floor" />
+      </div>
+      <div className="mt-2 flex items-center justify-between gap-3 px-1 text-[11px] text-muted">
+        <span className="tabular-nums">{timecode}</span>
+        <span className="truncate">{project?.title ?? ""}</span>
       </div>
       {project && <Caption project={project} />}
     </figure>
