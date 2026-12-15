@@ -29,3 +29,30 @@ export type Project = {
 };
 
 export type SocialPlatform = "facebook" | "instagram" | "tiktok" | "youtube" | "linkedin";
+
+/** One step of "How a project goes", told as a sample chat between a client and me. */
+export type ProcessStep = {
+  title: string;
+  body: string;
+  /** Which day of the project this step happens on, shown as a divider in the chat. */
+  day: string;
+  ask: string;
+  askTime: string;
+  /** Files the client sends with their message. */
+  askFiles?: string[];
+  /** The client reacts to their own message with a heart. */
+  askLiked?: boolean;
+  answer: string;
+  answerTime: string;
+  /** A video I send back. */
+  answerVideo?: { name: string; length: string };
+  /** Files I send back. */
+  answerFiles?: string[];
+};
+
+/** One tappable question in "Who you'll work with", with my answer and a small card of facts. */
+export type AskQuestion = {
+  question: string;
+  answer: string;
+  card: { label: string; items: string[] };
+};

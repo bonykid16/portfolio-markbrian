@@ -1,4 +1,4 @@
-import type { SocialPlatform, TrackId } from "./types";
+import type { AskQuestion, ProcessStep, SocialPlatform, TrackId } from "./types";
 
 /** All the words on the page. Edit them here without touching components. */
 export const SITE = {
@@ -53,33 +53,50 @@ export const SITE = {
 
   process: {
     heading: "How a project goes",
-    // ask and answer are a sample chat for each step. Rewrite them in your own words.
+    // Everything from day to answerFiles is a sample chat for each step. Rewrite it in your own words.
     steps: [
       {
         title: "Talk about the project",
         body: "You tell me what you need, your deadline and your budget.",
+        day: "Day 1",
         ask: "Hi Mark, I need a 30 second promo for our bakery. Deadline is the end of the month.",
-        answer: "Got it. Send me your footage and logo, and tell me your budget. I'll confirm the plan today.",
+        askTime: "9:12 AM",
+        askFiles: ["bakery-logo.png", "footage.zip"],
+        answer: "Got it. I have your footage and logo. Tell me your budget and I'll confirm the plan today.",
+        answerTime: "9:14 AM",
       },
       {
         title: "First draft",
         body: "I send a first version within the time we agreed on.",
+        day: "Day 4",
         ask: "Any update on the promo?",
-        answer: "First draft is ready. Here is the link. Tell me what you think.",
+        askTime: "2:05 PM",
+        answer: "First draft is ready. Tell me what you think.",
+        answerTime: "2:07 PM",
+        answerVideo: { name: "promo-draft-1.mp4", length: "0:30" },
       },
       {
         title: "Revisions",
         body: "You point out what to change, and I fix it.",
+        day: "Day 6",
         ask: "Love it! Can the music be calmer and the logo bigger at the end?",
+        askTime: "10:31 AM",
+        askLiked: true,
         answer: "Done. Calmer track, bigger logo. The new version is up.",
+        answerTime: "11:02 AM",
+        answerVideo: { name: "promo-draft-2.mp4", length: "0:30" },
       },
       {
         title: "Final files",
         body: "You get the finished files, ready to post or publish.",
+        day: "Day 7",
         ask: "Perfect, we'll take it.",
+        askTime: "3:40 PM",
         answer: "Sending the final files now: 9:16 for Reels and 16:9 for Facebook.",
+        answerTime: "3:42 PM",
+        answerFiles: ["promo-9x16.mp4", "promo-16x9.mp4"],
       },
-    ],
+    ] as ProcessStep[],
   },
 
   about: {
@@ -88,15 +105,32 @@ export const SITE = {
       "I'm Mark Bonilla, a web designer and video editor in the Philippines. I also make AI-assisted ads and animated short stories. It started as a hobby; now I use those skills to help small businesses reach more customers.",
       "Before I build anything, I plan the project with you and get your approval.",
     ],
-    // Visitors tap a question and the answer appears in a small chat.
+    // Visitors tap a question and the answer appears in a small chat, with a card of quick facts.
     ask: {
       greeting: "Hi, I'm Mark. Tap a question and I'll answer.",
+      status: "Available for work",
       questions: [
-        { question: "Where are you based?", answer: "I'm based in the Philippines." },
-        { question: "Are you available?", answer: "Yes, for freelance, part-time or full-time work." },
-        { question: "What languages do you speak?", answer: "English and Filipino." },
-        { question: "How fast do you reply?", answer: "Within a day." },
-      ],
+        {
+          question: "Where are you based?",
+          answer: "I'm based in the Philippines.",
+          card: { label: "Based in", items: ["Philippines", "UTC+8"] },
+        },
+        {
+          question: "Are you available?",
+          answer: "Yes, for freelance, part-time or full-time work.",
+          card: { label: "Open to", items: ["Freelance", "Part-time", "Full-time"] },
+        },
+        {
+          question: "What languages do you speak?",
+          answer: "English and Filipino.",
+          card: { label: "Speaks", items: ["English", "Filipino"] },
+        },
+        {
+          question: "How fast do you reply?",
+          answer: "Within a day.",
+          card: { label: "Replies", items: ["Within a day"] },
+        },
+      ] as AskQuestion[],
     },
     toolsHeading: "Tools I use",
     // logo: a file in public/tools/ (official app icons).

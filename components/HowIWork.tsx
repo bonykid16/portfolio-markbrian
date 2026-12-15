@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { SITE } from "@/content/site";
+import type { ProcessStep } from "@/content/types";
 
 const wait = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms));
 
@@ -11,9 +12,9 @@ type Status = "idle" | "playing" | "done";
 export function HowIWork() {
   const steps = SITE.process.steps;
   // Messages alternate client, me: step i owns messages 2i and 2i + 1.
-  const messages = steps.flatMap((s) => [
-    { from: "client" as const, text: s.ask },
-    { from: "me" as const, text: s.answer },
+  const messages = steps.flatMap((step, i) => [
+    { from: "client" as const, step, first: true, answered: 2 * i + 2 },
+    { from: "me" as const, step, first: false, answered: 0 },
   ]);
   const [count, setCount] = useState(2);
   const [typing, setTyping] = useState(false);
@@ -101,34 +102,135 @@ export function HowIWork() {
           </button>
         </div>
 
-        <div
-          ref={log}
-          role="log"
-          aria-live="polite"
-          aria-label="Sample conversation"
-          className="flex h-[26rem] flex-col gap-2.5 overflow-y-auto rounded-2xl border border-line bg-panel p-5"
-        >
-          {messages.slice(0, count).map((m, i) => (
-            <p
-              key={i}
-              className={`chat-bubble max-w-[78%] rounded-2xl px-4 py-2.5 text-[15px] leading-relaxed ${
-                m.from === "me"
-                  ? "self-end rounded-br-sm bg-ink text-panel"
-                  : "self-start rounded-bl-sm border border-line bg-white"
-              }`}
+        <div className="flex h-[30rem] flex-col overflow-hidden rounded-2xl border border-line bg-panel">
+          <div
+            role="group"
+            aria-label={`Chat with ${SITE.name}`}
+            className="flex items-center gap-3 border-b border-line bg-white/50 px-5 py-3"
+          >
+            <span
+              aria-hidden="true"
+              className="grid size-10 place-items-center rounded-full bg-[conic-gradient(var(--color-animation),var(--color-social),var(--color-video),var(--color-web),var(--color-animation))]"
             >
-              {m.text}
-            </p>
-          ))}
-          {typing && (
-            <div data-testid="typing" aria-hidden="true" className="chat-typing self-end rounded-2xl rounded-br-sm bg-ink/10 px-4 py-3.5">
-              <i />
-              <i />
-              <i />
+              <span className="grid size-[34px] place-items-center rounded-full bg-ink text-xs font-semibold text-panel">
+                {SITE.name
+                  .split(" ")
+                  .map((w) => w[0])
+                  .join("")}
+              </span>
+            </span>
+            <div>
+              <p className="text-sm font-semibold leading-tight">{SITE.name}</p>
+              <p className="mt-0.5 flex items-center gap-1.5 text-xs text-muted">
+                <span aria-hidden="true" className="size-2 rounded-full bg-emerald-500" />
+                Active now
+              </p>
             </div>
-          )}
+          </div>
+
+          <div
+            ref={log}
+            role="log"
+            aria-live="polite"
+            aria-label="Sample conversation"
+            className="flex flex-1 flex-col gap-1.5 overflow-y-auto p-5"
+          >
+            {messages.slice(0, count).map((m, i) => (
+              <Message key={i} message={m} seen={m.from === "client" && count >= m.answered} />
+            ))}
+            {typing && (
+              <div data-testid="typing" aria-hidden="true" className="chat-typing mt-1 self-end rounded-2xl rounded-br-sm bg-ink/10 px-4 py-3.5">
+                <i />
+                <i />
+                <i />
+              </div>
+            )}
+          </div>
         </div>
       </div>
     </section>
+  );
+}
+
+type ChatMessage = { from: "client" | "me"; step: ProcessStep; first: boolean };
+
+function Message({ message, seen }: { message: ChatMessage; seen: boolean }) {
+  const { from, step, first } = message;
+  const mine = from === "me";
+  const text = mine ? step.answer : step.ask;
+  const time = mine ? step.answerTime : step.askTime;
+  const files = mine ? step.answerFiles : step.askFiles;
+  const liked = !mine && step.askLiked;
+
+  return (
+    <>
+      {first && (
+        <p className="chat-bubble my-3 self-center rounded-full bg-ink/[0.07] px-3 py-1 text-xs font-medium text-muted">
+          {step.day}
+        </p>
+      )}
+      <div className={`chat-bubble flex max-w-[82%] flex-col gap-1.5 ${mine ? "items-end self-end" : "items-start self-start"}`}>
+        <div className="relative">
+          <p
+            className={`rounded-2xl px-4 py-2.5 text-[15px] leading-relaxed ${
+              mine ? "rounded-br-sm bg-ink text-panel" : "rounded-bl-sm border border-line bg-white"
+            }`}
+          >
+            {text}
+          </p>
+          {liked && (
+            <span
+              role="img"
+              aria-label="Liked"
+              className="absolute -bottom-2.5 -right-2 grid size-6 place-items-center rounded-full border border-line bg-white text-social"
+            >
+              <svg viewBox="0 0 16 16" className="size-3.5" aria-hidden="true">
+                <path
+                  d="M8 13.6S2.2 10.2 2.2 6.1A3 3 0 0 1 8 5a3 3 0 0 1 5.8 1.1C13.8 10.2 8 13.6 8 13.6z"
+                  fill="currentColor"
+                />
+              </svg>
+            </span>
+          )}
+        </div>
+
+        {mine && step.answerVideo && (
+          <div className="w-56 overflow-hidden rounded-xl border border-line bg-white">
+            <div className="relative grid aspect-video place-items-center bg-ink">
+              <span aria-hidden="true" className="grid size-9 place-items-center rounded-full bg-white/20 text-white">
+                <svg viewBox="0 0 16 16" className="ml-0.5 size-3.5">
+                  <path d="M4 2.5v11l9-5.5z" fill="currentColor" />
+                </svg>
+              </span>
+              <span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-1 bg-white/20">
+                <span className="block h-full w-1/3 bg-playhead" />
+              </span>
+            </div>
+            <p className="flex justify-between gap-3 px-3 py-2 text-[13px]">
+              <span className="truncate font-medium">{step.answerVideo.name}</span>
+              <span className="text-muted">{step.answerVideo.length}</span>
+            </p>
+          </div>
+        )}
+
+        {files && (
+          <div className={`flex flex-wrap gap-1.5 ${mine ? "justify-end" : ""}`}>
+            {files.map((name) => (
+              <span key={name} className="flex items-center gap-2 rounded-lg border border-line bg-white px-3 py-2 text-[13px]">
+                <svg viewBox="0 0 16 16" className="size-4 shrink-0 text-muted" aria-hidden="true">
+                  <path d="M4 1.5h5l3 3v10H4zM9 1.5v3h3" fill="none" stroke="currentColor" strokeWidth="1.2" />
+                </svg>
+                {name}
+              </span>
+            ))}
+          </div>
+        )}
+
+        <span className="px-1 text-[11px] text-muted">
+          {time}
+          {seen && " · Seen"}
+        </span>
+      </div>
+    </>
   );
 }

@@ -68,3 +68,53 @@ test("picking a step while it plays stops the playback", async () => {
   expect(within(chat).getByText(steps[1].answer)).toBeInTheDocument();
   expect(within(chat).queryByText(steps[2].ask)).toBeNull();
 });
+
+test("the chat has a header with my name and that I am active", () => {
+  render(<HowIWork />);
+  const header = screen.getByRole("group", { name: "Chat with Mark Bonilla" });
+  expect(within(header).getByText("Mark Bonilla")).toBeInTheDocument();
+  expect(within(header).getByText("Active now")).toBeInTheDocument();
+});
+
+test("messages carry their time, and a day divider opens each step", () => {
+  render(<HowIWork />);
+  const chat = screen.getByRole("log", { name: "Sample conversation" });
+  expect(within(chat).getByText("Day 1")).toBeInTheDocument();
+  expect(within(chat).getByText(/9:12 AM/)).toBeInTheDocument();
+  expect(within(chat).getByText(/9:14 AM/)).toBeInTheDocument();
+  expect(within(chat).queryByText("Day 4")).toBeNull();
+});
+
+test("the client's message shows Seen once I have answered it", async () => {
+  vi.useFakeTimers();
+  render(<HowIWork />);
+  const chat = screen.getByRole("log", { name: "Sample conversation" });
+  expect(within(chat).getAllByText(/Seen/)).toHaveLength(1);
+  fireEvent.click(screen.getByRole("button", { name: steps[2].title }));
+  expect(within(chat).getAllByText(/Seen/)).toHaveLength(3);
+  fireEvent.click(screen.getByRole("button", { name: "Play conversation" }));
+  expect(within(chat).queryByText(/Seen/)).toBeNull();
+  await act(() => vi.advanceTimersByTimeAsync(2100));
+  expect(within(chat).getAllByText(/Seen/)).toHaveLength(1);
+});
+
+test("files and videos arrive with the messages that carry them", () => {
+  render(<HowIWork />);
+  const chat = screen.getByRole("log", { name: "Sample conversation" });
+  expect(within(chat).getByText("bakery-logo.png")).toBeInTheDocument();
+  expect(within(chat).getByText("footage.zip")).toBeInTheDocument();
+  expect(within(chat).queryByText("promo-draft-1.mp4")).toBeNull();
+  fireEvent.click(screen.getByRole("button", { name: steps[3].title }));
+  expect(within(chat).getByText("promo-draft-1.mp4")).toBeInTheDocument();
+  expect(within(chat).getByText("promo-draft-2.mp4")).toBeInTheDocument();
+  expect(within(chat).getByText("promo-9x16.mp4")).toBeInTheDocument();
+  expect(within(chat).getByText("promo-16x9.mp4")).toBeInTheDocument();
+});
+
+test("the client's heart appears only on the message they liked", () => {
+  render(<HowIWork />);
+  const chat = screen.getByRole("log", { name: "Sample conversation" });
+  expect(within(chat).queryByRole("img", { name: "Liked" })).toBeNull();
+  fireEvent.click(screen.getByRole("button", { name: steps[2].title }));
+  expect(within(chat).getAllByRole("img", { name: "Liked" })).toHaveLength(1);
+});
