@@ -1,4 +1,5 @@
-import { render, screen } from "@testing-library/react";
+import { render, screen, within } from "@testing-library/react";
+import { vi } from "vitest";
 import userEvent from "@testing-library/user-event";
 import { ContactForm } from "@/components/ContactForm";
 
@@ -74,5 +75,38 @@ test("a failed send offers another way to reach me when one is set", async () =>
   expect(await screen.findByRole("link", { name: "Message me on Facebook" })).toHaveAttribute(
     "href",
     "https://facebook.com/example",
+  );
+});
+
+test("the heading reads as two lines and the form sits in its own card", () => {
+  render(<ContactForm />);
+  expect(screen.getByRole("heading", { level: 2 })).toHaveTextContent(/\S+.*\S+/);
+  expect(screen.getByRole("heading", { level: 3, name: "Send a message" })).toBeInTheDocument();
+});
+
+test("no email or social links show until they are set", () => {
+  render(<ContactForm email="" socials={[]} />);
+  expect(screen.queryByRole("button", { name: "Copy email" })).toBeNull();
+  expect(screen.queryByRole("list", { name: "Social links" })).toBeNull();
+});
+
+test("the email can be copied with one click", async () => {
+  const user = userEvent.setup();
+  const writeText = vi.spyOn(navigator.clipboard, "writeText").mockResolvedValue();
+  render(<ContactForm email="hello@example.com" socials={[]} />);
+  expect(screen.getByText("hello@example.com")).toBeInTheDocument();
+  await user.click(screen.getByRole("button", { name: "Copy email" }));
+  expect(writeText).toHaveBeenCalledWith("hello@example.com");
+  expect(await screen.findByText("Copied")).toBeInTheDocument();
+});
+
+test("social links open the profiles", () => {
+  render(
+    <ContactForm email="" socials={[{ platform: "facebook", href: "https://facebook.com/me" }]} />,
+  );
+  const list = screen.getByRole("list", { name: "Social links" });
+  expect(within(list).getByRole("link", { name: "Facebook" })).toHaveAttribute(
+    "href",
+    "https://facebook.com/me",
   );
 });

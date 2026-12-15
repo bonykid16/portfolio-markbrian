@@ -27,3 +27,5 @@ export type Project = {
   /** Placeholder work. Shown with a "Sample" tag. */
   sample?: boolean;
 };
+
+export type SocialPlatform = "facebook" | "instagram" | "tiktok" | "youtube" | "linkedin";

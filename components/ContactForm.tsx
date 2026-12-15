@@ -1,7 +1,9 @@
 "use client";
 
-import { useRef, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
+import { SocialIcon, SOCIAL_LABEL } from "@/components/SocialIcon";
 import { SITE } from "@/content/site";
+import type { SocialPlatform } from "@/content/types";
 import {
   submitContact,
   validateContact,
@@ -25,16 +27,22 @@ const EMPTY: ContactInput = {
 const FIELD_ORDER: Field[] = ["name", "email", "message"];
 
 const inputClass =
-  "mt-1.5 w-full rounded-[4px] border border-line bg-panel px-3 py-2.5 text-[15px] text-ink placeholder:text-muted/70 aria-[invalid=true]:border-error";
+  "mt-2 w-full rounded-xl border border-line/80 bg-white/60 px-4 py-2.5 text-sm text-ink shadow-[0_1px_2px_rgb(0_0_0/0.05)] placeholder:text-muted/80 focus-visible:border-ink/40 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ink/40 aria-[invalid=true]:border-error";
 
 type Fallback = { label: string; href: string };
+
+type Social = { platform: SocialPlatform; href: string };
 
 export function ContactForm({
   submit = submitContact,
   fallback = SITE.contact.fallback,
+  email = SITE.contact.email,
+  socials = SITE.contact.socials,
 }: {
   submit?: typeof submitContact;
   fallback?: Fallback;
+  email?: string;
+  socials?: Social[];
 }) {
   const [values, setValues] = useState<ContactInput>(EMPTY);
   const [errors, setErrors] = useState<ContactErrors>({});
@@ -79,17 +87,48 @@ export function ContactForm({
     <section
       id="contact"
       aria-labelledby="contact-heading"
-      className="mx-auto mt-24 grid max-w-6xl gap-10 px-5 md:mt-32 md:grid-cols-[0.8fr_1.2fr] md:px-8"
+      className="mx-auto mt-24 grid max-w-6xl items-start gap-12 px-5 md:mt-32 md:grid-cols-[1.1fr_1fr] md:gap-14 md:px-8"
     >
-      <div>
-        <h2 id="contact-heading" className="text-3xl font-bold tracking-[-0.03em] md:text-4xl">
-          {SITE.contact.heading}
+      <div className="flex h-full flex-col">
+        <h2
+          id="contact-heading"
+          className="text-5xl font-semibold leading-[0.92] tracking-[-0.055em] sm:text-6xl lg:text-[4.5rem]"
+        >
+          <span className="block">{SITE.contact.heading[0]}</span>
+          <span className="block text-muted">{SITE.contact.heading[1]}</span>
         </h2>
-        <p className="mt-4 max-w-[36ch] leading-relaxed text-muted">{SITE.contact.sub}</p>
+        <p className="mt-7 max-w-md leading-relaxed text-muted md:text-lg">{SITE.contact.sub}</p>
+
+        {(email || socials.length > 0) && (
+          <div className="mt-12 md:mt-auto md:pt-16">
+            {email && <CopyEmail email={email} />}
+            {socials.length > 0 && (
+              <ul aria-label="Social links" className="mt-6 flex gap-3">
+                {socials.map((s) => (
+                  <li key={s.platform}>
+                    <a
+                      href={s.href}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="grid size-9 place-items-center rounded-full border border-line bg-panel text-ink shadow-[0_1px_2px_rgb(0_0_0/0.05)] transition-colors hover:bg-white"
+                    >
+                      <SocialIcon platform={s.platform} />
+                      <span className="sr-only">{SOCIAL_LABEL[s.platform]}</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+        )}
       </div>
 
-      <form noValidate onSubmit={onSubmit} className="grid gap-5">
-        <div className="grid gap-5 sm:grid-cols-2">
+      <div className="rounded-2xl border border-line/80 bg-panel p-6 shadow-[0_1px_3px_rgb(0_0_0/0.06)] md:p-8">
+        <h3 className="text-2xl font-semibold tracking-[-0.02em] md:text-[1.75rem]">{SITE.contact.formHeading}</h3>
+        <p className="mt-2 text-sm text-muted">{SITE.contact.formSub}</p>
+
+      <form noValidate onSubmit={onSubmit} className="mt-7 grid gap-5">
+        <div className="grid gap-5">
           <div>
             <label htmlFor="name" className="text-sm font-medium">
               {L.name}
@@ -123,35 +162,22 @@ export function ContactForm({
           </div>
         </div>
 
-        <div className="grid gap-5 sm:grid-cols-2">
-          <div>
-            <label htmlFor="service" className="text-sm font-medium">
-              {L.service}
-            </label>
-            <select
-              id="service"
-              value={values.service}
-              onChange={(e) => set("service", e.target.value as ServiceChoice)}
-              className={inputClass}
-            >
-              {SITE.contact.serviceOptions.map((o) => (
-                <option key={o.value} value={o.value}>
-                  {o.label}
-                </option>
-              ))}
-            </select>
-          </div>
-          <div>
-            <label htmlFor="budget" className="text-sm font-medium">
-              {L.budget}
-            </label>
-            <input
-              id="budget"
-              value={values.budget}
-              onChange={(e) => set("budget", e.target.value)}
-              className={inputClass}
-            />
-          </div>
+        <div>
+          <label htmlFor="service" className="text-sm font-medium">
+            {L.service}
+          </label>
+          <select
+            id="service"
+            value={values.service}
+            onChange={(e) => set("service", e.target.value as ServiceChoice)}
+            className={inputClass}
+          >
+            {SITE.contact.serviceOptions.map((o) => (
+              <option key={o.value} value={o.value}>
+                {o.label}
+              </option>
+            ))}
+          </select>
         </div>
 
         <div>
@@ -161,7 +187,7 @@ export function ContactForm({
           <textarea
             id="message"
             ref={messageRef}
-            rows={5}
+            rows={4}
             value={values.message}
             onChange={(e) => set("message", e.target.value)}
             className={`${inputClass} resize-y`}
@@ -181,13 +207,18 @@ export function ContactForm({
           onChange={(e) => set("botcheck", e.target.checked)}
         />
 
-        <div className="flex flex-wrap items-center gap-4">
+        <div className="grid gap-3">
           <button
             type="submit"
             disabled={status === "sending"}
-            className="rounded-[4px] bg-ink px-5 py-3 text-sm font-semibold text-bench disabled:opacity-60"
+            className="flex h-11 items-center justify-center gap-2 rounded-xl bg-ink px-8 font-medium text-panel shadow-[0_1px_3px_rgb(0_0_0/0.1)] transition-colors hover:bg-ink/90 disabled:opacity-60"
           >
             {status === "sending" ? SITE.contact.sending : SITE.contact.submit}
+            {status !== "sending" && (
+              <svg viewBox="0 0 12 12" className="size-3" aria-hidden="true">
+                <path d="M3 9l6-6M4 3h5v5" fill="none" stroke="currentColor" strokeWidth="1.4" />
+              </svg>
+            )}
           </button>
           <p aria-live="polite" className="text-sm">
             {status === "sent" && SITE.contact.success}
@@ -207,7 +238,55 @@ export function ContactForm({
           </p>
         </div>
       </form>
+      </div>
     </section>
+  );
+}
+
+function CopyEmail({ email }: { email: string }) {
+  const [copied, setCopied] = useState(false);
+
+  useEffect(() => {
+    if (!copied) return;
+    const t = setTimeout(() => setCopied(false), 2000);
+    return () => clearTimeout(t);
+  }, [copied]);
+
+  async function copy() {
+    try {
+      await navigator.clipboard.writeText(email);
+      setCopied(true);
+    } catch {
+      // Clipboard blocked: the address is still there to select by hand.
+    }
+  }
+
+  return (
+    <div>
+      <p className="text-xs font-semibold uppercase tracking-[0.22em] text-muted">Email</p>
+      <div className="mt-3 flex flex-wrap items-center gap-3">
+        <a
+          href={`mailto:${email}`}
+          className="break-all text-2xl font-semibold tracking-[-0.03em] md:text-[1.75rem]"
+        >
+          {email}
+        </a>
+        <button
+          type="button"
+          onClick={copy}
+          className="grid size-8 place-items-center rounded-md text-ink transition-colors hover:bg-panel"
+        >
+          <svg viewBox="0 0 16 16" className="size-[18px]" aria-hidden="true">
+            <rect x="5.5" y="5.5" width="8" height="8" rx="1.6" fill="none" stroke="currentColor" strokeWidth="1.4" />
+            <path d="M10.5 3.5v-.4A1.6 1.6 0 0 0 8.9 1.5H3.1a1.6 1.6 0 0 0-1.6 1.6v5.8a1.6 1.6 0 0 0 1.6 1.6h.4" fill="none" stroke="currentColor" strokeWidth="1.4" />
+          </svg>
+          <span className="sr-only">Copy email</span>
+        </button>
+        <span aria-live="polite" className="text-sm text-muted">
+          {copied ? "Copied" : ""}
+        </span>
+      </div>
+    </div>
   );
 }
 

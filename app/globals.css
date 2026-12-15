@@ -281,3 +281,23 @@ html {
   background: rgb(0 0 0 / 0.3);
   filter: blur(5px);
 }
+
+/* Selected work: each website card glides in from its side the first time it comes into view. */
+@keyframes card-glide {
+  from {
+    translate: var(--glide-x) 0;
+    opacity: 0.48;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-glide] {
+    --glide-x: calc(-1 * clamp(10px, 3vw, 42px));
+  }
+  [data-glide="right"] {
+    --glide-x: clamp(10px, 3vw, 42px);
+  }
+  [data-glide][data-reveal="visible"]:not(:focus-within) > :first-child {
+    animation: card-glide 0.6s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0s) backwards;
+  }
+}
+

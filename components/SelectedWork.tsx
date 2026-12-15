@@ -1,4 +1,7 @@
 import Image from "next/image";
+import { GlideIn } from "@/components/GlideIn";
+import { VideoEdits } from "@/components/VideoEdits";
+import { isVideoWork } from "@/lib/videoWork";
 import { PROJECTS } from "@/content/projects";
 import { SITE } from "@/content/site";
 import type { Project } from "@/content/types";
@@ -7,10 +10,11 @@ type Site = Project & { media: Extract<Project["media"], { type: "site" }> };
 
 const isSite = (p: Project): p is Site => p.track === "web" && p.media.type === "site";
 
-/** The website projects again, below the hero, as browser-window cards. */
+/** The website and video projects again, below the hero: browser-window and upright cards. */
 export function SelectedWork({ projects = PROJECTS }: { projects?: Project[] }) {
   const sites = projects.filter(isSite);
-  if (sites.length === 0) return null;
+  const videos = projects.filter(isVideoWork);
+  if (sites.length === 0 && videos.length === 0) return null;
 
   return (
     <section
@@ -22,13 +26,24 @@ export function SelectedWork({ projects = PROJECTS }: { projects?: Project[] }) 
         {SITE.work.heading}
       </h2>
       <p className="mt-3 max-w-[56ch] leading-relaxed text-muted">{SITE.work.intro}</p>
-      <ul className="mt-10 grid gap-7 md:grid-cols-2">
-        {sites.map((site) => (
-          <li key={site.id} className="min-w-0">
-            <SiteCard site={site} />
-          </li>
-        ))}
-      </ul>
+
+      {sites.length > 0 && (
+        <div className="mt-12">
+          <h3 id="websites-heading" className="text-xl font-semibold tracking-[-0.02em]">
+            {SITE.work.websitesHeading}
+          </h3>
+          <ul aria-labelledby="websites-heading" className="mt-6 grid gap-7 md:grid-cols-2">
+            {sites.map((site, i) => (
+              // Left-column cards come in from the left, right-column ones from the right, a beat later.
+              <GlideIn key={site.id} side={i % 2 ? "right" : "left"} delay={i % 2 ? 0.085 : 0}>
+                <SiteCard site={site} />
+              </GlideIn>
+            ))}
+          </ul>
+        </div>
+      )}
+
+      {videos.length > 0 && <VideoEdits videos={videos} />}
     </section>
   );
 }

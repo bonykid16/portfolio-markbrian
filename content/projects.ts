@@ -86,4 +86,20 @@ export const PROJECTS: Project[] = [
     media: { type: "site", screenshot: "/work/samples/web-2.svg", url: "#" },
     sample: true,
   },
+  {
+    id: "sample-booking",
+    title: "Sample booking page",
+    track: "web",
+    description: "A page where clients pick a service and book a time slot.",
+    media: { type: "site", screenshot: "/work/samples/web-3.svg", url: "#" },
+    sample: true,
+  },
+  {
+    id: "sample-shop",
+    title: "Sample shop page",
+    track: "web",
+    description: "A small online shop with products, prices and a Messenger order button.",
+    media: { type: "site", screenshot: "/work/samples/web-4.svg", url: "#" },
+    sample: true,
+  },
 ];

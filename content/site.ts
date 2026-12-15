@@ -1,4 +1,4 @@
-import type { TrackId } from "./types";
+import type { SocialPlatform, TrackId } from "./types";
 
 /** All the words on the page. Edit them here without touching components. */
 export const SITE = {
@@ -20,7 +20,9 @@ export const SITE = {
 
   work: {
     heading: "Selected work",
-    intro: "Websites I designed and built for small businesses.",
+    intro: "Websites and videos I made for small businesses.",
+    websitesHeading: "Websites",
+    videosHeading: "Video edits",
   },
 
   services: {
@@ -92,13 +94,18 @@ export const SITE = {
   },
 
   contact: {
-    heading: "Tell me about your project",
-    sub: "Your message goes straight to my email.",
+    heading: ["Got a project?", "Let's make it."],
+    sub: "Tell me what you need, who it's for and when you need it. I'll reply with ideas and a price.",
+    formHeading: "Send a message",
+    formSub: "Name, email and a few lines are enough. It goes straight to my inbox.",
+    // Your public email, shown with a copy button. Leave empty to hide it.
+    email: "",
+    // Your profiles, shown as round icons. platform: facebook, instagram, tiktok, youtube or linkedin.
+    socials: [] as { platform: SocialPlatform; href: string }[],
     labels: {
       name: "Name",
       email: "Email",
       service: "Which service",
-      budget: "Budget (optional)",
       message: "Message",
     },
     serviceOptions: [

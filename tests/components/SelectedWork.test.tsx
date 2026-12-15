@@ -1,4 +1,5 @@
 import { render, screen, within } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
 import { SelectedWork } from "@/components/SelectedWork";
 import type { Project } from "@/content/types";
 
@@ -32,17 +33,40 @@ const sampleSite: Project = {
   sample: true,
 };
 
-test("selected work shows only websites, one card each", () => {
+const pubmat: Project = {
+  id: "pubmat",
+  title: "Pubmat",
+  track: "social",
+  description: "A post.",
+  media: { type: "images", srcs: ["/p.svg"] },
+};
+const promo: Project = {
+  id: "promo",
+  title: "Promo edit",
+  track: "video",
+  description: "30s promo.",
+  media: { type: "images", srcs: ["/promo.svg"] },
+  sample: true,
+};
+
+const websites = () => screen.getByRole("list", { name: "Websites" });
+const videos = () => screen.getByRole("list", { name: "Video edits" });
+
+test("websites get one card each, in their own list", () => {
   render(<SelectedWork projects={[reel, liveSite, sampleSite]} />);
   expect(screen.getByRole("heading", { level: 2, name: "Selected work" })).toBeInTheDocument();
-  const cards = screen.getAllByRole("listitem");
-  expect(cards).toHaveLength(2);
-  expect(screen.queryByText("Reel A")).toBeNull();
+  expect(within(websites()).getAllByRole("listitem")).toHaveLength(2);
+  expect(within(websites()).queryByText("Reel A")).toBeNull();
+});
+
+test("the site shows four websites", () => {
+  render(<SelectedWork />);
+  expect(within(websites()).getAllByRole("listitem")).toHaveLength(4);
 });
 
 test("a website card shows its address, label, year, title and links", () => {
   render(<SelectedWork projects={[liveSite]} />);
-  const card = screen.getByRole("listitem");
+  const card = within(websites()).getByRole("listitem");
   expect(within(card).getByText("bakery.example.com")).toBeInTheDocument();
   expect(within(card).getByText("Website")).toBeInTheDocument();
   expect(within(card).getByText("2026")).toBeInTheDocument();
@@ -57,17 +81,46 @@ test("a website card shows its address, label, year, title and links", () => {
 
 test("a sample site is tagged and has no links", () => {
   render(<SelectedWork projects={[sampleSite]} />);
-  const card = screen.getByRole("listitem");
+  const card = within(websites()).getByRole("listitem");
   expect(within(card).getByText("Sample")).toBeInTheDocument();
   expect(within(card).queryByRole("link")).toBeNull();
 });
 
-test("the section is left out when there are no websites yet", () => {
-  const { container } = render(<SelectedWork projects={[reel]} />);
+test("the section is left out when there are no websites or videos yet", () => {
+  const { container } = render(<SelectedWork projects={[pubmat]} />);
   expect(container).toBeEmptyDOMElement();
 });
 
 test("a site without a desktop screenshot falls back to its phone screenshot", () => {
   render(<SelectedWork projects={[sampleSite]} />);
   expect(screen.getByAltText("Sample site, home page").getAttribute("src")).toContain("s2.svg");
+});
+
+test("cards glide in from alternate sides, the second a beat later", () => {
+  render(<SelectedWork projects={[liveSite, sampleSite]} />);
+  const [first, second] = within(websites()).getAllByRole("listitem");
+  expect(first).toHaveAttribute("data-glide", "left");
+  expect(second).toHaveAttribute("data-glide", "right");
+  expect(second.style.getPropertyValue("--reveal-delay")).toBe("0.085s");
+});
+
+test("video edits and animated shorts get upright cards with a title and kind", () => {
+  render(<SelectedWork projects={[reel, promo, pubmat]} />);
+  const items = within(videos()).getAllByRole("listitem");
+  expect(items).toHaveLength(2);
+  expect(within(items[0]).getByText("Reel A")).toBeInTheDocument();
+  expect(within(items[0]).getByText("Animated short")).toBeInTheDocument();
+  expect(within(items[1]).getByText("Video edit")).toBeInTheDocument();
+  expect(within(items[1]).getByText("Sample")).toBeInTheDocument();
+  expect(within(videos()).queryByText("Pubmat")).toBeNull();
+});
+
+test("clicking a video opens it in a player that closes again", async () => {
+  render(<SelectedWork projects={[reel]} />);
+  await userEvent.click(screen.getByRole("button", { name: "Play Reel A" }));
+  const player = screen.getByRole("dialog", { name: "Reel A" });
+  expect(player.querySelector("video")?.getAttribute("src")).toBe("/a.mp4");
+  await userEvent.click(within(player).getByRole("button", { name: "Close" }));
+  expect(screen.queryByRole("dialog")).toBeNull();
+  expect(screen.getByRole("button", { name: "Play Reel A" })).toHaveFocus();
 });
