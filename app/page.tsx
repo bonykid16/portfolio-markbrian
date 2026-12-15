@@ -6,6 +6,7 @@ import { SelectedWork } from "@/components/SelectedWork";
 import { Services } from "@/components/Services";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
+import { Tools } from "@/components/Tools";
 
 export default function Home() {
   return (
@@ -17,6 +18,7 @@ export default function Home() {
         <Services />
         <HowIWork />
         <About />
+        <Tools />
         <ContactForm />
       </main>
       <SiteFooter />

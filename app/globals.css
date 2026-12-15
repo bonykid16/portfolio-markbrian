@@ -60,7 +60,7 @@ html {
 }
 .tool-card {
   display: flex;
-  width: 8.5rem;
+  width: 10rem;
   flex: none;
   flex-direction: column;
   align-items: center;
@@ -73,8 +73,8 @@ html {
     color 0.3s;
 }
 .tool-card img {
-  width: 3.25rem;
-  height: 3.25rem;
+  width: 4rem;
+  height: 4rem;
 }
 /* Spotlight: while the pointer is on a logo, every other logo fades back. */
 .tools-track:has(.tool-card:hover) .tool-card {

@@ -23,43 +23,6 @@ export function About() {
       <div className="md:pt-2">
         <AskMe />
       </div>
-
-      <div className="min-w-0 md:col-span-2">
-        <h3 id="tools-heading" className="border-t border-line pt-4 font-semibold tracking-[-0.02em]">
-          {about.toolsHeading}
-        </h3>
-        <div className="tools-strip mt-2">
-          <div className="tools-track">
-            <ToolList />
-            <ToolList copy />
-          </div>
-        </div>
-      </div>
     </section>
-  );
-}
-
-type Tool = (typeof SITE.about.tools)[number];
-
-function ToolList({ copy = false }: { copy?: boolean }) {
-  return (
-    <ul
-      aria-labelledby={copy ? undefined : "tools-heading"}
-      aria-hidden={copy || undefined}
-      className={copy ? "tools-copy" : "tools-list"}
-    >
-      {SITE.about.tools.map((tool: Tool) => (
-        <li
-          key={tool.name}
-          className="tool-card"
-        >
-          {tool.logo && (
-            // eslint-disable-next-line @next/next/no-img-element -- tiny local SVG, nothing to optimise
-            <img src={tool.logo} alt="" width={52} height={52} className="object-contain" />
-          )}
-          <span className="text-[13px] font-semibold leading-tight">{tool.name}</span>
-        </li>
-      ))}
-    </ul>
   );
 }
