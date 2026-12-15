@@ -301,3 +301,203 @@ html {
   }
 }
 
+
+/* A hairline between sections, centered in the gap and barely visible. */
+main > section + section {
+  position: relative;
+}
+main > section + section::before {
+  content: "";
+  position: absolute;
+  top: -3rem;
+  left: 1.25rem;
+  right: 1.25rem;
+  height: 1px;
+  background: rgb(31 31 34 / 0.07);
+}
+@media (min-width: 768px) {
+  main > section + section::before {
+    top: -4rem;
+    left: 2rem;
+    right: 2rem;
+  }
+}
+
+/* A block in the four track colors peeks out behind the contact card. */
+.contact-tilt::before {
+  content: "";
+  position: absolute;
+  inset: -14px -14px 14px 14px;
+  border-radius: 24px;
+  background: linear-gradient(135deg, var(--color-animation), var(--color-social) 45%, var(--color-video) 70%, var(--color-web));
+}
+
+/* Services: the stage swaps with a short rise, and each service has a small looping sketch. */
+.sk-scene {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  opacity: 0;
+  transform: scale(0.94);
+  transition: opacity 0.45s, transform 0.45s;
+}
+.sk-scene[data-on] {
+  opacity: 1;
+  transform: none;
+}
+.sk-phone {
+  width: 7.5rem;
+  height: 14.4rem;
+  border-radius: 1.4rem;
+  background: var(--color-ink);
+  padding: 0.5rem;
+}
+.sk-phone i {
+  display: block;
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 0.95rem;
+  background: rgb(255 255 255 / 0.4);
+}
+.sk-ball {
+  position: absolute;
+  left: 50%;
+  bottom: 0.9rem;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin-left: -1.375rem;
+  border-radius: 50%;
+  background: var(--color-ink);
+}
+.sk-ball::after {
+  content: "";
+  position: absolute;
+  left: 0.55rem;
+  top: 0.85rem;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 1rem 0 #fff;
+}
+.sk-timeline {
+  position: relative;
+  display: grid;
+  width: 78%;
+  gap: 0.5rem;
+}
+.sk-timeline i {
+  display: block;
+  height: 1.6rem;
+  border-radius: 0.4rem;
+  background: var(--color-ink);
+  transform-origin: left;
+}
+.sk-timeline i:nth-child(1) { opacity: 0.85; }
+.sk-timeline i:nth-child(2) { width: 70%; opacity: 0.6; }
+.sk-timeline i:nth-child(3) { width: 45%; margin-left: 25%; opacity: 0.4; }
+.sk-timeline::after {
+  content: "";
+  position: absolute;
+  top: -0.6rem;
+  bottom: -0.6rem;
+  left: 0;
+  width: 2px;
+  background: var(--color-playhead);
+}
+.sk-pubs {
+  display: grid;
+  width: 84%;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.5rem;
+}
+.sk-pubs i {
+  display: block;
+  aspect-ratio: 4 / 5;
+  border-radius: 0.5rem;
+  background: rgb(255 255 255 / 0.55);
+}
+.sk-pubs i:nth-child(2) { background: var(--color-ink); }
+.sk-browser {
+  position: relative;
+  width: 84%;
+  height: 70%;
+  padding: 1.6rem 0.9rem 0.9rem;
+  border-radius: 0.65rem;
+  background: #fff;
+  box-shadow: 0 8px 20px rgb(0 0 0 / 0.14);
+}
+.sk-browser::before {
+  content: "";
+  position: absolute;
+  left: 0.6rem;
+  top: 0.55rem;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #ccc;
+  box-shadow: 10px 0 #ccc, 20px 0 #ccc;
+}
+.sk-browser i {
+  display: block;
+  height: 0.6rem;
+  margin-bottom: 0.55rem;
+  border-radius: 0.3rem;
+  background: #e3e3e3;
+  transform-origin: left;
+}
+.sk-browser i:nth-child(1) { width: 60%; height: 1.1rem; background: var(--color-web); }
+.sk-browser i:nth-child(2) { width: 90%; }
+.sk-browser i:nth-child(3) { width: 75%; }
+@media (prefers-reduced-motion: no-preference) {
+  .service-in {
+    animation: service-in 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  @keyframes service-in {
+    from { opacity: 0; transform: translateY(6px); }
+  }
+  .sk-ball { animation: sk-bounce 1s ease-in-out infinite; }
+  @keyframes sk-bounce {
+    50% { transform: translateY(-6.8rem) scaleY(1.08); }
+  }
+  .sk-timeline i { animation: sk-grow 1.6s ease-out infinite alternate; }
+  .sk-timeline i:nth-child(2) { animation-delay: 0.2s; }
+  .sk-timeline i:nth-child(3) { animation-delay: 0.4s; }
+  @keyframes sk-grow { from { transform: scaleX(0.3); } }
+  .sk-timeline::after { animation: sk-scan 2.4s linear infinite; }
+  @keyframes sk-scan { from { left: 0; } to { left: 100%; } }
+  .sk-pubs i { animation: sk-pop 2s ease-in-out infinite; }
+  .sk-pubs i:nth-child(2) { animation-delay: 0.25s; }
+  .sk-pubs i:nth-child(3) { animation-delay: 0.5s; }
+  @keyframes sk-pop { 50% { transform: translateY(-0.6rem); } }
+  .sk-browser i { animation: sk-load 2.2s ease-out infinite alternate; }
+  .sk-browser i:nth-child(3) { animation-delay: 0.2s; }
+  .sk-browser i:nth-child(4) { animation-delay: 0.4s; }
+  @keyframes sk-load { from { transform: scaleX(0.2); } }
+}
+
+/* How a project goes: chat bubbles pop in and the typing dots bounce. */
+.chat-typing {
+  display: flex;
+  gap: 4px;
+}
+.chat-typing i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--color-ink);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .chat-bubble {
+    animation: chat-pop 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  @keyframes chat-pop {
+    from { opacity: 0; transform: translateY(10px) scale(0.96); }
+  }
+  .chat-typing i { animation: chat-dot 1s infinite; }
+  .chat-typing i:nth-child(2) { animation-delay: 0.15s; }
+  .chat-typing i:nth-child(3) { animation-delay: 0.3s; }
+  @keyframes chat-dot { 50% { transform: translateY(-4px); opacity: 0.4; } }
+}

@@ -1,3 +1,4 @@
+import { AskMe } from "@/components/AskMe";
 import { SITE } from "@/content/site";
 
 export function About() {
@@ -20,14 +21,7 @@ export function About() {
       </div>
 
       <div className="md:pt-2">
-        <dl className="grid grid-cols-[auto_1fr] gap-x-6 gap-y-3 border-t border-line pt-4 text-[15px]">
-          {about.facts.map((f) => (
-            <div key={f.label} className="contents">
-              <dt className="text-muted">{f.label}</dt>
-              <dd className="font-medium">{f.value}</dd>
-            </div>
-          ))}
-        </dl>
+        <AskMe />
       </div>
 
       <div className="min-w-0 md:col-span-2">

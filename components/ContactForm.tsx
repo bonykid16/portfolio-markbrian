@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type FormEvent } from "react";
 import { SocialIcon, SOCIAL_LABEL } from "@/components/SocialIcon";
 import { SITE } from "@/content/site";
 import type { SocialPlatform } from "@/content/types";
@@ -28,6 +28,15 @@ const FIELD_ORDER: Field[] = ["name", "email", "message"];
 
 const inputClass =
   "mt-2 w-full rounded-xl border border-line/80 bg-white/60 px-4 py-2.5 text-sm text-ink shadow-[0_1px_2px_rgb(0_0_0/0.05)] placeholder:text-muted/80 focus-visible:border-ink/40 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ink/40 aria-[invalid=true]:border-error";
+
+// Each chip wears its track's color, the same as the timeline above.
+const SERVICE_COLOR: Record<ServiceChoice, string> = {
+  animation: "var(--color-animation)",
+  video: "var(--color-video)",
+  social: "var(--color-social)",
+  web: "var(--color-web)",
+  unsure: "var(--color-line)",
+};
 
 type Fallback = { label: string; href: string };
 
@@ -87,9 +96,9 @@ export function ContactForm({
     <section
       id="contact"
       aria-labelledby="contact-heading"
-      className="mx-auto mt-24 grid max-w-6xl items-start gap-12 px-5 md:mt-32 md:grid-cols-[1.1fr_1fr] md:gap-14 md:px-8"
+      className="mx-auto mt-24 grid max-w-6xl items-stretch gap-12 px-5 md:mt-32 md:grid-cols-[1.1fr_1fr] md:gap-14 md:px-8"
     >
-      <div className="flex h-full flex-col">
+      <div className="flex flex-col">
         <h2
           id="contact-heading"
           className="text-5xl font-semibold leading-[0.92] tracking-[-0.055em] sm:text-6xl lg:text-[4.5rem]"
@@ -103,14 +112,14 @@ export function ContactForm({
           <div className="mt-12 md:mt-auto md:pt-16">
             {email && <CopyEmail email={email} />}
             {socials.length > 0 && (
-              <ul aria-label="Social links" className="mt-6 flex gap-3">
+              <ul aria-label="Social links" className="mt-5 flex gap-3">
                 {socials.map((s) => (
                   <li key={s.platform}>
                     <a
                       href={s.href}
                       target="_blank"
                       rel="noreferrer"
-                      className="grid size-9 place-items-center rounded-full border border-line bg-panel text-ink shadow-[0_1px_2px_rgb(0_0_0/0.05)] transition-colors hover:bg-white"
+                      className="grid size-9 place-items-center rounded-full border border-line bg-panel text-ink transition-colors hover:bg-white"
                     >
                       <SocialIcon platform={s.platform} />
                       <span className="sr-only">{SOCIAL_LABEL[s.platform]}</span>
@@ -123,121 +132,131 @@ export function ContactForm({
         )}
       </div>
 
-      <div className="rounded-2xl border border-line/80 bg-panel p-6 shadow-[0_1px_3px_rgb(0_0_0/0.06)] md:p-8">
-        <h3 className="text-2xl font-semibold tracking-[-0.02em] md:text-[1.75rem]">{SITE.contact.formHeading}</h3>
-        <p className="mt-2 text-sm text-muted">{SITE.contact.formSub}</p>
+      {/* A block of the four track colors peeks out behind the card. */}
+      <div className="contact-tilt relative">
+        <div className="relative rounded-2xl border border-line/80 bg-panel p-6 shadow-[0_1px_3px_rgb(0_0_0/0.06)] md:p-8">
+          <h3 className="text-2xl font-semibold tracking-[-0.02em] md:text-[1.75rem]">
+            {SITE.contact.formHeading}
+          </h3>
+          <p className="mt-2 text-sm text-muted">{SITE.contact.formSub}</p>
 
-      <form noValidate onSubmit={onSubmit} className="mt-7 grid gap-5">
-        <div className="grid gap-5">
-          <div>
-            <label htmlFor="name" className="text-sm font-medium">
-              {L.name}
-            </label>
+          <form noValidate onSubmit={onSubmit} className="mt-6 grid gap-5">
+            <div>
+              <label htmlFor="name" className="text-sm font-medium">
+                {L.name}
+              </label>
+              <input
+                id="name"
+                ref={nameRef}
+                autoComplete="name"
+                placeholder="Your name"
+                value={values.name}
+                onChange={(e) => set("name", e.target.value)}
+                className={inputClass}
+                {...errorProps("name")}
+              />
+              <ErrorText field="name" message={errors.name} />
+            </div>
+
+            <div>
+              <label htmlFor="email" className="text-sm font-medium">
+                {L.email}
+              </label>
+              <input
+                id="email"
+                ref={emailRef}
+                type="email"
+                autoComplete="email"
+                placeholder="you@example.com"
+                value={values.email}
+                onChange={(e) => set("email", e.target.value)}
+                className={inputClass}
+                {...errorProps("email")}
+              />
+              <ErrorText field="email" message={errors.email} />
+            </div>
+
+            <fieldset>
+              <legend id="service-label" className="text-sm font-medium">
+                {L.service}
+              </legend>
+              <div role="radiogroup" aria-labelledby="service-label" className="mt-2.5 flex flex-wrap gap-2">
+                {SITE.contact.serviceOptions.map((o) => (
+                  <label key={o.value} className="cursor-pointer">
+                    <input
+                      type="radio"
+                      name="service"
+                      value={o.value}
+                      checked={values.service === o.value}
+                      onChange={() => set("service", o.value as ServiceChoice)}
+                      className="peer sr-only"
+                    />
+                    <span
+                      style={{ "--chip": SERVICE_COLOR[o.value as ServiceChoice] } as CSSProperties}
+                      className="flex items-center gap-2 rounded-full border border-line bg-white/60 px-3.5 py-2 text-[13.5px] transition-colors before:size-2.5 before:rounded-full before:bg-[var(--chip)] hover:bg-white peer-checked:border-ink peer-checked:bg-ink peer-checked:text-panel peer-focus-visible:ring-2 peer-focus-visible:ring-ink/40 peer-focus-visible:ring-offset-2"
+                    >
+                      {o.label}
+                    </span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+
+            <div>
+              <label htmlFor="message" className="text-sm font-medium">
+                {L.message}
+              </label>
+              <textarea
+                id="message"
+                ref={messageRef}
+                rows={4}
+                placeholder="What are we creating?"
+                value={values.message}
+                onChange={(e) => set("message", e.target.value)}
+                className={`${inputClass} resize-y`}
+                {...errorProps("message")}
+              />
+              <ErrorText field="message" message={errors.message} />
+            </div>
+
+            {/* Honeypot for spam bots; hidden from people and screen readers. */}
             <input
-              id="name"
-              ref={nameRef}
-              autoComplete="name"
-              value={values.name}
-              onChange={(e) => set("name", e.target.value)}
-              className={inputClass}
-              {...errorProps("name")}
+              type="checkbox"
+              name="botcheck"
+              tabIndex={-1}
+              aria-hidden="true"
+              className="hidden"
+              checked={values.botcheck}
+              onChange={(e) => set("botcheck", e.target.checked)}
             />
-            <ErrorText field="name" message={errors.name} />
-          </div>
-          <div>
-            <label htmlFor="email" className="text-sm font-medium">
-              {L.email}
-            </label>
-            <input
-              id="email"
-              ref={emailRef}
-              type="email"
-              autoComplete="email"
-              value={values.email}
-              onChange={(e) => set("email", e.target.value)}
-              className={inputClass}
-              {...errorProps("email")}
-            />
-            <ErrorText field="email" message={errors.email} />
-          </div>
-        </div>
 
-        <div>
-          <label htmlFor="service" className="text-sm font-medium">
-            {L.service}
-          </label>
-          <select
-            id="service"
-            value={values.service}
-            onChange={(e) => set("service", e.target.value as ServiceChoice)}
-            className={inputClass}
-          >
-            {SITE.contact.serviceOptions.map((o) => (
-              <option key={o.value} value={o.value}>
-                {o.label}
-              </option>
-            ))}
-          </select>
-        </div>
-
-        <div>
-          <label htmlFor="message" className="text-sm font-medium">
-            {L.message}
-          </label>
-          <textarea
-            id="message"
-            ref={messageRef}
-            rows={4}
-            value={values.message}
-            onChange={(e) => set("message", e.target.value)}
-            className={`${inputClass} resize-y`}
-            {...errorProps("message")}
-          />
-          <ErrorText field="message" message={errors.message} />
-        </div>
-
-        {/* Honeypot for spam bots; hidden from people and screen readers. */}
-        <input
-          type="checkbox"
-          name="botcheck"
-          tabIndex={-1}
-          aria-hidden="true"
-          className="hidden"
-          checked={values.botcheck}
-          onChange={(e) => set("botcheck", e.target.checked)}
-        />
-
-        <div className="grid gap-3">
-          <button
-            type="submit"
-            disabled={status === "sending"}
-            className="flex h-11 items-center justify-center gap-2 rounded-xl bg-ink px-8 font-medium text-panel shadow-[0_1px_3px_rgb(0_0_0/0.1)] transition-colors hover:bg-ink/90 disabled:opacity-60"
-          >
-            {status === "sending" ? SITE.contact.sending : SITE.contact.submit}
-            {status !== "sending" && (
-              <svg viewBox="0 0 12 12" className="size-3" aria-hidden="true">
-                <path d="M3 9l6-6M4 3h5v5" fill="none" stroke="currentColor" strokeWidth="1.4" />
-              </svg>
-            )}
-          </button>
-          <p aria-live="polite" className="text-sm">
-            {status === "sent" && SITE.contact.success}
-            {status === "error" && (
-              <span className="text-error">
-                {SITE.contact.error}
-                {fallback.href && (
-                  <>
-                    {" "}
-                    <a href={fallback.href} className="font-medium underline underline-offset-2">
-                      {fallback.label}
-                    </a>
-                  </>
+            <div className="grid gap-3">
+              <button
+                type="submit"
+                disabled={status === "sending"}
+                className="flex h-11 items-center justify-center rounded-xl bg-ink px-8 font-medium text-panel shadow-[0_1px_3px_rgb(0_0_0/0.1)] transition-colors hover:bg-ink/90 disabled:opacity-60"
+              >
+                {status === "sending" ? SITE.contact.sending : SITE.contact.submit}
+              </button>
+              <p aria-live="polite" className="text-sm">
+                {status === "sent" && SITE.contact.success}
+                {status === "error" && (
+                  <span className="text-error">
+                    {SITE.contact.error}
+                    {fallback.href && (
+                      <>
+                        {" "}
+                        <a href={fallback.href} className="font-medium underline underline-offset-2">
+                          {fallback.label}
+                        </a>
+                      </>
+                    )}
+                  </span>
                 )}
-              </span>
-            )}
-          </p>
+              </p>
+            </div>
+          </form>
         </div>
-      </form>
       </div>
     </section>
   );
@@ -263,11 +282,11 @@ function CopyEmail({ email }: { email: string }) {
 
   return (
     <div>
-      <p className="text-xs font-semibold uppercase tracking-[0.22em] text-muted">Email</p>
-      <div className="mt-3 flex flex-wrap items-center gap-3">
+      <p className="text-sm text-muted">Prefer to write directly?</p>
+      <div className="mt-1 flex flex-wrap items-center gap-2">
         <a
           href={`mailto:${email}`}
-          className="break-all text-2xl font-semibold tracking-[-0.03em] md:text-[1.75rem]"
+          className="break-all text-xl font-semibold tracking-[-0.02em] md:text-2xl"
         >
           {email}
         </a>

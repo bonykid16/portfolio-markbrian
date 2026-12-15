@@ -23,7 +23,7 @@ test("sends the chosen service", async () => {
   const submit = vi.fn().mockResolvedValue({ ok: true });
   render(<ContactForm submit={submit} />);
   await fillValid();
-  await userEvent.selectOptions(screen.getByLabelText("Which service"), "Animated reel");
+  await userEvent.click(screen.getByRole("radio", { name: "Animated reel" }));
   await userEvent.click(screen.getByRole("button", { name: "Send message" }));
   expect(submit.mock.calls[0][0]).toMatchObject({ name: "Ana", service: "animation", botcheck: false });
 });
@@ -78,10 +78,25 @@ test("a failed send offers another way to reach me when one is set", async () =>
   );
 });
 
-test("the heading reads as two lines and the form sits in its own card", () => {
+test("the heading has two lines and the form sits in a card with its own heading", () => {
   render(<ContactForm />);
-  expect(screen.getByRole("heading", { level: 2 })).toHaveTextContent(/\S+.*\S+/);
+  expect(screen.getByRole("heading", { level: 2 })).toHaveTextContent("Got a project?Let's make it.");
   expect(screen.getByRole("heading", { level: 3, name: "Send a message" })).toBeInTheDocument();
+  expect(screen.queryByLabelText(/Budget/)).toBeNull();
+});
+
+test("the service is picked from colored chips, with Not sure yet chosen to start", () => {
+  render(<ContactForm />);
+  const group = screen.getByRole("radiogroup", { name: "What do you need?" });
+  expect(within(group).getAllByRole("radio")).toHaveLength(5);
+  expect(within(group).getByRole("radio", { name: "Not sure yet" })).toBeChecked();
+});
+
+test("choosing a chip moves the selection to it", async () => {
+  render(<ContactForm />);
+  await userEvent.click(screen.getByRole("radio", { name: "Website" }));
+  expect(screen.getByRole("radio", { name: "Website" })).toBeChecked();
+  expect(screen.getByRole("radio", { name: "Not sure yet" })).not.toBeChecked();
 });
 
 test("no email or social links show until they are set", () => {

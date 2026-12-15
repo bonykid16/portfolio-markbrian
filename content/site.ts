@@ -53,11 +53,32 @@ export const SITE = {
 
   process: {
     heading: "How a project goes",
+    // ask and answer are a sample chat for each step. Rewrite them in your own words.
     steps: [
-      { title: "Talk about the project", body: "You tell me what you need, your deadline and your budget." },
-      { title: "First draft", body: "I send a first version within the time we agreed on." },
-      { title: "Revisions", body: "You point out what to change, and I fix it." },
-      { title: "Final files", body: "You get the finished files, ready to post or publish." },
+      {
+        title: "Talk about the project",
+        body: "You tell me what you need, your deadline and your budget.",
+        ask: "Hi Mark, I need a 30 second promo for our bakery. Deadline is the end of the month.",
+        answer: "Got it. Send me your footage and logo, and tell me your budget. I'll confirm the plan today.",
+      },
+      {
+        title: "First draft",
+        body: "I send a first version within the time we agreed on.",
+        ask: "Any update on the promo?",
+        answer: "First draft is ready. Here is the link. Tell me what you think.",
+      },
+      {
+        title: "Revisions",
+        body: "You point out what to change, and I fix it.",
+        ask: "Love it! Can the music be calmer and the logo bigger at the end?",
+        answer: "Done. Calmer track, bigger logo. The new version is up.",
+      },
+      {
+        title: "Final files",
+        body: "You get the finished files, ready to post or publish.",
+        ask: "Perfect, we'll take it.",
+        answer: "Sending the final files now: 9:16 for Reels and 16:9 for Facebook.",
+      },
     ],
   },
 
@@ -67,12 +88,16 @@ export const SITE = {
       "I'm Mark Bonilla, a web designer and video editor in the Philippines. I also make AI-assisted ads and animated short stories. It started as a hobby; now I use those skills to help small businesses reach more customers.",
       "Before I build anything, I plan the project with you and get your approval.",
     ],
-    facts: [
-      { label: "Based in", value: "Philippines" },
-      { label: "Available for", value: "Freelance, part-time or full-time" },
-      { label: "Languages", value: "English, Filipino" },
-      { label: "Replies", value: "Within a day" },
-    ],
+    // Visitors tap a question and the answer appears in a small chat.
+    ask: {
+      greeting: "Hi, I'm Mark. Tap a question and I'll answer.",
+      questions: [
+        { question: "Where are you based?", answer: "I'm based in the Philippines." },
+        { question: "Are you available?", answer: "Yes, for freelance, part-time or full-time work." },
+        { question: "What languages do you speak?", answer: "English and Filipino." },
+        { question: "How fast do you reply?", answer: "Within a day." },
+      ],
+    },
     toolsHeading: "Tools I use",
     // logo: a file in public/tools/ (official app icons).
     tools: [
@@ -95,17 +120,17 @@ export const SITE = {
 
   contact: {
     heading: ["Got a project?", "Let's make it."],
-    sub: "Tell me what you need, who it's for and when you need it. I'll reply with ideas and a price.",
     formHeading: "Send a message",
     formSub: "Name, email and a few lines are enough. It goes straight to my inbox.",
+    sub: "Tell me what you need, who it's for and when you need it. I'll reply with ideas and a price.",
     // Your public email, shown with a copy button. Leave empty to hide it.
-    email: "",
+    email: "iammarkbonilla@gmail.com",
     // Your profiles, shown as round icons. platform: facebook, instagram, tiktok, youtube or linkedin.
     socials: [] as { platform: SocialPlatform; href: string }[],
     labels: {
       name: "Name",
       email: "Email",
-      service: "Which service",
+      service: "What do you need?",
       message: "Message",
     },
     serviceOptions: [

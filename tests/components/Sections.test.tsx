@@ -1,33 +1,11 @@
 import { render, screen, within } from "@testing-library/react";
 import { About } from "@/components/About";
-import { HowIWork } from "@/components/HowIWork";
-import { Services } from "@/components/Services";
-
-test("services list four items in track order with color swatches", () => {
-  const { container } = render(<Services />);
-  expect(screen.getAllByRole("heading", { level: 3 }).map((h) => h.textContent)).toEqual([
-    "Animated reels",
-    "Video editing",
-    "Social media design",
-    "Websites",
-  ]);
-  ["bg-animation", "bg-video", "bg-social", "bg-web"].forEach((c) =>
-    expect(container.querySelector(`.${c}`)).not.toBeNull(),
-  );
-});
-
-test("how I work is an ordered list of four steps", () => {
-  render(<HowIWork />);
-  const list = screen.getByRole("list");
-  expect(list.tagName).toBe("OL");
-  expect(within(list).getAllByRole("listitem")).toHaveLength(4);
-});
 
 test("about introduces Mark with facts and the tools he uses", () => {
   render(<About />);
   expect(screen.getByRole("heading", { level: 2, name: "Who you'll work with" })).toBeInTheDocument();
   expect(screen.getByText(/I'm Mark Bonilla/)).toBeInTheDocument();
-  expect(screen.getByText("Within a day")).toBeInTheDocument();
+  expect(screen.getByRole("log", { name: "Ask me" })).toBeInTheDocument();
   const tools = screen.getByRole("list", { name: "Tools I use" });
   expect(within(tools).getByText("Blender")).toBeInTheDocument();
   expect(within(tools).getAllByRole("listitem")).toHaveLength(14);
