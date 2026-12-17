@@ -148,13 +148,13 @@ test("cards are plain frames: no glide, shadow, gradient or old colour classes",
   expect(container.innerHTML).not.toMatch(/shadow|gradient|bg-panel|bg-bench|playhead|site-card/);
 });
 
-test("video edits and animated shorts get upright cards with a title and kind", () => {
+test("video edits and animated shorts get tiles with a title, and samples are badged", () => {
   render(<SelectedWork projects={[reel, promo, pubmat]} />);
   const items = within(videos()).getAllByRole("listitem");
   expect(items).toHaveLength(2);
   expect(within(items[0]).getByText("Reel A")).toBeInTheDocument();
-  expect(within(items[0]).getByText("Animated short")).toBeInTheDocument();
-  expect(within(items[1]).getByText("Video edit")).toBeInTheDocument();
+  expect(within(items[0]).queryByText("Sample")).toBeNull();
+  expect(within(items[1]).getByText("Promo edit")).toBeInTheDocument();
   expect(within(items[1]).getByText("Sample")).toBeInTheDocument();
   expect(within(videos()).queryByText("Pubmat")).toBeNull();
 });

@@ -3,9 +3,12 @@
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { SITE } from "@/content/site";
-import type { Project } from "@/content/types";
-import { VIDEO_KIND } from "@/lib/videoWork";
+import type { Orientation, Project } from "@/content/types";
 
+/** The order the mosaic is drawn for: wide, tall, tall, wide, then the same again. */
+const PATTERN: Orientation[] = ["landscape", "portrait", "portrait", "landscape"];
+
+const orientationOf = (p: Project): Orientation => p.orientation ?? "portrait";
 
 function posterOf(p: Project) {
   const { media } = p;
@@ -15,16 +18,20 @@ function posterOf(p: Project) {
   return undefined;
 }
 
-/** Upright cards for video edits and animated shorts; a card opens its video in a player. */
+/** A mosaic of video edits and animated shorts; a tile opens its video in a player. */
 export function VideoEdits({ videos }: { videos: Project[] }) {
   const [open, setOpen] = useState<Project | null>(null);
   const trigger = useRef<HTMLButtonElement | null>(null);
 
   function close() {
     setOpen(null);
-    // Back to the card that opened it, so keyboard users keep their place.
+    // Back to the tile that opened it, so keyboard users keep their place.
     trigger.current?.focus();
   }
+
+  // The columns 81fr 175fr 81fr give a 16:9 tile and a 9:16 tile the same height, but only when the
+  // shapes come in the pattern's order. Any other order gets equal columns, so nothing is stretched.
+  const mosaic = videos.every((v, i) => orientationOf(v) === PATTERN[i % PATTERN.length]);
 
   return (
     <div className="mt-24">
@@ -34,57 +41,139 @@ export function VideoEdits({ videos }: { videos: Project[] }) {
       >
         {SITE.work.videosHeading}
       </h3>
-      <ul aria-labelledby="videos-heading" className="mt-8 grid grid-cols-2 gap-6 lg:grid-cols-4">
+      <ul
+        aria-labelledby="videos-heading"
+        className={`mt-8 grid grid-cols-2 gap-3 ${mosaic ? "md:grid-cols-[81fr_175fr_81fr]" : "items-start md:grid-cols-4"}`}
+      >
         {videos.map((video, i) => {
-          const poster = posterOf(video);
+          const span = orientationOf(video) === "landscape" ? "col-span-2" : "col-span-1";
           return (
-            <li key={video.id} className={i % 2 ? "rise rise-late min-w-0" : "rise min-w-0"}>
-              <button
-                type="button"
-                onClick={(e) => {
-                  trigger.current = e.currentTarget;
+            <li key={video.id} className={`${i % 2 ? "rise rise-late" : "rise"} min-w-0 ${span}`}>
+              <Tile
+                video={video}
+                fill={mosaic}
+                onOpen={(button) => {
+                  trigger.current = button;
                   setOpen(video);
                 }}
-                aria-label={`Play ${video.title}`}
-                className="flex h-full w-full flex-col rounded-2xl text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
-              >
-                <span className="block rounded-[1.75rem] border border-line bg-surface p-2">
-                  <span aria-hidden="true" className="mx-auto mb-2 mt-1 block h-1 w-12 rounded-full bg-line" />
-                  <span className="relative block aspect-[9/16] w-full overflow-hidden rounded-[1.25rem] bg-ink">
-                    {poster && (
-                      <Image
-                        src={poster}
-                        alt=""
-                        fill
-                        sizes="(max-width: 1024px) 50vw, 18rem"
-                        className="object-cover"
-                      />
-                    )}
-                    <span className="absolute inset-0 grid place-items-center">
-                      <span className="grid size-12 place-items-center rounded-full bg-ink/60 text-paper">
-                        <svg viewBox="0 0 16 16" className="ml-0.5 size-4" aria-hidden="true">
-                          <path d="M4 2.5v11l9-5.5z" fill="currentColor" />
-                        </svg>
-                      </span>
-                    </span>
-                    {video.sample && (
-                      <span className="absolute left-3 top-3 rounded-full border border-line bg-paper px-2.5 py-0.5 text-xs font-medium text-ink">
-                        Sample
-                      </span>
-                    )}
-                  </span>
-                </span>
-                <span className="block px-1 pt-4">
-                  <span className="line-clamp-1 text-base font-semibold">{video.title}</span>
-                  <span className="mt-1 line-clamp-1 text-sm text-muted">{VIDEO_KIND[video.track]}</span>
-                </span>
-              </button>
+              />
             </li>
           );
         })}
       </ul>
       {open && <Player video={open} onClose={close} />}
     </div>
+  );
+}
+
+/** Hover previews are for mouse users who have not asked for less motion. */
+function canPreview() {
+  return (
+    typeof window.matchMedia === "function" &&
+    window.matchMedia("(hover: hover)").matches &&
+    !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  );
+}
+
+/** True when focus came from the keyboard; a click or a closing player should not start a preview. */
+function focusedByKeyboard(el: Element) {
+  try {
+    return el.matches(":focus-visible");
+  } catch {
+    return true;
+  }
+}
+
+function Tile({
+  video,
+  fill,
+  onOpen,
+}: {
+  video: Project;
+  /** Let the box take up the few pixels the grid gap leaves between a wide and a tall tile. */
+  fill: boolean;
+  onOpen: (button: HTMLButtonElement) => void;
+}) {
+  const player = useRef<HTMLVideoElement>(null);
+  const [previewing, setPreviewing] = useState(false);
+  const poster = posterOf(video);
+  const wide = orientationOf(video) === "landscape";
+  const { media } = video;
+
+  function startPreview() {
+    const el = player.current;
+    if (!el || !canPreview()) return;
+    // Set on the element too: browsers only allow unprompted playback when it is muted.
+    el.muted = true;
+    setPreviewing(true);
+    // A refused or interrupted play() just leaves the poster showing.
+    el.play()?.catch(() => {});
+  }
+
+  function stopPreview() {
+    const el = player.current;
+    if (!el) return;
+    el.pause();
+    el.currentTime = 0;
+    setPreviewing(false);
+  }
+
+  return (
+    <button
+      type="button"
+      onClick={(e) => {
+        stopPreview();
+        onOpen(e.currentTarget);
+      }}
+      onPointerEnter={startPreview}
+      onPointerLeave={stopPreview}
+      onFocus={(e) => focusedByKeyboard(e.currentTarget) && startPreview()}
+      onBlur={stopPreview}
+      aria-label={`Play ${video.title}`}
+      className="flex h-full w-full flex-col rounded-xl text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
+    >
+      <span
+        className={`relative block w-full overflow-hidden rounded-xl border border-line bg-surface ${wide ? "aspect-video" : "aspect-[9/16]"} ${fill ? "md:flex-1" : ""}`}
+      >
+        {poster && (
+          <Image
+            src={poster}
+            alt=""
+            fill
+            sizes={wide ? "(max-width: 768px) 100vw, 55rem" : "(max-width: 768px) 50vw, 18rem"}
+            className="object-cover"
+          />
+        )}
+        {media.type === "video" && (
+          <video
+            ref={player}
+            src={media.src}
+            preload="none"
+            muted
+            loop
+            playsInline
+            aria-hidden="true"
+            tabIndex={-1}
+            className={`absolute inset-0 h-full w-full object-cover ${previewing ? "opacity-100" : "opacity-0"}`}
+          />
+        )}
+        <span className="absolute inset-0 grid place-items-center">
+          <span className="grid size-12 place-items-center rounded-full bg-ink/60 text-paper">
+            <svg viewBox="0 0 16 16" className="ml-0.5 size-4" aria-hidden="true">
+              <path d="M4 2.5v11l9-5.5z" fill="currentColor" />
+            </svg>
+          </span>
+        </span>
+      </span>
+      <span className="flex items-center justify-center gap-2 px-1 py-3">
+        <span className="truncate text-base font-semibold">{video.title}</span>
+        {video.sample && (
+          <span className="shrink-0 rounded-full border border-line bg-paper px-2.5 py-0.5 text-xs font-medium text-ink">
+            Sample
+          </span>
+        )}
+      </span>
+    </button>
   );
 }
 
@@ -108,6 +197,7 @@ function Player({ video, onClose }: { video: Project; onClose: () => void }) {
   }
 
   const { media } = video;
+  const wide = orientationOf(video) === "landscape";
   return (
     // Escape, the Close button and the backdrop all end in the native "close" event, which is the
     // one place focus goes back to the card (the page is no longer inert by then).
@@ -118,7 +208,13 @@ function Player({ video, onClose }: { video: Project; onClose: () => void }) {
       onClick={(e) => e.target === e.currentTarget && closeDialog()}
       className="m-auto max-h-none max-w-none bg-transparent p-4 backdrop:bg-ink/90 md:p-8"
     >
-      <div className="relative aspect-[9/16] w-[min(400px,calc(100vw-2rem),calc((100dvh-4rem)*0.5625))] overflow-hidden rounded-2xl bg-ink">
+      <div
+        className={`relative overflow-hidden rounded-2xl bg-ink ${
+          wide
+            ? "aspect-video w-[min(960px,calc(100vw-2rem),calc((100dvh-4rem)*1.7778))]"
+            : "aspect-[9/16] w-[min(400px,calc(100vw-2rem),calc((100dvh-4rem)*0.5625))]"
+        }`}
+      >
         {media.type === "video" && (
           <video
             src={media.src}
@@ -139,7 +235,7 @@ function Player({ video, onClose }: { video: Project; onClose: () => void }) {
           />
         )}
         {media.type === "images" && (
-          <Image src={media.srcs[0]} alt={video.title} fill sizes="400px" className="object-contain" />
+          <Image src={media.srcs[0]} alt={video.title} fill sizes={wide ? "960px" : "400px"} className="object-contain" />
         )}
         <button
           type="button"

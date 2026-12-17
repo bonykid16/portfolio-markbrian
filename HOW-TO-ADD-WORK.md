@@ -53,11 +53,12 @@ Buksan ang `content\projects.ts`. Bawat `{ ... }` ay isang project. Ang pagkakas
   title: "Kape ni Juan reel",            // lalabas sa card at sa player
   track: "animation",                    // animation | video  (ang dalawang ito ang lumalabas sa Video edits)
   client: "Kape ni Juan",                // puwedeng tanggalin
+  orientation: "portrait",               // portrait = patayo (9:16), landscape = pahiga (16:9)
   description: "15-second cartoon para sa opening ng café.",
   media: {
     type: "video",
     src: "/work/animation/kape-reel.mp4",
-    poster: "/work/animation/kape-reel.jpg", // larawan sa card habang hindi pa pinipindot (optional)
+    poster: "/work/animation/kape-reel.jpg", // larawan sa card habang hindi pa pinipindot (optional, pero inirerekomenda)
   },
 },
 ```
@@ -71,6 +72,7 @@ Kapag pinindot ang card, magbubukas ang player na may controls. Pindutin ang Clo
   id: "resort-vlog",
   title: "Resort vlog",
   track: "video",
+  orientation: "landscape",
   description: "10-minute vlog para sa isang beach resort.",
   media: {
     type: "youtube",
@@ -79,6 +81,16 @@ Kapag pinindot ang card, magbubukas ang player na may controls. Pindutin ang Clo
   },
 },
 ```
+
+### Ayos ng Video edits (mosaic)
+
+Ilagay ang `orientation` sa bawat video. Kapag wala, itinuturing itong `portrait` (patayo). Dapat tugma ito sa totoong hugis ng video, kung hindi ay mapuputol ang gilid.
+
+Para buo ang mosaic, sundin ang ayos na ito sa listahan: **pahiga, patayo, patayo, pahiga** (`landscape`, `portrait`, `portrait`, `landscape`). Kapag lampas sa apat, inuulit ang parehong ayos. Kung iba ang pagkakasunod-sunod, gagana pa rin ang page pero pantay-pantay na column na lang at hindi na magkakapantay ang taas ng mga tile.
+
+Ang poster ay kapareho ng hugis ng video: mga 1600x900 kung pahiga, 900x1600 kung patayo.
+
+**Hover preview:** kapag itinapat ang mouse sa tile (o na-focus gamit ang keyboard), tutugtog ang video nang walang tunog. **MP4** na nasa site lang (`type: "video"`) ang may ganito. Ang YouTube at larawan ay poster lang. Wala ring preview sa phone o kapag naka-"reduce motion" ang device.
 
 **Website:**
 

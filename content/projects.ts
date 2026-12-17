@@ -10,9 +10,19 @@ import type { Project } from "./types";
  */
 export const PROJECTS: Project[] = [
   {
+    id: "sample-promo",
+    title: "Sample promo edit",
+    track: "video",
+    description: "A 30-second promo cut from raw phone footage.",
+    media: { type: "images", srcs: ["/work/samples/video-1.svg"] },
+    sample: true,
+    orientation: "landscape",
+  },
+  {
     id: "wiper-story",
     title: "The wiper patent",
     track: "animation",
+    orientation: "portrait",
     description:
       "An animated history short about the woman who patented the windshield wiper before cars caught on.",
     media: {
@@ -27,14 +37,6 @@ export const PROJECTS: Project[] = [
     track: "web",
     description: "A one-page site with opening hours, a menu and a map.",
     media: { type: "site", screenshot: "/work/samples/web-1.svg", url: "#" },
-    sample: true,
-  },
-  {
-    id: "sample-promo",
-    title: "Sample promo edit",
-    track: "video",
-    description: "A 30-second promo cut from raw phone footage.",
-    media: { type: "images", srcs: ["/work/samples/video-1.svg"] },
     sample: true,
   },
   {
@@ -56,6 +58,7 @@ export const PROJECTS: Project[] = [
     id: "tomato-pill",
     title: "The tomato pill craze",
     track: "animation",
+    orientation: "portrait",
     description: "An animated history short about the 1800s tomato cure sold as medicine.",
     media: {
       type: "video",
@@ -78,6 +81,7 @@ export const PROJECTS: Project[] = [
     description: "A one-minute highlights video with captions and music.",
     media: { type: "images", srcs: ["/work/samples/video-2.svg"] },
     sample: true,
+    orientation: "landscape",
   },
   {
     id: "sample-menu",

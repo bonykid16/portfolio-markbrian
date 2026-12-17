@@ -13,6 +13,9 @@ export type ProjectMedia =
       url: string;
     };
 
+/** "landscape" is 16:9, "portrait" is 9:16. */
+export type Orientation = "landscape" | "portrait";
+
 export type Project = {
   id: string;
   title: string;
@@ -26,6 +29,8 @@ export type Project = {
   media: ProjectMedia;
   /** Placeholder work. Shown with a "Sample" tag. */
   sample?: boolean;
+  /** Video edits and animated shorts only: the shape of the video. Portrait when left out. */
+  orientation?: Orientation;
 };
 
 export type SocialPlatform = "facebook" | "instagram" | "tiktok" | "youtube" | "linkedin";
