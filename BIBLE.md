@@ -119,8 +119,8 @@ Testimonials and a "Clients" strip are **not** in v2 until Mark has real ones.
 
 ## 9. Motion
 
-- Nothing moves on scroll and nothing fades in.
-- Moving things: the hero's rotating word, the Tools strip, the typing dots in the chats, tab content swapping. Everything else is still.
+- There is one scroll effect, the soft rise: a heading or content block moves up 24px while going from opacity 0 to 1 as it enters the screen. It is tied to the scroll position with CSS `view()` (no JS, no libraries) and finishes within the first 160px of entry; the second card of a side-by-side pair runs 40px later. It goes on headings and content blocks only, never on a whole section (the dividers stay put), never nested, and not on the hero, header or footer. With reduced motion, or in a browser without `view()` support, the page is static and fully visible.
+- Moving things: the soft rise, the hero's rotating word, the status dot's ping, the Tools strip, the typing dots, popping bubbles in the chats, and the tab content swapping with its looping sketches. Everything else is still.
 - The rotating word is the page's one orchestrated moment on load. Five words (Websites, Videos, Reels, Posts, Ads) share one grid cell inside a masked line and take turns, 2.2s apart (11s loop). Odd words rise in from below and leave upward; even words drop in from above and leave downward, so the line never moves the same way twice in a row. Pure CSS, no JS and no timers. It pauses while the pointer is over it. The h1 keeps one full sentence for screen readers and the visual copy is `aria-hidden`.
 - With reduced motion the animation is off and only the first word, "Websites", shows.
 - The hero's green status dot has a soft ping ring (a flat circle scaling out and fading, 1.8s loop). The ring only runs under `no-preference`; with reduced motion it is a plain solid green dot. The chat-header dots are solid and still.
@@ -164,4 +164,4 @@ Removed: the timeline hero and its device frame, the four track colours, the spo
 
 ## 15. Never
 
-Gradient washes, coloured section backgrounds, shadows under every card, emoji icons, arrows in buttons, a single coloured word in a heading, labels above every heading, fade-in on every section, three identical feature cards, left-aligned wide paragraphs.
+Gradient washes, coloured section backgrounds, shadows under every card, emoji icons, arrows in buttons, a single coloured word in a heading, labels above every heading, a fade-in on a whole section or any scroll effect besides the soft rise (section 9), three identical feature cards, left-aligned wide paragraphs.

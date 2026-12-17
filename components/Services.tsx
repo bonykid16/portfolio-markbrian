@@ -21,11 +21,11 @@ export function Services() {
 
   return (
     <section id="services" aria-labelledby="services-heading" className="mx-auto max-w-5xl scroll-mt-24 px-5 py-24 text-center md:px-8 md:py-36">
-      <h2 id="services-heading" className="text-[clamp(2.25rem,5vw,3.75rem)] font-semibold leading-[1.05] tracking-[-0.04em]">
+      <h2 id="services-heading" className="rise text-[clamp(2.25rem,5vw,3.75rem)] font-semibold leading-[1.05] tracking-[-0.04em]">
         {SITE.services.heading}
       </h2>
 
-      <div role="tablist" aria-label={SITE.services.heading} onKeyDown={onKeyDown} className="mt-12 flex flex-wrap justify-center gap-x-6 gap-y-2 md:gap-x-10">
+      <div role="tablist" aria-label={SITE.services.heading} onKeyDown={onKeyDown} className="rise mt-12 flex flex-wrap justify-center gap-x-6 gap-y-2 md:gap-x-10">
         {items.map((item, i) => (
           <button
             key={item.track}
@@ -46,7 +46,7 @@ export function Services() {
         ))}
       </div>
 
-      <div role="tabpanel" id="service-panel" aria-labelledby={`service-tab-${current.track}`} className="mt-8 overflow-hidden rounded-2xl border border-line bg-surface p-6 md:p-10">
+      <div role="tabpanel" id="service-panel" aria-labelledby={`service-tab-${current.track}`} className="rise mt-8 overflow-hidden rounded-2xl border border-line bg-surface p-6 md:p-10">
         <div key={current.track} className="service-in">
           <h3 className="text-2xl font-semibold">{current.title}</h3>
           <p className="mx-auto mt-3 max-w-[60ch] leading-relaxed text-muted">{current.body}</p>

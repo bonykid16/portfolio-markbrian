@@ -30,15 +30,15 @@ export function VideoEdits({ videos }: { videos: Project[] }) {
     <div className="mt-24">
       <h3
         id="videos-heading"
-        className="text-center text-2xl font-semibold leading-[1.2] tracking-[-0.02em]"
+        className="rise text-center text-2xl font-semibold leading-[1.2] tracking-[-0.02em]"
       >
         {SITE.work.videosHeading}
       </h3>
       <ul aria-labelledby="videos-heading" className="mt-8 grid grid-cols-2 gap-6 lg:grid-cols-4">
-        {videos.map((video) => {
+        {videos.map((video, i) => {
           const poster = posterOf(video);
           return (
-            <li key={video.id} className="min-w-0">
+            <li key={video.id} className={i % 2 ? "rise rise-late min-w-0" : "rise min-w-0"}>
               <button
                 type="button"
                 onClick={(e) => {

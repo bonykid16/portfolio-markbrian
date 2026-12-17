@@ -25,27 +25,29 @@ export function SelectedWork({ projects = PROJECTS }: { projects?: Project[] }) 
       className="scroll-mt-24 px-5 py-24 md:px-8 md:py-36"
     >
       <div className="mx-auto max-w-6xl">
-        <h2
-          id="work-heading"
-          className="text-center text-[clamp(2.25rem,5vw,3.75rem)] font-semibold leading-[1.05] tracking-[-0.04em]"
-        >
-          {SITE.work.heading}
-        </h2>
-        <p className="mx-auto mt-4 max-w-[60ch] text-center text-[17px] leading-[1.65] text-muted">
-          {SITE.work.intro}
-        </p>
+        <div className="rise">
+          <h2
+            id="work-heading"
+            className="text-center text-[clamp(2.25rem,5vw,3.75rem)] font-semibold leading-[1.05] tracking-[-0.04em]"
+          >
+            {SITE.work.heading}
+          </h2>
+          <p className="mx-auto mt-4 max-w-[60ch] text-center text-[17px] leading-[1.65] text-muted">
+            {SITE.work.intro}
+          </p>
+        </div>
 
         {sites.length > 0 && (
           <div className="mt-12">
             <h3
               id="websites-heading"
-              className="text-center text-2xl font-semibold leading-[1.2] tracking-[-0.02em]"
+              className="rise text-center text-2xl font-semibold leading-[1.2] tracking-[-0.02em]"
             >
               {SITE.work.websitesHeading}
             </h3>
             <ul aria-labelledby="websites-heading" className="mt-8 grid gap-8 md:grid-cols-2">
-              {sites.map((site) => (
-                <li key={site.id} className="min-w-0">
+              {sites.map((site, i) => (
+                <li key={site.id} className={i % 2 ? "rise rise-late min-w-0" : "rise min-w-0"}>
                   <SiteCard site={site} />
                 </li>
               ))}

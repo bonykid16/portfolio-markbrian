@@ -1,5 +1,5 @@
 import { readFileSync } from "node:fs";
-import { render } from "@testing-library/react";
+import { fireEvent, render } from "@testing-library/react";
 import Home from "@/app/page";
 
 const css = readFileSync("app/globals.css", "utf8").replace(/\r\n/g, "\n");
@@ -73,4 +73,45 @@ test("the footer follows the main content", () => {
   const main = container.querySelector("main")!;
   const footer = container.querySelector("footer")!;
   expect(main.compareDocumentPosition(footer) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+});
+
+test("every section below the hero has something that rises on scroll", () => {
+  const { container } = render(<Home />);
+  const [hero, ...rest] = Array.from(container.querySelectorAll("main > section"));
+  expect(hero.querySelector("h1")).not.toBeNull();
+  expect(rest.length).toBeGreaterThan(0);
+  for (const section of rest) {
+    expect(section.querySelector(".rise"), `nothing rises in #${section.id}`).not.toBeNull();
+  }
+});
+
+test("rise sits on blocks only: never a whole section, never nested, not the hero, header or footer", () => {
+  const { container } = render(<Home />);
+  expect(container.querySelector(".rise")).not.toBeNull();
+  expect(container.querySelector("section.rise")).toBeNull();
+  expect(container.querySelector(".rise .rise")).toBeNull();
+  const still = [container.querySelector("main > section")!, container.querySelector("header")!, container.querySelector("footer")!];
+  for (const el of still) {
+    expect(el.matches(".rise") || el.querySelector(".rise") !== null).toBe(false);
+  }
+});
+
+test("each work card rises, the second of a pair a little later", () => {
+  const { container } = render(<Home />);
+  for (const id of ["websites-heading", "videos-heading"]) {
+    const cards = Array.from(container.querySelectorAll(`ul[aria-labelledby="${id}"] > li`));
+    expect(cards.length).toBeGreaterThan(1);
+    cards.forEach((card, i) => {
+      expect(card.classList.contains("rise"), `${id} card ${i + 1}`).toBe(true);
+      expect(card.classList.contains("rise-late"), `${id} card ${i + 1}`).toBe(i % 2 === 1);
+    });
+  }
+});
+
+test("the video player opens outside any rising block", () => {
+  const { container } = render(<Home />);
+  fireEvent.click(container.querySelector('ul[aria-labelledby="videos-heading"] button')!);
+  const dialog = container.querySelector("dialog")!;
+  expect(dialog).not.toBeNull();
+  expect(dialog.closest(".rise")).toBeNull();
 });

@@ -10,21 +10,23 @@ export function Tools({ tools = SITE.about.tools }: { tools?: Tool[] }) {
       aria-labelledby="tools-heading"
       className="mx-auto max-w-6xl scroll-mt-24 px-5 py-24 md:px-8 md:py-36"
     >
-      <p
-        id="tools-heading"
-        className="text-center text-base font-medium uppercase md:text-lg tracking-[0.18em] text-muted"
-      >
-        {SITE.about.toolsHeading}
-      </p>
-      <div className="relative mt-14">
-        <div className="tools-strip">
-          <div className="tools-track">
-            <ToolList tools={tools} />
-            <ToolList tools={tools} copy />
+      <div className="rise">
+        <p
+          id="tools-heading"
+          className="text-center text-base font-medium uppercase md:text-lg tracking-[0.18em] text-muted"
+        >
+          {SITE.about.toolsHeading}
+        </p>
+        <div className="relative mt-14">
+          <div className="tools-strip">
+            <div className="tools-track">
+              <ToolList tools={tools} />
+              <ToolList tools={tools} copy />
+            </div>
           </div>
+          <span aria-hidden="true" className="tools-fade-left pointer-events-none" />
+          <span aria-hidden="true" className="tools-fade-right pointer-events-none" />
         </div>
-        <span aria-hidden="true" className="tools-fade-left pointer-events-none" />
-        <span aria-hidden="true" className="tools-fade-right pointer-events-none" />
       </div>
     </section>
   );

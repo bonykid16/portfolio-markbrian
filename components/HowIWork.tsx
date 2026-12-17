@@ -68,40 +68,42 @@ export function HowIWork() {
     <section id="process" aria-labelledby="process-heading" className="mx-auto max-w-5xl scroll-mt-24 px-5 py-24 text-center md:px-8 md:py-36">
       <h2
         id="process-heading"
-        className="text-[clamp(2.25rem,5vw,3.75rem)] font-semibold leading-[1.05] tracking-[-0.04em]"
+        className="rise text-[clamp(2.25rem,5vw,3.75rem)] font-semibold leading-[1.05] tracking-[-0.04em]"
       >
         {SITE.process.heading}
       </h2>
 
-      <ol className="mt-12 flex flex-wrap justify-center gap-x-10 gap-y-8">
-        {steps.map((step, i) => (
-          <li key={step.title} className="flex w-44 flex-col items-center gap-2">
-            <button
-              type="button"
-              onClick={() => jumpTo(i)}
-              aria-current={i === current ? "step" : undefined}
-              className="border-b-2 border-transparent pb-1.5 text-[15px] font-medium text-muted motion-safe:transition-colors hover:text-ink aria-[current=step]:border-accent aria-[current=step]:text-ink"
-            >
-              <span aria-hidden="true" className="mr-2 text-xs">
-                {i + 1}
-              </span>
-              {step.title}
-            </button>
-            <p className="text-sm leading-relaxed text-muted">{step.body}</p>
-          </li>
-        ))}
-      </ol>
+      <div className="rise">
+        <ol className="mt-12 flex flex-wrap justify-center gap-x-10 gap-y-8">
+          {steps.map((step, i) => (
+            <li key={step.title} className="flex w-44 flex-col items-center gap-2">
+              <button
+                type="button"
+                onClick={() => jumpTo(i)}
+                aria-current={i === current ? "step" : undefined}
+                className="border-b-2 border-transparent pb-1.5 text-[15px] font-medium text-muted motion-safe:transition-colors hover:text-ink aria-[current=step]:border-accent aria-[current=step]:text-ink"
+              >
+                <span aria-hidden="true" className="mr-2 text-xs">
+                  {i + 1}
+                </span>
+                {step.title}
+              </button>
+              <p className="text-sm leading-relaxed text-muted">{step.body}</p>
+            </li>
+          ))}
+        </ol>
 
-      <button
-        type="button"
-        onClick={play}
-        disabled={status === "playing"}
-        className="mt-10 h-11 rounded-full bg-ink px-6 text-sm font-medium text-paper motion-safe:transition-colors hover:bg-ink/85 disabled:opacity-60"
-      >
-        {status === "playing" ? "Playing…" : status === "done" ? "Replay conversation" : "Play conversation"}
-      </button>
+        <button
+          type="button"
+          onClick={play}
+          disabled={status === "playing"}
+          className="mt-10 h-11 rounded-full bg-ink px-6 text-sm font-medium text-paper motion-safe:transition-colors hover:bg-ink/85 disabled:opacity-60"
+        >
+          {status === "playing" ? "Playing…" : status === "done" ? "Replay conversation" : "Play conversation"}
+        </button>
+      </div>
 
-      <div className="mx-auto mt-12 max-w-2xl text-left">
+      <div className="rise mx-auto mt-12 max-w-2xl text-left">
         <div className="flex h-[30rem] flex-col overflow-hidden rounded-2xl border border-line bg-surface">
           <div
             role="group"

@@ -381,3 +381,25 @@ main > section + section::before {
   .chat-typing i:nth-child(3) { animation-delay: 0.3s; }
   @keyframes chat-dot { 50% { transform: translateY(-4px); opacity: 0.4; } }
 }
+
+/* Soft rise: headings and content blocks float up 24px and fade in as they scroll into view. Pure
+   CSS, tied to scroll position. With reduced motion, or in a browser without view() timelines,
+   none of this applies and the page is simply still. The timeline and range must stay after the
+   animation shorthand, which would otherwise reset them. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    @keyframes rise {
+      from { opacity: 0; translate: 0 24px; }
+      to { opacity: 1; translate: 0 0; }
+    }
+    .rise {
+      animation: rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0px entry 160px;
+    }
+    /* The second card of a side-by-side pair, so a row staggers slightly. */
+    .rise-late {
+      animation-range: entry 40px entry 200px;
+    }
+  }
+}

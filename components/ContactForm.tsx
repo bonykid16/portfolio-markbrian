@@ -90,17 +90,19 @@ export function ContactForm({
       className="mx-auto grid max-w-5xl scroll-mt-24 items-stretch gap-12 px-5 py-24 md:grid-cols-[1.1fr_1fr] md:gap-14 md:px-8 md:py-36"
     >
       <div className="flex flex-col">
-        <h2
-          id="contact-heading"
-          className="text-[clamp(2.25rem,5vw,3.75rem)] font-semibold leading-[1.05] tracking-[-0.04em]"
-        >
-          <span className="block text-ink">{SITE.contact.heading[0]}</span>
-          <span className="block text-muted">{SITE.contact.heading[1]}</span>
-        </h2>
-        <p className="mt-6 max-w-[60ch] text-muted">{SITE.contact.sub}</p>
+        <div className="rise">
+          <h2
+            id="contact-heading"
+            className="text-[clamp(2.25rem,5vw,3.75rem)] font-semibold leading-[1.05] tracking-[-0.04em]"
+          >
+            <span className="block text-ink">{SITE.contact.heading[0]}</span>
+            <span className="block text-muted">{SITE.contact.heading[1]}</span>
+          </h2>
+          <p className="mt-6 max-w-[60ch] text-muted">{SITE.contact.sub}</p>
+        </div>
 
         {(email || socials.length > 0) && (
-          <div className="mt-12 md:mt-auto md:pt-16">
+          <div className="rise mt-12 md:mt-auto md:pt-16">
             {email && <CopyEmail email={email} />}
             {socials.length > 0 && (
               <ul aria-label="Social links" className="mt-5 flex gap-3">
@@ -123,7 +125,7 @@ export function ContactForm({
         )}
       </div>
 
-      <div>
+      <div className="rise">
         <div className="rounded-2xl border border-line bg-surface p-6 md:p-8">
           <h3 className="text-2xl font-semibold tracking-[-0.02em] md:text-[1.75rem]">
             {SITE.contact.formHeading}
