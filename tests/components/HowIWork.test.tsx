@@ -118,3 +118,24 @@ test("the client's heart appears only on the message they liked", () => {
   fireEvent.click(screen.getByRole("button", { name: steps[2].title }));
   expect(within(chat).getAllByRole("img", { name: "Liked" })).toHaveLength(1);
 });
+
+test("steps sit in one centered row above the chat", () => {
+  render(<HowIWork />);
+  const list = screen.getByRole("list");
+  expect(list).toHaveClass("justify-center");
+  const chat = screen.getByRole("group", { name: "Chat with Mark Bonilla" });
+  expect(list.compareDocumentPosition(chat) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+});
+
+test("my bubbles are ink and the client's are bordered white", () => {
+  render(<HowIWork />);
+  const mine = screen.getByText(steps[0].answer);
+  const theirs = screen.getByText(steps[0].ask);
+  expect(mine).toHaveClass("bg-ink", "text-paper");
+  expect(theirs).toHaveClass("border-line", "bg-white");
+});
+
+test("the chat uses no track colours and no gradient", () => {
+  const { container } = render(<HowIWork />);
+  expect(container.innerHTML).not.toMatch(/conic-gradient|--color-(animation|social|video|web|playhead)|playhead|text-social|bg-panel|emerald/);
+});

@@ -64,65 +64,62 @@ export function HowIWork() {
   }
 
   return (
-    <section id="process" aria-labelledby="process-heading" className="mx-auto mt-24 max-w-6xl px-5 md:mt-32 md:px-8">
-      <h2 id="process-heading" className="text-3xl font-bold tracking-[-0.03em] md:text-4xl">
+    <section id="process" aria-labelledby="process-heading" className="mx-auto max-w-5xl scroll-mt-24 px-5 py-24 text-center md:px-8 md:py-36">
+      <h2
+        id="process-heading"
+        className="text-[clamp(2.25rem,5vw,3.75rem)] font-semibold leading-[1.05] tracking-[-0.04em]"
+      >
         {SITE.process.heading}
       </h2>
 
-      <div className="mt-10 grid gap-8 md:grid-cols-[18rem_1fr] md:gap-10">
-        <div>
-          <ol className="grid gap-1.5">
-            {steps.map((step, i) => (
-              <li key={step.title}>
-                <button
-                  type="button"
-                  onClick={() => jumpTo(i)}
-                  aria-current={i === current ? "step" : undefined}
-                  className="flex w-full items-center gap-3 rounded-xl border border-transparent px-3.5 py-2.5 text-left text-[15px] font-medium text-muted transition-colors hover:bg-white/50 aria-[current=step]:border-line aria-[current=step]:bg-panel aria-[current=step]:text-ink"
-                >
-                  <span
-                    aria-hidden="true"
-                    className="grid size-6 shrink-0 place-items-center rounded-full bg-ink/10 text-xs font-semibold text-ink"
-                  >
-                    {i + 1}
-                  </span>
-                  {step.title}
-                </button>
-                <p className="px-3.5 pb-1 pl-[3.25rem] text-sm leading-relaxed text-muted">{step.body}</p>
-              </li>
-            ))}
-          </ol>
-          <button
-            type="button"
-            onClick={play}
-            disabled={status === "playing"}
-            className="mt-6 h-11 rounded-full bg-ink px-6 text-sm font-medium text-panel transition-colors hover:bg-ink/85 disabled:opacity-60"
-          >
-            {status === "playing" ? "Playing…" : status === "done" ? "Replay conversation" : "Play conversation"}
-          </button>
-        </div>
+      <ol className="mt-12 flex flex-wrap justify-center gap-x-10 gap-y-8">
+        {steps.map((step, i) => (
+          <li key={step.title} className="flex w-44 flex-col items-center gap-2">
+            <button
+              type="button"
+              onClick={() => jumpTo(i)}
+              aria-current={i === current ? "step" : undefined}
+              className="border-b-2 border-transparent pb-1.5 text-[15px] font-medium text-muted transition-colors hover:text-ink aria-[current=step]:border-accent aria-[current=step]:text-ink"
+            >
+              <span aria-hidden="true" className="mr-2 text-xs">
+                {i + 1}
+              </span>
+              {step.title}
+            </button>
+            <p className="text-sm leading-relaxed text-muted">{step.body}</p>
+          </li>
+        ))}
+      </ol>
 
-        <div className="flex h-[30rem] flex-col overflow-hidden rounded-2xl border border-line bg-panel">
+      <button
+        type="button"
+        onClick={play}
+        disabled={status === "playing"}
+        className="mt-10 h-11 rounded-full bg-ink px-6 text-sm font-medium text-paper transition-colors hover:bg-ink/85 disabled:opacity-60"
+      >
+        {status === "playing" ? "Playing…" : status === "done" ? "Replay conversation" : "Play conversation"}
+      </button>
+
+      <div className="mx-auto mt-12 max-w-2xl text-left">
+        <div className="flex h-[30rem] flex-col overflow-hidden rounded-2xl border border-line bg-surface">
           <div
             role="group"
             aria-label={`Chat with ${SITE.name}`}
-            className="flex items-center gap-3 border-b border-line bg-white/50 px-5 py-3"
+            className="flex items-center gap-3 border-b border-line bg-white px-5 py-3"
           >
             <span
               aria-hidden="true"
-              className="grid size-10 place-items-center rounded-full bg-[conic-gradient(var(--color-animation),var(--color-social),var(--color-video),var(--color-web),var(--color-animation))]"
+              className="grid size-10 place-items-center rounded-full bg-ink text-xs font-semibold text-paper"
             >
-              <span className="grid size-[34px] place-items-center rounded-full bg-ink text-xs font-semibold text-panel">
-                {SITE.name
-                  .split(" ")
-                  .map((w) => w[0])
-                  .join("")}
-              </span>
+              {SITE.name
+                .split(" ")
+                .map((w) => w[0])
+                .join("")}
             </span>
             <div>
               <p className="text-sm font-semibold leading-tight">{SITE.name}</p>
               <p className="mt-0.5 flex items-center gap-1.5 text-xs text-muted">
-                <span aria-hidden="true" className="size-2 rounded-full bg-emerald-500" />
+                <span aria-hidden="true" className="size-2 rounded-full bg-ink" />
                 Active now
               </p>
             </div>
@@ -165,7 +162,7 @@ function Message({ message, seen }: { message: ChatMessage; seen: boolean }) {
   return (
     <>
       {first && (
-        <p className="chat-bubble my-3 self-center rounded-full bg-ink/[0.07] px-3 py-1 text-xs font-medium text-muted">
+        <p className="chat-bubble my-3 self-center rounded-full bg-line px-3 py-1 text-xs font-medium text-muted">
           {step.day}
         </p>
       )}
@@ -173,7 +170,7 @@ function Message({ message, seen }: { message: ChatMessage; seen: boolean }) {
         <div className="relative">
           <p
             className={`rounded-2xl px-4 py-2.5 text-[15px] leading-relaxed ${
-              mine ? "rounded-br-sm bg-ink text-panel" : "rounded-bl-sm border border-line bg-white"
+              mine ? "rounded-br-sm bg-ink text-paper" : "rounded-bl-sm border border-line bg-white"
             }`}
           >
             {text}
@@ -182,7 +179,7 @@ function Message({ message, seen }: { message: ChatMessage; seen: boolean }) {
             <span
               role="img"
               aria-label="Liked"
-              className="absolute -bottom-2.5 -right-2 grid size-6 place-items-center rounded-full border border-line bg-white text-social"
+              className="absolute -bottom-2.5 -right-2 grid size-6 place-items-center rounded-full border border-line bg-white text-ink"
             >
               <svg viewBox="0 0 16 16" className="size-3.5" aria-hidden="true">
                 <path
@@ -197,13 +194,13 @@ function Message({ message, seen }: { message: ChatMessage; seen: boolean }) {
         {mine && step.answerVideo && (
           <div className="w-56 overflow-hidden rounded-xl border border-line bg-white">
             <div className="relative grid aspect-video place-items-center bg-ink">
-              <span aria-hidden="true" className="grid size-9 place-items-center rounded-full bg-white/20 text-white">
+              <span aria-hidden="true" className="grid size-9 place-items-center rounded-full bg-white/20 text-paper">
                 <svg viewBox="0 0 16 16" className="ml-0.5 size-3.5">
                   <path d="M4 2.5v11l9-5.5z" fill="currentColor" />
                 </svg>
               </span>
               <span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-1 bg-white/20">
-                <span className="block h-full w-1/3 bg-playhead" />
+                <span className="block h-full w-1/3 bg-white" />
               </span>
             </div>
             <p className="flex justify-between gap-3 px-3 py-2 text-[13px]">
