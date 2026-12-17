@@ -66,6 +66,25 @@ function SiteCard({ site }: { site: Site }) {
 
   return (
     <article className="flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-surface text-center">
+      <div
+        aria-hidden="true"
+        className="flex items-center border-b border-line bg-surface px-4 py-2.5"
+      >
+        <div className="flex gap-1.5">
+          <span className="size-2.5 rounded-full bg-line" />
+          <span className="size-2.5 rounded-full bg-line" />
+          <span className="size-2.5 rounded-full bg-line" />
+        </div>
+        <div className="mx-auto flex max-w-[70%] items-center gap-1.5 rounded-full border border-line bg-paper px-3 py-0.5 text-[11px] text-muted">
+          <svg viewBox="0 0 16 16" className="size-3 shrink-0">
+            <rect x="3.5" y="7" width="9" height="6.5" rx="1.5" fill="none" stroke="currentColor" strokeWidth="1.2" />
+            <path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2" fill="none" stroke="currentColor" strokeWidth="1.2" />
+          </svg>
+          <span className="truncate">{address}</span>
+        </div>
+        <div className="w-[2.6rem]" />
+      </div>
+
       <div className="relative aspect-[39/20] overflow-hidden border-b border-line bg-paper">
         <Image
           src={desktopScreenshot ?? screenshot}
@@ -88,7 +107,6 @@ function SiteCard({ site }: { site: Site }) {
         </div>
         <h3 className="mt-3 text-2xl font-semibold leading-[1.2] tracking-[-0.02em]">{site.title}</h3>
         <p className="mt-2 max-w-[60ch] text-sm leading-normal text-muted">{site.description}</p>
-        <p className="mt-2 text-sm text-muted">{address}</p>
 
         {(site.caseStudy || live) && (
           <div className="mt-auto flex flex-wrap items-center justify-center gap-x-6 gap-y-2 pt-6">

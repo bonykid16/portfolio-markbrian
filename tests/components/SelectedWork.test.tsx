@@ -87,6 +87,33 @@ test("a sample site is tagged and has no links", () => {
   expect(within(card).queryByRole("link")).toBeNull();
 });
 
+test("each website card has a decorative browser bar with three dots and the address", () => {
+  render(<SelectedWork projects={[liveSite, sampleSite]} />);
+  const cards = within(websites()).getAllByRole("listitem");
+  const expected = ["bakery.example.com", "your-business.com"];
+  cards.forEach((card, i) => {
+    const bar = card.querySelector('[aria-hidden="true"].border-b.bg-surface');
+    expect(bar).not.toBeNull();
+    const dots = bar!.querySelectorAll(".size-2\\.5.rounded-full");
+    expect(dots).toHaveLength(3);
+    const pill = bar!.querySelector(".rounded-full.border.bg-paper");
+    expect(pill).toHaveTextContent(expected[i]);
+    expect(within(card).getAllByText(expected[i])).toHaveLength(1);
+  });
+});
+
+test("website cards have no shadow or gradient and keep the screenshot alt", () => {
+  const { container } = render(<SelectedWork projects={[liveSite, sampleSite]} />);
+  expect(container.innerHTML).not.toMatch(/shadow|gradient/);
+  expect(screen.getByAltText("Bakery site, home page")).toBeInTheDocument();
+  expect(screen.getByAltText("Sample site, home page")).toBeInTheDocument();
+});
+
+test("a sample card (url #) renders no link", () => {
+  render(<SelectedWork projects={[sampleSite]} />);
+  expect(within(websites()).queryByRole("link")).toBeNull();
+});
+
 test("the section is left out when there are no websites or videos yet", () => {
   const { container } = render(<SelectedWork projects={[pubmat]} />);
   expect(container).toBeEmptyDOMElement();
