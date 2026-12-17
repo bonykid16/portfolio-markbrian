@@ -85,7 +85,7 @@ A simple sticky top bar: **name on the left, links on the right** (Work, What I 
 
 Every section below is centered unless it says otherwise.
 
-1. **Hero.** Big name or one-line statement ("Websites and videos for small businesses."), a single short sentence of who Mark is, and two buttons: "See my work" (ink) and "Send a message" (outline). Under them a small line "Available for work" with a small ink dot. Nothing animates. No timeline, no device frame.
+1. **Hero.** The headline reads "Websites / Videos / Reels / Ads" on the first line and "for small businesses." on the second. The first word rotates (see section 9); with reduced motion it stays "Websites". A single short sentence of who Mark is, and two buttons: "See my work" (ink) and "Send a message" (outline). Under them a small line "Available for work" with a small ink dot. No timeline, no device frame.
 2. **Selected work.** Heading "Selected work" and one line of intro. Four website cards in a 2-column grid, then the video edits row. Cards are plain frames; thumbnails keep their colour. Websites open as they do today; videos open in the dialog player.
 3. **What I make.** Heading, then the tab list from the current site (Animated reels, Video editing, Social media design, Websites) centered above a single panel. The panel shows a short description and a real piece of work for that service (phone for reels, editor for video, phone for social designs, browser frame for websites). Sketches are drawn in grey lines until real work replaces them.
 4. **How a project goes.** Heading, the four steps as a centered row, and the chat window under them (the current chat, in black and white: Mark's messages are ink bubbles, the client's are white with a border).
@@ -118,7 +118,9 @@ Testimonials and a "Clients" strip are **not** in v2 until Mark has real ones.
 ## 9. Motion
 
 - Nothing moves on scroll and nothing fades in.
-- Moving things: the Tools strip, the typing dots in the chats, tab content swapping. Everything else is still.
+- Moving things: the hero's rotating word, the Tools strip, the typing dots in the chats, tab content swapping. Everything else is still.
+- The rotating word is the page's one orchestrated moment on load. Four words (Websites, Videos, Reels, Ads) share one grid cell inside a masked line and take turns rising in and out, 2.4s apart (9.6s loop). Pure CSS, no JS and no timers. It pauses while the pointer is over it. The h1 keeps one full sentence for screen readers and the visual copy is `aria-hidden`.
+- With reduced motion the animation is off and only the first word, "Websites", shows.
 - Every animation is behind `prefers-reduced-motion: no-preference`.
 - Transitions are 150 to 200ms on colour and opacity only.
 
@@ -152,7 +154,7 @@ Removed: the timeline hero and its device frame, the four track colours, the spo
 ## 14. Decisions still open (Mark)
 
 1. A photo of Mark for the hero? Default: no photo, type only.
-2. The hero sentence in Mark's own words. Default: "Websites and videos for small businesses."
+2. The hero sentence in Mark's own words. Default: "Websites, videos, reels and ads for small businesses."
 3. Real clients or collaborators (logos or names) and real testimonials. Default: none shown.
 4. Real work for each service. Until it exists, samples stay and are labelled "Sample".
 5. Which tools to show (the current list of 14 is the default).

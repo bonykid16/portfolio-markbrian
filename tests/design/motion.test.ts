@@ -37,6 +37,31 @@ function splitMotion(source: string): { outside: string; inside: string } {
   return { outside: outside + source.slice(from), inside };
 }
 
+describe("hero rotating word motion", () => {
+  it("declares the hero-word animation and keyframes only when motion is allowed", () => {
+    const { outside, inside } = splitMotion(css);
+    expect(inside).toMatch(/\.hero-word\s*\{[^}]*animation:/);
+    expect(inside).toContain("@keyframes hero-word");
+    expect(outside).not.toContain("@keyframes hero-word");
+    expect(outside).not.toMatch(/hero-word[^{]*\{[^}]*animation/);
+  });
+
+  it("shows only the first word by default", () => {
+    const { outside } = splitMotion(css);
+    expect(/\.hero-word\s*\{([^}]*)\}/.exec(outside)?.[1] ?? "").toContain("opacity: 0");
+    expect(/\.hero-word:first-child\s*\{([^}]*)\}/.exec(outside)?.[1] ?? "").toContain("opacity: 1");
+  });
+
+  it("staggers four words over one 9.6s loop and pauses on hover", () => {
+    const { inside } = splitMotion(css);
+    expect(inside).toContain("9.6s");
+    for (const [n, delay] of [[1, "0s"], [2, "2.4s"], [3, "4.8s"], [4, "7.2s"]]) {
+      expect(inside).toMatch(new RegExp(`\\.hero-word:nth-child\\(${n}\\)\\s*\\{\\s*animation-delay:\\s*${delay}`));
+    }
+    expect(inside).toMatch(/hover[^{]*\.hero-word\s*\{[^}]*animation-play-state:\s*paused/);
+  });
+});
+
 describe("tools strip motion", () => {
   it("animates the track only when motion is allowed", () => {
     const { outside, inside } = splitMotion(css);

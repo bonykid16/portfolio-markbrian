@@ -14,7 +14,18 @@ export function Hero() {
           id="hero-heading"
           className="text-[clamp(3rem,9vw,6.5rem)] font-bold leading-[0.95] tracking-[-0.05em]"
         >
-          {headline}
+          <span className="sr-only">{headline.full}</span>
+          <span aria-hidden="true">
+            <span className="hero-words">
+              {headline.words.map((word) => (
+                <span key={word} className="hero-word">
+                  {word}
+                </span>
+              ))}
+            </span>
+            <br />
+            {headline.rest}
+          </span>
         </h1>
         <p className="mt-6 max-w-[60ch] text-[17px] leading-[1.65] text-muted">{sub}</p>
         <div className="mt-10 flex flex-wrap items-center justify-center gap-3">

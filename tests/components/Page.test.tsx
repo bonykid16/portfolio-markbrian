@@ -26,7 +26,7 @@ test("the sections follow the planned order", () => {
   const { container } = render(<Home />);
   const items = Array.from(container.querySelectorAll("h1, h2, ul[aria-labelledby]"));
   const order = [
-    indexOfHeading(items, "h1", /Websites and videos/),
+    indexOfHeading(items, "h1", /for small businesses/),
     indexOfHeading(items, "h2", /Selected work/),
     indexOfHeading(items, "h2", /What I make/),
     indexOfHeading(items, "h2", /How a project goes/),
