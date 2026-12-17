@@ -6,7 +6,8 @@ export const SITE = {
 
   nav: [
     { label: "Work", href: "#selected-work" },
-    { label: "Services", href: "#services" },
+    { label: "What I make", href: "#services" },
+    { label: "Process", href: "#process" },
     { label: "About", href: "#about" },
     { label: "Contact", href: "#contact" },
   ],

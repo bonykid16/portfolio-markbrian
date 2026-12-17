@@ -1,22 +1,63 @@
+"use client";
+
+import { useEffect, useState } from "react";
 import { SITE } from "@/content/site";
 
+const linkClass =
+  "block rounded-full px-3 py-2 text-sm text-muted hover:text-accent focus-visible:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent";
+const contactClass =
+  "block rounded-full bg-ink px-4 py-2 text-sm font-medium text-paper hover:bg-ink/85 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2";
+
 export function SiteHeader() {
+  const [open, setOpen] = useState(false);
+
+  useEffect(() => {
+    if (!open) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setOpen(false);
+    };
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
+  }, [open]);
+
   return (
-    <header id="top" className="mx-auto flex max-w-6xl items-center justify-between px-5 py-5 md:px-8">
-      <a href="#top" className="whitespace-nowrap text-[15px] font-bold tracking-[-0.02em]">
-        {SITE.name}
-      </a>
-      <nav aria-label="Main">
-        <ul className="flex gap-3.5 text-[13px] text-muted sm:gap-5 sm:text-sm">
-          {SITE.nav.map((item) => (
-            <li key={item.href}>
-              <a href={item.href} className="hover:text-ink">
-                {item.label}
-              </a>
-            </li>
-          ))}
-        </ul>
-      </nav>
+    <header id="top" className="sticky top-0 z-40 border-b border-line bg-paper">
+      <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between px-5 py-4 md:px-8">
+        <a
+          href="#top"
+          className="whitespace-nowrap rounded-full text-[15px] font-bold tracking-[-0.02em] hover:text-accent focus-visible:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+        >
+          {SITE.name}
+        </a>
+        <button
+          type="button"
+          aria-expanded={open}
+          aria-controls="site-menu"
+          onClick={() => setOpen((value) => !value)}
+          className="rounded-full border border-line px-4 py-2 text-sm font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent md:hidden"
+        >
+          Menu
+        </button>
+        <nav
+          id="site-menu"
+          aria-label="Main"
+          className={`${open ? "block" : "hidden"} w-full pt-4 md:block md:w-auto md:pt-0`}
+        >
+          <ul className="flex flex-col items-stretch gap-1 md:flex-row md:items-center">
+            {SITE.nav.map((item) => (
+              <li key={item.href}>
+                <a
+                  href={item.href}
+                  onClick={() => setOpen(false)}
+                  className={item.label === "Contact" ? contactClass : linkClass}
+                >
+                  {item.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </div>
     </header>
   );
 }
