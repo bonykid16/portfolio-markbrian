@@ -59,7 +59,7 @@ One family: **Poppins** (already loaded). Heavy, tight headings; calm body.
 | Card title (h3) | 1.5rem | 600 | -0.02em | 1.2 |
 | Body | 1.0625rem (17px) | 400 | 0 | 1.65 |
 | Small | 0.875rem (14px) | 400 to 500 | 0 | 1.5 |
-| Strip label | 0.75rem (12px) | 500 | +0.18em, uppercase | 1 |
+| Strip label | 1rem (16px), 1.125rem (18px) from `md` | 500 | +0.18em, uppercase | 1 |
 
 Rules:
 - The uppercase spaced label is used in **one place only**: the small line above the Tools strip, because that is the reference being copied. Other sections get no label above their heading.
@@ -109,10 +109,10 @@ Testimonials and a "Clients" strip are **not** in v2 until Mark has real ones.
 
 ## 8. Tools strip (copies "Trusted by clients & collaborators")
 
-- Centered tiny label above: `TOOLS I USE` (12px, uppercase, +0.18em tracking, `muted`).
-- One single row of logos, about 28px tall, each logo about 120px apart, vertically centered, no names, no cards.
+- Centered label above: `TOOLS I USE` (16px, 18px on `md` and up, medium weight, uppercase, +0.18em tracking, `muted`).
+- One single row of logos, about 48px tall, each logo about 80px apart, vertically centered, no names, no cards.
 - Logos are greyscale at roughly 60% opacity and go to 100% on hover.
-- The row moves left slowly (about 40 seconds per loop) and pauses on hover. With reduced motion it stops and can be scrolled. Left and right edges fade out with a mask.
+- The row moves left slowly (about 40 seconds per loop) and pauses on hover. With reduced motion it stops and can be scrolled. The outer 20% on each side fades out with a mask, and a soft edge blur (about `blur(4px)`, easing to nothing inward, from two decorative overlays) sits over the same edges. The fade and blur stay with reduced motion. Tools without a logo show their name in 16px `muted`.
 - The row is a real list with the tool names available to screen readers (`alt` or `aria-label`), because the names are not shown.
 
 ## 9. Motion

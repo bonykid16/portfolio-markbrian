@@ -2,7 +2,7 @@ import { SITE } from "@/content/site";
 
 type Tool = { name: string; logo?: string };
 
-/** The apps I use: a quiet greyscale strip of logos drifting left, like a "trusted by" row. */
+/** The apps I use: a quiet greyscale strip of logos drifting left, like a "trusted by" row, softly faded and blurred at both ends. */
 export function Tools({ tools = SITE.about.tools }: { tools?: Tool[] }) {
   return (
     <section
@@ -12,15 +12,19 @@ export function Tools({ tools = SITE.about.tools }: { tools?: Tool[] }) {
     >
       <p
         id="tools-heading"
-        className="text-center text-[12px] font-medium uppercase tracking-[0.18em] text-muted"
+        className="text-center text-base font-medium uppercase md:text-lg tracking-[0.18em] text-muted"
       >
         {SITE.about.toolsHeading}
       </p>
-      <div className="tools-strip mt-12">
-        <div className="tools-track">
-          <ToolList tools={tools} />
-          <ToolList tools={tools} copy />
+      <div className="relative mt-14">
+        <div className="tools-strip">
+          <div className="tools-track">
+            <ToolList tools={tools} />
+            <ToolList tools={tools} copy />
+          </div>
         </div>
+        <span aria-hidden="true" className="tools-fade-left pointer-events-none" />
+        <span aria-hidden="true" className="tools-fade-right pointer-events-none" />
       </div>
     </section>
   );
@@ -40,11 +44,11 @@ function ToolList({ tools, copy = false }: { tools: Tool[]; copy?: boolean }) {
             <img
               src={tool.logo}
               alt={tool.name}
-              height={28}
-              className="h-7 w-auto opacity-60 grayscale motion-safe:transition-opacity motion-safe:duration-200 hover:opacity-100"
+              height={48}
+              className="h-12 w-auto opacity-60 grayscale motion-safe:transition-opacity motion-safe:duration-200 hover:opacity-100"
             />
           ) : (
-            <span className="whitespace-nowrap text-[14px] text-muted">{tool.name}</span>
+            <span className="whitespace-nowrap text-base text-muted">{tool.name}</span>
           )}
         </li>
       ))}

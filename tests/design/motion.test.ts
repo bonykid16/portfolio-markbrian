@@ -49,8 +49,31 @@ describe("tools strip motion", () => {
     expect(strip).toContain("overflow-x: auto");
   });
 
-  it("fades the edges with a mask", () => {
+  it("fades the edges with a mask, over the outer 20% on each side", () => {
     const strip = /\.tools-strip\s*\{([^}]*)\}/.exec(css)?.[1] ?? "";
     expect(strip).toContain("mask-image");
+    expect(strip).toMatch(/^\s*mask-image:.*#000 20%.*#000 80%.*transparent/m);
+    expect(strip).toMatch(/^\s*-webkit-mask-image:.*#000 20%.*#000 80%.*transparent/m);
+  });
+
+  it("blurs the two edges softly and fades the blur inward", () => {
+    const shared = /\.tools-fade-left,\s*\.tools-fade-right\s*\{([^}]*)\}/.exec(css)?.[1] ?? "";
+    expect(shared).toContain("backdrop-filter: blur(4px)");
+    expect(shared).toContain("-webkit-backdrop-filter: blur(4px)");
+    expect(shared).toContain("width: 20%");
+    expect(shared).toContain("position: absolute");
+    for (const [side, dir] of [["left", "right"], ["right", "left"]]) {
+      const rule = new RegExp(`\\}\\n\\.tools-fade-${side}\\s*\\{([^}]*)\\}`).exec(css)?.[1] ?? "";
+      expect(rule, side).toMatch(new RegExp(`^\\s*mask-image: linear-gradient\\(to ${dir}, #000, transparent\\);$`, "m"));
+      expect(rule, side).toMatch(new RegExp(`^\\s*-webkit-mask-image: linear-gradient\\(to ${dir}, #000, transparent\\);$`, "m"));
+    }
+  });
+
+  it("keeps the fade and blur under reduced motion and animates nothing in them", () => {
+    const { outside, inside } = splitMotion(css);
+    expect(outside).toContain(".tools-fade-left");
+    expect(outside).toContain(".tools-fade-right");
+    expect(inside).not.toContain("tools-fade");
+    expect(outside).not.toMatch(/\.tools-fade[^{]*\{[^}]*(?:animation|transition)/);
   });
 });

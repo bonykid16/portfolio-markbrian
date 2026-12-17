@@ -29,13 +29,34 @@ html {
   }
 }
 
-/* Tools strip: one slim row of greyscale logos drifting left, edges faded by a mask.
+/* Tools strip: one slim row of greyscale logos drifting left. The outer 20% on each side fades
+   out with a mask, and two decorative overlays add a soft edge blur that eases to nothing inward.
    The row pauses while the pointer is over it. With reduced motion it stands still
    and you swipe or scroll it. */
 .tools-strip {
   overflow-x: auto;
   scrollbar-width: none;
-  mask-image: linear-gradient(to right, transparent, #000 48px, #000 calc(100% - 48px), transparent);
+  mask-image: linear-gradient(to right, transparent 0, #000 20%, #000 80%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 20%, #000 80%, transparent 100%);
+}
+.tools-fade-left,
+.tools-fade-right {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 20%;
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+.tools-fade-left {
+  left: 0;
+  mask-image: linear-gradient(to right, #000, transparent);
+  -webkit-mask-image: linear-gradient(to right, #000, transparent);
+}
+.tools-fade-right {
+  right: 0;
+  mask-image: linear-gradient(to left, #000, transparent);
+  -webkit-mask-image: linear-gradient(to left, #000, transparent);
 }
 .tools-strip::-webkit-scrollbar {
   display: none;
@@ -48,8 +69,8 @@ html {
 .tools-copy {
   display: flex;
   align-items: center;
-  gap: 7.5rem;
-  padding-right: 7.5rem;
+  gap: 5rem;
+  padding-right: 5rem;
 }
 .tools-copy {
   display: none;
@@ -58,7 +79,7 @@ html {
   display: flex;
   flex: none;
   align-items: center;
-  height: 1.75rem;
+  height: 3rem;
 }
 @keyframes tools-slide {
   to {

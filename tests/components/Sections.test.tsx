@@ -39,6 +39,9 @@ test("the label above the strip is the tiny spaced label, not a heading", () => 
   expect(label.tagName).not.toBe("H2");
   expect(screen.queryByRole("heading")).toBeNull();
   expect(label.className).toContain("uppercase");
+  expect(label.className).toContain("text-base");
+  expect(label.className).toContain("md:text-lg");
+  expect(label.className).toContain("font-medium");
   expect(label.className).toContain("tracking-[0.18em]");
   expect(label.className).toContain("text-muted");
   expect(label.className).toContain("text-center");
@@ -61,7 +64,9 @@ test("one row of logos, named by alt and with no visible names", () => {
     expect(img.className).toContain("grayscale");
     expect(img.className).toContain("opacity-60");
     expect(img.className).toContain("hover:opacity-100");
-    expect(img.className).toContain("h-7");
+    expect(img.className).toContain("h-12");
+    expect(img.className).toContain("w-auto");
+    expect(img.getAttribute("height")).toBe("48");
   });
   expect(within(tools).getByRole("img", { name: "Blender" }).getAttribute("src")).toBe("/tools/blender.svg");
   expect(within(tools).getByRole("img", { name: "Slack" }).getAttribute("src")).toBe("/tools/slack.svg");
@@ -75,7 +80,7 @@ test("a tool without a logo falls back to its name as text", () => {
   expect(items[1].querySelector("img")).toBeNull();
   const name = within(items[1]).getByText("Mystery App");
   expect(name.className).toContain("text-muted");
-  expect(name.className).toContain("text-[14px]");
+  expect(name.className).toContain("text-base");
 });
 
 test("the loop copy is hidden from screen readers and matches the list", () => {
@@ -85,4 +90,24 @@ test("the loop copy is hidden from screen readers and matches the list", () => {
   expect(copy).not.toBeNull();
   expect(copy.querySelectorAll("li")).toHaveLength(14);
   expect(tools.parentElement).toBe(copy.parentElement);
+});
+
+test("two decorative fade overlays flank the strip and stay out of the accessibility tree", () => {
+  const { container } = render(<Tools />);
+  const left = container.querySelector(".tools-fade-left") as HTMLElement;
+  const right = container.querySelector(".tools-fade-right") as HTMLElement;
+  expect(left).not.toBeNull();
+  expect(right).not.toBeNull();
+  for (const fade of [left, right]) {
+    expect(fade.getAttribute("aria-hidden")).toBe("true");
+    expect(fade.className).toContain("pointer-events-none");
+    expect(fade.textContent).toBe("");
+    expect(fade.children).toHaveLength(0);
+  }
+  const wrap = container.querySelector(".tools-strip")!.parentElement as HTMLElement;
+  expect(wrap.className).toContain("relative");
+  expect(left.parentElement).toBe(wrap);
+  expect(right.parentElement).toBe(wrap);
+  // Nothing exposed: the only lists are the named one (the loop copy is aria-hidden).
+  expect(screen.getAllByRole("list")).toHaveLength(1);
 });
