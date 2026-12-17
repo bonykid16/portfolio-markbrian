@@ -1,6 +1,6 @@
 import { About } from "@/components/About";
 import { ContactForm } from "@/components/ContactForm";
-import { HeroTimeline } from "@/components/HeroTimeline";
+import { Hero } from "@/components/Hero";
 import { HowIWork } from "@/components/HowIWork";
 import { SelectedWork } from "@/components/SelectedWork";
 import { Services } from "@/components/Services";
@@ -13,7 +13,7 @@ export default function Home() {
     <>
       <SiteHeader />
       <main>
-        <HeroTimeline />
+        <Hero />
         <SelectedWork />
         <Services />
         <HowIWork />

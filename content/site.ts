@@ -13,10 +13,11 @@ export const SITE = {
   ],
 
   hero: {
-    headline: "Websites, edits and animated reels for small businesses.",
-    sub: "I handle the whole project, from the first draft to the final export. Click any clip below to see the work.",
-    cta: "Message me",
-    timelineNote: "Each track is one service. Each clip is one project.",
+    headline: "Websites and videos for small businesses.",
+    sub: "I'm Mark Bonilla. I make websites, video edits, social media designs and animated reels, from the first draft to the final files.",
+    primaryCta: "See my work",
+    secondaryCta: "Send a message",
+    status: "Available for work",
   },
 
   work: {
