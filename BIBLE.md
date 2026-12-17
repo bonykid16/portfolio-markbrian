@@ -41,12 +41,14 @@ Almost none. Every colour has one job.
 | `line` | `#e5e5e5` | Borders and hairline dividers |
 | `accent` | `#2563eb` | Focus rings, text links, the selected tab marker, the cursor in the chat box. Nothing else. (contrast 5.2:1 on white) |
 | `error` | `#b42318` | Form errors only |
+| `online` | `#22c55e` | The one exception colour: the green "online" status dot (hero "Available for work", chat headers). Never text, buttons or backgrounds. |
 
 Rules:
 - The four track colours (yellow, purple, pink, teal) are **removed**. Services, chips and tabs are black, white and grey.
 - No gradients, no tinted shadows, no coloured backgrounds, no dark mode in v2.
 - Tool logos are shown in greyscale (`filter: grayscale(1)`), lightly faded, and go to full strength on hover. Work thumbnails keep their real colours.
 - Accent is never used for large areas or for buttons.
+- `online` is for those status dots only. The accent rule above is unchanged, and no other green appears anywhere.
 
 ## 4. Type
 
@@ -121,6 +123,7 @@ Testimonials and a "Clients" strip are **not** in v2 until Mark has real ones.
 - Moving things: the hero's rotating word, the Tools strip, the typing dots in the chats, tab content swapping. Everything else is still.
 - The rotating word is the page's one orchestrated moment on load. Five words (Websites, Videos, Reels, Posts, Ads) share one grid cell inside a masked line and take turns, 2.2s apart (11s loop). Odd words rise in from below and leave upward; even words drop in from above and leave downward, so the line never moves the same way twice in a row. Pure CSS, no JS and no timers. It pauses while the pointer is over it. The h1 keeps one full sentence for screen readers and the visual copy is `aria-hidden`.
 - With reduced motion the animation is off and only the first word, "Websites", shows.
+- The hero's green status dot has a soft ping ring (a flat circle scaling out and fading, 1.8s loop). The ring only runs under `no-preference`; with reduced motion it is a plain solid green dot. The chat-header dots are solid and still.
 - Every animation is behind `prefers-reduced-motion: no-preference`.
 - Transitions are 150 to 200ms on colour and opacity only.
 

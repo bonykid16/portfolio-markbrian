@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { SITE } from "@/content/site";
+import { StatusDot } from "@/components/StatusDot";
 import type { ProcessStep } from "@/content/types";
 
 const wait = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms));
@@ -119,7 +120,7 @@ export function HowIWork() {
             <div>
               <p className="text-sm font-semibold leading-tight">{SITE.name}</p>
               <p className="mt-0.5 flex items-center gap-1.5 text-xs text-muted">
-                <span aria-hidden="true" className="size-2 rounded-full bg-ink" />
+                <StatusDot />
                 Active now
               </p>
             </div>

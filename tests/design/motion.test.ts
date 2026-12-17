@@ -86,6 +86,18 @@ describe("hero rotating word motion", () => {
   });
 });
 
+describe("online status dot", () => {
+  it("pings only when motion is allowed, so reduced motion gets a plain green dot", () => {
+    const { outside, inside } = splitMotion(css);
+    expect(inside).toContain("@keyframes status-ping");
+    expect(inside).toMatch(/\.status-ping\s*\{[^}]*animation:[^;}]*1\.8s[^;}]*ease-out[^;}]*infinite/);
+    const frames = blockAt(inside, "@keyframes status-ping")!.body;
+    expect(frames).toContain("scale(2.4)");
+    expect(outside).not.toContain("status-ping");
+    expect(outside).not.toMatch(/\.status-(?:dot|ping)[^{]*\{[^}]*(?:animation|transition|box-shadow)/);
+  });
+});
+
 describe("tools strip motion", () => {
   it("animates the track only when motion is allowed", () => {
     const { outside, inside } = splitMotion(css);

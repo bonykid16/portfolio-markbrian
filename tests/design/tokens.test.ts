@@ -18,6 +18,11 @@ describe("design tokens", () => {
     expect(themeBlock).toContain("--color-error: #b42318");
   });
 
+  it("declares the one extra colour, online, exactly once, for status dots", () => {
+    expect(themeBlock).toContain("--color-online: #22c55e");
+    expect(css.match(/--color-online\s*:/g)).toHaveLength(1);
+  });
+
   it("has no track colours left", () => {
     for (const name of [
       "animation",

@@ -152,10 +152,14 @@ test("the send button is ink", () => {
   expect(send.className).toContain("text-paper");
 });
 
-test("the header avatar and status dot are plain ink, with no colour", () => {
+test("the header avatar is plain ink and the status dot is the green online dot", () => {
   const { container } = render(<AskMe />);
   const header = screen.getByRole("group", { name: `Chat with ${SITE.name}` });
   expect(header.querySelector(".bg-ink")).not.toBeNull();
+  const dot = header.querySelector('[data-testid="status-dot"]')!;
+  expect(dot).toHaveClass("bg-online");
+  expect(dot).toHaveAttribute("aria-hidden", "true");
+  expect(dot).not.toHaveClass("bg-ink");
   expect(container.innerHTML).not.toMatch(/conic-gradient|emerald|var\(--color-(animation|social|video|web)\)/);
 });
 

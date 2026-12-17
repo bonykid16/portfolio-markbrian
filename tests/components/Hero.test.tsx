@@ -48,6 +48,19 @@ test("shows the sentence about Mark and the status line", () => {
   expect(screen.getByText("Available for work")).toBeInTheDocument();
 });
 
+test("the status line has a green online dot with a ping ring, hidden from screen readers", () => {
+  render(<Hero />);
+  const line = screen.getByText("Available for work");
+  const dot = line.querySelector('[data-testid="status-dot"]')!;
+  expect(dot).not.toBeNull();
+  expect(dot).toHaveAttribute("aria-hidden", "true");
+  expect(dot).toHaveClass("bg-online", "rounded-full", "size-2.5");
+  expect(dot).not.toHaveClass("bg-ink");
+  const ping = dot.querySelector(".status-ping")!;
+  expect(ping).not.toBeNull();
+  expect(ping).toHaveClass("absolute", "inset-0", "rounded-full", "bg-online");
+});
+
 test("has no timeline or device frame", () => {
   const { container } = render(<Hero />);
   expect(screen.queryByTestId("timeline")).toBeNull();

@@ -74,6 +74,10 @@ test("the chat has a header with my name and that I am active", () => {
   const header = screen.getByRole("group", { name: "Chat with Mark Bonilla" });
   expect(within(header).getByText("Mark Bonilla")).toBeInTheDocument();
   expect(within(header).getByText("Active now")).toBeInTheDocument();
+  const dot = header.querySelector('[data-testid="status-dot"]')!;
+  expect(dot).toHaveClass("bg-online");
+  expect(dot).toHaveAttribute("aria-hidden", "true");
+  expect(dot).not.toHaveClass("bg-ink");
 });
 
 test("messages carry their time, and a day divider opens each step", () => {

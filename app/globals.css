@@ -12,6 +12,8 @@
   --color-line: #e5e5e5;
   --color-accent: #2563eb;
   --color-error: #b42318;
+  /* Status dots only (hero, chat headers). Never text, buttons or backgrounds. */
+  --color-online: #22c55e;
 }
 
 html {
@@ -165,6 +167,25 @@ html {
   .hero-word:nth-child(5) { animation-delay: 8.8s; }
   .hero-words:hover .hero-word {
     animation-play-state: paused;
+  }
+}
+
+/* Green "online" dot: solid by default (which is what reduced motion gets); the ping ring below
+   only runs when motion is allowed (without it the ring just sits under the dot, same colour).
+   No glow: the ring is a second flat circle. */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes status-ping {
+    0% {
+      opacity: 0.7;
+      transform: scale(1);
+    }
+    100% {
+      opacity: 0;
+      transform: scale(2.4);
+    }
+  }
+  .status-ping {
+    animation: status-ping 1.8s ease-out infinite;
   }
 }
 

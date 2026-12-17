@@ -1,4 +1,5 @@
 import { SITE } from "@/content/site";
+import { StatusDot } from "@/components/StatusDot";
 
 const primaryClass =
   "rounded-full bg-ink px-6 py-3 text-[15px] font-medium text-paper hover:bg-ink/85 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2";
@@ -37,7 +38,7 @@ export function Hero() {
           </a>
         </div>
         <p className="mt-10 flex items-center gap-2 text-sm text-muted">
-          <span aria-hidden="true" className="size-2 rounded-full bg-ink" />
+          <StatusDot ping />
           {status}
         </p>
       </div>

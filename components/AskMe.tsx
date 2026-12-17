@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { SITE } from "@/content/site";
+import { StatusDot } from "@/components/StatusDot";
 import type { AskQuestion } from "@/content/types";
 import { matchQuestion } from "@/lib/matchQuestion";
 
@@ -86,7 +87,7 @@ export function AskMe() {
         <div>
           <p className="text-sm font-semibold leading-tight">{SITE.name}</p>
           <p className="mt-0.5 flex items-center gap-1.5 text-xs text-muted">
-            <span aria-hidden="true" className="size-2 rounded-full bg-ink" />
+            <StatusDot />
             {status}
           </p>
         </div>
