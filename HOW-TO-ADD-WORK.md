@@ -53,7 +53,7 @@ Buksan ang `content\projects.ts`. Bawat `{ ... }` ay isang project. Ang pagkakas
   title: "Kape ni Juan reel",            // lalabas sa card at sa player
   track: "animation",                    // animation | video  (ang dalawang ito ang lumalabas sa Video edits)
   client: "Kape ni Juan",                // puwedeng tanggalin
-  description: "15-second cartoon para sa opening ng café.",
+  description: "15-second cartoon para sa opening ng cafÃ©.",
   media: {
     type: "video",
     src: "/work/animation/kape-reel.mp4",
