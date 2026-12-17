@@ -1,0 +1,162 @@
+# Design bible: portfolio v2
+
+Read this before touching any page. Every visual decision for v2 is here. If a page needs something this file does not cover, add it here first.
+
+Reference studied: https://12valor.vercel.app/ (looked at in December 2026). We borrow its restraint, not its pages.
+
+---
+
+## 1. The feeling
+
+A quiet page. White space, black type, one small blue detail. Almost nothing is decorated, so the work (videos, websites, pubmats) is the only thing with colour. Headings are big and sit in the middle. A client should understand who Mark is and what he makes in five seconds, and then be able to message him.
+
+Three words to check against: **quiet, centered, confident.**
+
+## 2. What we take from 12valor and what we do not
+
+Take:
+- Black on white, with colour coming only from the work itself.
+- Very large, tight, heavy headings, centered.
+- Plenty of empty space between sections. Hairline dividers instead of boxes.
+- The "Trusted by clients & collaborators" strip: one slim row of logos, slowly moving, with a tiny spaced label above. Our Tools section copies this almost exactly.
+- The contact layout: big two-tone headline on the left, a rounded form card on the right.
+- Testimonial style cards, only if Mark has real ones (see section 12).
+
+Do not copy:
+- The hero with a photo and outlined letters around it.
+- The coloured "Tech stack" bands (purple, blue, yellow, green).
+- The GitHub activity block, the hardware section, the floating pill navigation with a clock.
+- Any of its words, projects, logos or photos.
+
+## 3. Colour
+
+Almost none. Every colour has one job.
+
+| Token | Value | Used for |
+|---|---|---|
+| `paper` | `#ffffff` | Page background |
+| `surface` | `#fafafa` | Cards, chat window, form card, quiet panels |
+| `ink` | `#0a0a0a` | Headings, body text, primary buttons, my chat bubbles |
+| `muted` | `#525252` | Secondary text, captions, the grey second line of a headline (contrast 7.8:1 on white) |
+| `line` | `#e5e5e5` | Borders and hairline dividers |
+| `accent` | `#2563eb` | Focus rings, text links, the selected tab marker, the cursor in the chat box. Nothing else. (contrast 5.2:1 on white) |
+| `error` | `#b42318` | Form errors only |
+
+Rules:
+- The four track colours (yellow, purple, pink, teal) are **removed**. Services, chips and tabs are black, white and grey.
+- No gradients, no tinted shadows, no coloured backgrounds, no dark mode in v2.
+- Tool logos are shown in greyscale (`filter: grayscale(1)`), lightly faded, and go to full strength on hover. Work thumbnails keep their real colours.
+- Accent is never used for large areas or for buttons.
+
+## 4. Type
+
+One family: **Poppins** (already loaded). Heavy, tight headings; calm body.
+
+| Role | Size | Weight | Tracking | Line height |
+|---|---|---|---|---|
+| Hero name | `clamp(3rem, 9vw, 6.5rem)` | 700 | -0.05em | 0.95 |
+| Section heading (h2) | `clamp(2.25rem, 5vw, 3.75rem)` | 600 | -0.04em | 1.05 |
+| Card title (h3) | 1.5rem | 600 | -0.02em | 1.2 |
+| Body | 1.0625rem (17px) | 400 | 0 | 1.65 |
+| Small | 0.875rem (14px) | 400 to 500 | 0 | 1.5 |
+| Strip label | 0.75rem (12px) | 500 | +0.18em, uppercase | 1 |
+
+Rules:
+- The uppercase spaced label is used in **one place only**: the small line above the Tools strip, because that is the reference being copied. Other sections get no label above their heading.
+- Body text lines stay under about 60 characters (`max-w-[60ch]`).
+- Sentence case everywhere. No emoji, no arrows in buttons.
+- The contact headline is two lines: first line ink, second line `muted`. It is the only two-tone heading.
+
+## 5. Layout and space
+
+- Content width `max-w-5xl` (1024px) for text and cards; the Tools strip and work grid may use `max-w-6xl`.
+- **Centered by default**: section heading, intro line and primary buttons are centered. Long text blocks are centered as a narrow column, never left-aligned across a wide space.
+- Exceptions: the contact section (headline left, form right) and the two chat windows (left and right bubbles, as in a real chat).
+- Spacing scale in multiples of 8px. Section padding: `py-24` on phones, `py-36` from `md` up. Heading to content: 48px. Intro line under a heading: 16px.
+- Sections are separated by one 1px `line` rule inside the content width. No boxes around sections.
+- Radius: 16px for cards and the chat windows, 12px for inputs, fully round for buttons, chips and bubbles' send button. Bubbles use 16px with one 4px corner.
+- Depth: borders only. No shadows.
+
+## 5b. Navigation
+
+A simple sticky top bar: **name on the left, links on the right** (Work, What I make, Process, About, Contact). White background, 1px bottom `line`. On phones the links collapse into one "Menu" button that opens a full-width list. The "Contact" link is a small ink button.
+
+## 6. Page, top to bottom
+
+Every section below is centered unless it says otherwise.
+
+1. **Hero.** Big name or one-line statement ("Websites and videos for small businesses."), a single short sentence of who Mark is, and two buttons: "See my work" (ink) and "Send a message" (outline). Under them a small line "Available for work" with a small ink dot. Nothing animates. No timeline, no device frame.
+2. **Selected work.** Heading "Selected work" and one line of intro. Four website cards in a 2-column grid, then the video edits row. Cards are plain frames; thumbnails keep their colour. Websites open as they do today; videos open in the dialog player.
+3. **What I make.** Heading, then the tab list from the current site (Animated reels, Video editing, Social media design, Websites) centered above a single panel. The panel shows a short description and a real piece of work for that service (phone for reels, editor for video, phone for social designs, browser frame for websites). Sketches are drawn in grey lines until real work replaces them.
+4. **How a project goes.** Heading, the four steps as a centered row, and the chat window under them (the current chat, in black and white: Mark's messages are ink bubbles, the client's are white with a border).
+5. **Who you'll work with.** Heading, two centered paragraphs, then the Ask me chat window centered below. The chat keeps its knowledge-base answers and the fallback to the contact form.
+6. **Tools.** The collaborators-style strip (section 8).
+7. **Contact.** Two-tone headline left, "Send a message" card right, email and copy button under the headline. Service chips are black and white.
+8. **Footer.** One line: name, email, year. Hairline above.
+
+Testimonials and a "Clients" strip are **not** in v2 until Mark has real ones.
+
+## 7. Components
+
+- **Primary button:** ink background, white text, fully round, 44px tall, `px-6`. Hover: `#262626`. Focus: 2px `accent` ring with 2px offset. Disabled: 40% opacity.
+- **Secondary button:** white, 1px `ink` border, ink text. Hover: `surface`.
+- **Link:** ink text with an underline; hover and focus use `accent`.
+- **Chip (service choice, chat suggestion):** fully round, 1px `line` border, white. Selected: ink background, white text. No coloured dots.
+- **Input:** 12px radius, 1px `line` border, white, 16px text. Focus: `accent` ring. Error: `error` border and a one-line message below.
+- **Card / chat window:** `surface` background, 1px `line` border, 16px radius, no shadow.
+- **Chat bubble:** Mark: ink background, white text. Client or visitor: white, 1px `line` border. Time and "Seen" in 11px `muted`. File and video attachments are white cards with a `line` border; the progress bar on a video card is ink.
+- **Tabs:** a row of text buttons; the selected one is ink with a 2px `accent` underline; the others are `muted`.
+
+## 8. Tools strip (copies "Trusted by clients & collaborators")
+
+- Centered tiny label above: `TOOLS I USE` (12px, uppercase, +0.18em tracking, `muted`).
+- One single row of logos, about 28px tall, each logo about 120px apart, vertically centered, no names, no cards.
+- Logos are greyscale at roughly 60% opacity and go to 100% on hover.
+- The row moves left slowly (about 40 seconds per loop) and pauses on hover. With reduced motion it stops and can be scrolled. Left and right edges fade out with a mask.
+- The row is a real list with the tool names available to screen readers (`alt` or `aria-label`), because the names are not shown.
+
+## 9. Motion
+
+- Nothing moves on scroll and nothing fades in.
+- Moving things: the Tools strip, the typing dots in the chats, tab content swapping. Everything else is still.
+- Every animation is behind `prefers-reduced-motion: no-preference`.
+- Transitions are 150 to 200ms on colour and opacity only.
+
+## 10. Imagery and icons
+
+- The work is the only colour on the page. Use real screenshots, videos and posters. Samples stay clearly marked until replaced.
+- Icons: simple 1.5px line icons in `ink`. No emoji. Social icons are greyscale line versions.
+- No stock photos, no illustrations, no background patterns.
+
+## 11. Quality floor
+
+- Works from 360px to 1440px with no sideways scroll.
+- Text contrast at least 4.5:1. Visible keyboard focus everywhere. All controls reachable by keyboard.
+- Chat logs use `role="log"`; tabs use `role="tablist"`; the dialog player returns focus to its trigger.
+- All animation respects reduced motion.
+- Every component keeps its tests; behaviour tests are written first.
+
+## 12. What stays, what is rebuilt
+
+Stays (works and is tested): all words and data in `content/` (`site.ts`, `projects.ts`, `types.ts`), the chatbot matcher (`lib/matchQuestion.ts`), the contact form validation and submit, the video dialog, the project and track data model, Vitest setup.
+
+Rebuilt: every visual component and `app/globals.css` (new tokens, no track colours), the hero, the navigation, the Tools strip, the layout of every section, the footer.
+
+Removed: the timeline hero and its device frame, the four track colours, the spotlight hover on tools, the gradient block behind the contact card, the card-glide effect on website cards.
+
+## 13. Version plan
+
+- Work happens on a new git branch `v2`. `master` keeps the current site until Mark decides to merge.
+- Nothing is pushed or deployed without Mark asking.
+
+## 14. Decisions still open (Mark)
+
+1. A photo of Mark for the hero? Default: no photo, type only.
+2. The hero sentence in Mark's own words. Default: "Websites and videos for small businesses."
+3. Real clients or collaborators (logos or names) and real testimonials. Default: none shown.
+4. Real work for each service. Until it exists, samples stay and are labelled "Sample".
+5. Which tools to show (the current list of 14 is the default).
+
+## 15. Never
+
+Gradient washes, coloured section backgrounds, shadows under every card, emoji icons, arrows in buttons, a single coloured word in a heading, labels above every heading, fade-in on every section, three identical feature cards, left-aligned wide paragraphs.
