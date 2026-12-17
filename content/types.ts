@@ -6,7 +6,7 @@ export type ProjectMedia =
   | { type: "images"; srcs: string[] }
   | {
       type: "site";
-      /** Phone view, upright. Shown in the hero monitor. */
+      /** Phone view, upright. Fallback card image when there is no desktop screenshot. */
       screenshot: string;
       /** Desktop view, wide. Shown on the Selected work card; falls back to `screenshot`. */
       desktopScreenshot?: string;

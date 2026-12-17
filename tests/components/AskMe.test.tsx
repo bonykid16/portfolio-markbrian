@@ -170,3 +170,11 @@ test("every knowledge base entry has keywords, so typing can find it", () => {
   questions.forEach((q) => expect(q.keywords.length).toBeGreaterThan(0));
   expect(questions.length).toBeGreaterThanOrEqual(8);
 });
+
+test("the typing box is 16px so iOS does not zoom, and has an accent caret", () => {
+  render(<AskMe />);
+  const input = screen.getByRole("textbox", { name: "Type your question" });
+  expect(input.className).toContain("text-base");
+  expect(input.className).toContain("caret-accent");
+  expect(input.className).not.toContain("text-[15px]");
+});

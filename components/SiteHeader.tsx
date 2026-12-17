@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { SITE } from "@/content/site";
 
 const linkClass =
@@ -10,11 +10,15 @@ const contactClass =
 
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
+  const menuButton = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     if (!open) return;
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setOpen(false);
+      if (event.key !== "Escape") return;
+      setOpen(false);
+      // The menu hides, so put focus back on the button that opened it.
+      menuButton.current?.focus();
     };
     document.addEventListener("keydown", onKeyDown);
     return () => document.removeEventListener("keydown", onKeyDown);
@@ -30,6 +34,7 @@ export function SiteHeader() {
           {SITE.name}
         </a>
         <button
+          ref={menuButton}
           type="button"
           aria-expanded={open}
           aria-controls="site-menu"

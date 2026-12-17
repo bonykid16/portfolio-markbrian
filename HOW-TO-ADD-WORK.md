@@ -24,39 +24,45 @@ Buksan ang **http://localhost:3000** sa browser. Habang tumatakbo ito, kusang na
 
 ## 2. Magdagdag ng project
 
-Bawat project ay isang **clip** sa timeline. Dalawang bagay lang ang gagawin mo.
+Ang page ay may ganitong ayos: Hero, **Selected work**, What I make, How a project goes, Who you'll work with, Tools, at Contact. Sa **Selected work** lumalabas ang mga website at ang mga video.
+
+> **Mahalaga: ang Social media design (pubmats, posters) ay HINDI pa lumalabas sa page.** Nasa `content\projects.ts` ang klase na `social` at may dalawang sample, pero walang section na nagpapakita nito. Kung magdagdag ka ng `track: "social"`, walang magbabago sa site. Kakailanganin ng bagong pagbabago sa code: isang gallery component para sa mga larawan, isang heading sa `content\site.ts`, isang puwesto sa `app\page.tsx` (at sa menu), at mga test.
+
+Dalawang bagay lang ang gagawin mo para sa website at video.
 
 ### Hakbang A: Ilagay ang file sa tamang folder
 
-| Klase ng gawa | Folder |
-|---|---|
-| Animated reel | `public\work\animation\` |
-| Video edit | `public\work\video\` |
-| Social media design | `public\work\social\` |
-| Website (screenshot) | `public\work\web\` |
+| Klase ng gawa | Folder | Lalabas sa page? |
+|---|---|---|
+| Animated short | `public\work\animation\` | Oo (Video edits) |
+| Video edit | `public\work\video\` | Oo (Video edits) |
+| Website (screenshot) | `public\work\web\` | Oo (Websites) |
+| Social media design | `public\work\social\` | Hindi pa |
 
 Gumawa ng folder kung wala pa. Gumamit ng maiikling pangalan na walang space, halimbawa `kape-reel.mp4`.
 
 ### Hakbang B: Isulat ito sa listahan
 
-Buksan ang `content\projects.ts`. Bawat `{ ... }` ay isang project. Ang pagkakasunod-sunod sa listahan ang pagkakasunod-sunod na dadaanan ng playhead. Kopyahin ang isa sa mga halimbawa sa ibaba at palitan ang laman.
+Buksan ang `content\projects.ts`. Bawat `{ ... }` ay isang project. Ang pagkakasunod-sunod sa listahan ang pagkakasunod-sunod ng mga card sa page. Kopyahin ang isa sa mga halimbawa sa ibaba at palitan ang laman.
 
-**Maikling video o reel** (file na nasa site mismo):
+**Maikling video o animated short** (file na nasa site mismo):
 
 ```ts
 {
   id: "kape-reel",                       // walang space, hindi puwedeng maulit
-  title: "Kape ni Juan reel",            // lalabas sa clip at monitor
-  track: "animation",                    // animation | video | social | web
+  title: "Kape ni Juan reel",            // lalabas sa card at sa player
+  track: "animation",                    // animation | video  (ang dalawang ito ang lumalabas sa Video edits)
   client: "Kape ni Juan",                // puwedeng tanggalin
-  description: "15-second cartoon para sa opening ng cafÃ©.",
+  description: "15-second cartoon para sa opening ng café.",
   media: {
     type: "video",
     src: "/work/animation/kape-reel.mp4",
-    poster: "/work/animation/kape-reel.jpg", // larawan habang naglo-load (optional)
+    poster: "/work/animation/kape-reel.jpg", // larawan sa card habang hindi pa pinipindot (optional)
   },
 },
 ```
+
+Kapag pinindot ang card, magbubukas ang player na may controls. Pindutin ang Close, ang madilim na bahagi sa labas, o ang `Esc` para isara ito.
 
 **Mahabang video na nasa YouTube:**
 
@@ -74,21 +80,6 @@ Buksan ang `content\projects.ts`. Bawat `{ ... }` ay isang project. Ang pagkakas
 },
 ```
 
-**Mga design (isa o higit pang larawan):**
-
-```ts
-{
-  id: "sale-pubmats",
-  title: "Summer sale pubmats",
-  track: "social",
-  description: "Tatlong post para sa weekend sale.",
-  media: {
-    type: "images",
-    srcs: ["/work/social/sale-1.jpg", "/work/social/sale-2.jpg", "/work/social/sale-3.jpg"],
-  },
-},
-```
-
 **Website:**
 
 ```ts
@@ -101,7 +92,7 @@ Buksan ang `content\projects.ts`. Bawat `{ ... }` ay isang project. Ang pagkakas
   caseStudy: "https://halimbawa.com/kwento", // opsyonal: dagdag na link na "View case study"
   media: {
     type: "site",
-    screenshot: "/work/web/clinic-phone.jpg", // screenshot ng site sa phone (patayo), para sa monitor sa itaas
+    screenshot: "/work/web/clinic-phone.jpg", // screenshot ng site sa phone (patayo); ginagamit kung walang desktopScreenshot
     desktopScreenshot: "/work/web/clinic-desktop.jpg", // screenshot sa computer (pahiga, mga 1560x800), para sa card sa "Selected work"
     url: "https://halimbawa.com",
   },
@@ -110,11 +101,21 @@ Buksan ang `content\projects.ts`. Bawat `{ ... }` ay isang project. Ang pagkakas
 
 Mahalaga: sa `src`, `poster`, `srcs`, `screenshot` at `desktopScreenshot`, **huwag isama ang `public`** sa simula. Ang file na `public\work\web\clinic-phone.jpg` ay isusulat bilang `/work/web/clinic-phone.jpg`.
 
+### Mga tools
+
+Ang "Tools I use" na hanay ay galing sa `tools` sa `content\site.ts`. Maglagay ng logo sa `public\tools\` at magdagdag ng linya:
+
+```ts
+{ name: "Figma", logo: "/tools/figma.svg" },
+```
+
+Puwedeng walang `logo` (pangalan lang ang lalabas).
+
 ### Ang mga sample
 
-Ang mga project na may `sample: true` ay placeholder lang. May tatak itong "Sample" sa site. Burahin mo ang mga ito habang dumarami ang tunay mong gawa. **Huwag i-publish ang site kung puro sample pa lang ang laman.**
+Ang mga project na may `sample: true` ay placeholder lang. May tatak itong **"Sample"** sa card (sa website at sa video). Burahin mo ang mga ito habang dumarami ang tunay mong gawa. **Huwag i-publish ang site kung puro sample pa lang ang laman.**
 
-Kapag walang project ang isang track, "Coming soon" ang lalabas doon.
+Kapag walang website at walang video na project, nawawala ang buong **Selected work** section.
 
 ---
 
@@ -124,7 +125,7 @@ Para mabilis ang site:
 
 - **MP4**, H.264, **720p**, at mas maliit sa **8 MB** bawat file.
 - Libreng paraan: i-download ang **HandBrake** (handbrake.fr), buksan ang video, piliin ang preset na **Fast 720p30**, at i-save.
-- Walang tunog ang mga video sa monitor (naka-mute para kusang tumakbo).
+- Kusang tumutugtog ang video pagbukas ng player, at may controls para sa tunog.
 - **Mas mahaba sa isang minuto?** I-upload sa YouTube at gamitin ang `youtube` na klase sa itaas.
 
 Mga larawan: JPG o WebP, hindi lalaki sa mga 1600px ang haba.
@@ -200,10 +201,13 @@ Kusang ia-update ng Vercel ang site sa loob ng mga isang minuto.
 
 ## 7. Baguhin ang mga salita sa site
 
-Lahat ng text (headline, services, mga hakbang, form) ay nasa `content\site.ts`. Palitan lang ang nasa loob ng mga `"..."`.
+Lahat ng text (headline, services, mga hakbang, tools, form, at ang mga sagot ng "Ask me" chat) ay nasa `content\site.ts`. Palitan lang ang nasa loob ng mga `"..."`.
 
-Bago i-publish, patakbuhin ito para matiyak na walang sira:
+Bago i-publish, patakbuhin ang mga ito para matiyak na walang sira:
 
+```powershell
+npm test
+```
 ```powershell
 npm run build
 ```

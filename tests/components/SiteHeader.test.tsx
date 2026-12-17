@@ -35,3 +35,22 @@ test("the menu button opens and closes the links on phones", () => {
   fireEvent.keyDown(document, { key: "Escape" });
   expect(menu).toHaveAttribute("aria-expanded", "false");
 });
+
+test("Escape on a link inside the open menu returns focus to the Menu button", () => {
+  render(<SiteHeader />);
+  const menu = screen.getByRole("button", { name: "Menu" });
+  fireEvent.click(menu);
+  const link = screen.getByRole("link", { name: "About" });
+  link.focus();
+  expect(link).toHaveFocus();
+  fireEvent.keyDown(link, { key: "Escape" });
+  expect(menu).toHaveAttribute("aria-expanded", "false");
+  expect(menu).toHaveFocus();
+});
+
+test("the menu is wired to the button with aria-controls", () => {
+  render(<SiteHeader />);
+  const menu = screen.getByRole("button", { name: "Menu" });
+  expect(menu).toHaveAttribute("aria-controls", "site-menu");
+  expect(document.getElementById("site-menu")).toBe(screen.getByRole("navigation", { name: "Main", hidden: true }));
+});

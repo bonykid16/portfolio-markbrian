@@ -97,14 +97,22 @@ function Player({ video, onClose }: { video: Project; onClose: () => void }) {
     else dialog.setAttribute("open", "");
   }, []);
 
+  // Close through the dialog itself so the browser lifts the modal first, then fires "close".
+  function closeDialog() {
+    const dialog = ref.current;
+    if (dialog && typeof dialog.close === "function") dialog.close();
+    else onClose();
+  }
+
   const { media } = video;
   return (
-    // Escape fires "cancel"/"close"; a click on the dark backdrop lands on the dialog itself.
+    // Escape, the Close button and the backdrop all end in the native "close" event, which is the
+    // one place focus goes back to the card (the page is no longer inert by then).
     <dialog
       ref={ref}
       aria-label={video.title}
       onClose={onClose}
-      onClick={(e) => e.target === e.currentTarget && onClose()}
+      onClick={(e) => e.target === e.currentTarget && closeDialog()}
       className="m-auto max-h-none max-w-none bg-transparent p-4 backdrop:bg-ink/90 md:p-8"
     >
       <div className="relative aspect-[9/16] w-[min(400px,calc(100vw-2rem),calc((100dvh-4rem)*0.5625))] overflow-hidden rounded-2xl bg-ink">
@@ -132,7 +140,7 @@ function Player({ video, onClose }: { video: Project; onClose: () => void }) {
         )}
         <button
           type="button"
-          onClick={onClose}
+          onClick={closeDialog}
           className="absolute right-3 top-3 grid size-9 place-items-center rounded-full bg-ink/60 text-paper focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
         >
           <svg viewBox="0 0 12 12" className="size-3" aria-hidden="true">

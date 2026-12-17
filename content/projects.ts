@@ -1,8 +1,9 @@
 import type { Project } from "./types";
 
 /**
- * Your work, in the order the playhead plays it.
- * Each entry becomes one clip on its track. See HOW-TO-ADD-WORK.md.
+ * Your work, in the order it appears on the page.
+ * Websites and video/animation work show under Selected work; `social` work is not shown yet.
+ * See HOW-TO-ADD-WORK.md.
  *
  * Entries with `sample: true` are placeholders. Replace them with real work
  * before you publish the site.
