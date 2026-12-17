@@ -79,7 +79,7 @@ export function HowIWork() {
               type="button"
               onClick={() => jumpTo(i)}
               aria-current={i === current ? "step" : undefined}
-              className="border-b-2 border-transparent pb-1.5 text-[15px] font-medium text-muted transition-colors hover:text-ink aria-[current=step]:border-accent aria-[current=step]:text-ink"
+              className="border-b-2 border-transparent pb-1.5 text-[15px] font-medium text-muted motion-safe:transition-colors hover:text-ink aria-[current=step]:border-accent aria-[current=step]:text-ink"
             >
               <span aria-hidden="true" className="mr-2 text-xs">
                 {i + 1}
@@ -95,7 +95,7 @@ export function HowIWork() {
         type="button"
         onClick={play}
         disabled={status === "playing"}
-        className="mt-10 h-11 rounded-full bg-ink px-6 text-sm font-medium text-paper transition-colors hover:bg-ink/85 disabled:opacity-60"
+        className="mt-10 h-11 rounded-full bg-ink px-6 text-sm font-medium text-paper motion-safe:transition-colors hover:bg-ink/85 disabled:opacity-60"
       >
         {status === "playing" ? "Playing…" : status === "done" ? "Replay conversation" : "Play conversation"}
       </button>

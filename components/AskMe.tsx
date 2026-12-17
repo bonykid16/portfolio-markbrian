@@ -153,7 +153,7 @@ export function AskMe() {
                 type="button"
                 disabled={typing}
                 onClick={() => ask(q)}
-                className="rounded-full border border-line bg-white px-4 py-2 text-[13.5px] font-medium transition-colors hover:bg-surface disabled:cursor-default disabled:opacity-40"
+                className="rounded-full border border-line bg-white px-4 py-2 text-[13.5px] font-medium motion-safe:transition-colors hover:bg-surface disabled:cursor-default disabled:opacity-40"
               >
                 {q.question}
               </button>
@@ -174,7 +174,7 @@ export function AskMe() {
           <button
             type="submit"
             disabled={typing}
-            className="rounded-full bg-ink px-5 py-2 text-[14px] font-medium text-paper transition-colors hover:bg-ink/85 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 disabled:cursor-default disabled:opacity-40"
+            className="rounded-full bg-ink px-5 py-2 text-[14px] font-medium text-paper motion-safe:transition-colors hover:bg-ink/85 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 disabled:cursor-default disabled:opacity-40"
           >
             Send
           </button>

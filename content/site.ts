@@ -227,6 +227,4 @@ export const SITE = {
     // Shown under the error so a visitor can still reach you. Leave href empty to hide it.
     fallback: { label: "", href: "" },
   },
-
-  footer: { backToTop: "Back to top" },
 } as const;

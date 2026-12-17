@@ -41,7 +41,7 @@ function ToolList({ tools, copy = false }: { tools: Tool[]; copy?: boolean }) {
               src={tool.logo}
               alt={tool.name}
               height={28}
-              className="h-7 w-auto opacity-60 grayscale transition-opacity duration-200 hover:opacity-100"
+              className="h-7 w-auto opacity-60 grayscale motion-safe:transition-opacity motion-safe:duration-200 hover:opacity-100"
             />
           ) : (
             <span className="whitespace-nowrap text-[14px] text-muted">{tool.name}</span>

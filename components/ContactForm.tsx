@@ -110,7 +110,7 @@ export function ContactForm({
                       href={s.href}
                       target="_blank"
                       rel="noreferrer"
-                      className="grid size-9 place-items-center rounded-full border border-line bg-paper text-ink transition-colors hover:bg-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
+                      className="grid size-9 place-items-center rounded-full border border-line bg-paper text-ink motion-safe:transition-colors hover:bg-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
                     >
                       <SocialIcon platform={s.platform} />
                       <span className="sr-only">{SOCIAL_LABEL[s.platform]}</span>
@@ -181,7 +181,7 @@ export function ContactForm({
                       onChange={() => set("service", o.value as ServiceChoice)}
                       className="peer sr-only"
                     />
-                    <span className="flex items-center rounded-full border border-line bg-paper px-4 py-2 text-sm transition-colors hover:border-ink peer-checked:border-ink peer-checked:bg-ink peer-checked:text-paper peer-focus-visible:ring-2 peer-focus-visible:ring-accent peer-focus-visible:ring-offset-2">
+                    <span className="flex items-center rounded-full border border-line bg-paper px-4 py-2 text-sm motion-safe:transition-colors hover:border-ink peer-checked:border-ink peer-checked:bg-ink peer-checked:text-paper peer-focus-visible:ring-2 peer-focus-visible:ring-accent peer-focus-visible:ring-offset-2">
                       {o.label}
                     </span>
                   </label>
@@ -221,7 +221,7 @@ export function ContactForm({
               <button
                 type="submit"
                 disabled={status === "sending"}
-                className="flex h-11 items-center justify-center rounded-full bg-ink px-6 font-medium text-paper transition-colors hover:bg-ink/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-40"
+                className="flex h-11 items-center justify-center rounded-full bg-ink px-6 font-medium text-paper motion-safe:transition-colors hover:bg-ink/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-40"
               >
                 {status === "sending" ? SITE.contact.sending : SITE.contact.submit}
               </button>
@@ -280,7 +280,7 @@ function CopyEmail({ email }: { email: string }) {
         <button
           type="button"
           onClick={copy}
-          className="grid size-8 place-items-center rounded-md text-ink transition-colors hover:bg-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+          className="grid size-8 place-items-center rounded-md text-ink motion-safe:transition-colors hover:bg-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
         >
           <svg viewBox="0 0 16 16" className="size-[18px]" aria-hidden="true">
             <rect x="5.5" y="5.5" width="8" height="8" rx="1.6" fill="none" stroke="currentColor" strokeWidth="1.4" />

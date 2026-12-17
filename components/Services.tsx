@@ -39,7 +39,7 @@ export function Services() {
             tabIndex={i === active ? 0 : -1}
             onClick={() => setActive(i)}
             onMouseEnter={() => setActive(i)}
-            className="border-b-2 border-transparent px-1 py-2 text-base font-medium text-muted transition-colors hover:text-ink aria-selected:border-accent aria-selected:text-ink"
+            className="border-b-2 border-transparent px-1 py-2 text-base font-medium text-muted motion-safe:transition-colors hover:text-ink aria-selected:border-accent aria-selected:text-ink"
           >
             {item.title}
           </button>
