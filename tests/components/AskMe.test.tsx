@@ -3,7 +3,8 @@ import { vi } from "vitest";
 import { AskMe } from "@/components/AskMe";
 import { SITE } from "@/content/site";
 
-const { greeting, status, questions } = SITE.about.ask;
+const { greeting, status, fallback, questions } = SITE.about.ask;
+const chips = questions.slice(0, 4);
 
 afterEach(() => vi.useRealTimers());
 
@@ -11,7 +12,8 @@ test("starts with a greeting and one button per question", () => {
   render(<AskMe />);
   const chat = screen.getByRole("log", { name: "Ask me" });
   expect(within(chat).getByText(greeting)).toBeInTheDocument();
-  questions.forEach((q) => expect(screen.getByRole("button", { name: q.question })).toBeInTheDocument());
+  chips.forEach((q) => expect(screen.getByRole("button", { name: q.question })).toBeInTheDocument());
+  expect(screen.queryByRole("button", { name: questions[4].question })).toBeNull();
 });
 
 test("asking shows the question, a typing pause, then the answer", async () => {
@@ -79,11 +81,57 @@ test("the visitor's question shows Seen once I have answered it", async () => {
   expect(within(chat).getByText("Seen")).toBeInTheDocument();
 });
 
-test("a question that was already asked cannot be asked again", async () => {
+test("a used suggestion is replaced by the next question", async () => {
   vi.useFakeTimers();
   render(<AskMe />);
-  const button = screen.getByRole("button", { name: questions[2].question });
-  fireEvent.click(button);
+  fireEvent.click(screen.getByRole("button", { name: chips[0].question }));
   await act(() => vi.advanceTimersByTimeAsync(900));
-  expect(button).toBeDisabled();
+  expect(screen.queryByRole("button", { name: chips[0].question })).toBeNull();
+  expect(screen.getByRole("button", { name: questions[4].question })).toBeInTheDocument();
+});
+
+function type(text: string) {
+  fireEvent.change(screen.getByRole("textbox", { name: "Type your question" }), { target: { value: text } });
+  fireEvent.click(screen.getByRole("button", { name: "Send" }));
+}
+
+test("a typed question gets the answer from the knowledge base", async () => {
+  vi.useFakeTimers();
+  render(<AskMe />);
+  const chat = screen.getByRole("log", { name: "Ask me" });
+  const target = questions.find((q) => q.keywords.includes("pric"))!;
+  type("what are your prices?");
+  expect(within(chat).getByText("what are your prices?")).toBeInTheDocument();
+  expect(within(chat).getByTestId("typing")).toBeInTheDocument();
+  await act(() => vi.advanceTimersByTimeAsync(900));
+  expect(within(chat).getByText(target.answer)).toBeInTheDocument();
+  expect(screen.getByRole("textbox", { name: "Type your question" })).toHaveValue("");
+});
+
+test("a question with no answer says so and points to the contact form", async () => {
+  vi.useFakeTimers();
+  render(<AskMe />);
+  const chat = screen.getByRole("log", { name: "Ask me" });
+  type("do you like pizza");
+  await act(() => vi.advanceTimersByTimeAsync(900));
+  expect(within(chat).getByText(fallback)).toBeInTheDocument();
+  expect(within(chat).getByRole("link", { name: "Send me a message" })).toHaveAttribute("href", "#contact");
+});
+
+test("an empty message is not sent, and typing is locked while an answer is on its way", async () => {
+  vi.useFakeTimers();
+  render(<AskMe />);
+  const chat = screen.getByRole("log", { name: "Ask me" });
+  type("   ");
+  expect(within(chat).queryByTestId("typing")).toBeNull();
+  expect(within(chat).getAllByText(/./).length).toBe(1);
+  type("where are you");
+  expect(screen.getByRole("button", { name: "Send" })).toBeDisabled();
+  await act(() => vi.advanceTimersByTimeAsync(900));
+  expect(screen.getByRole("button", { name: "Send" })).toBeEnabled();
+});
+
+test("every knowledge base entry has keywords, so typing can find it", () => {
+  questions.forEach((q) => expect(q.keywords.length).toBeGreaterThan(0));
+  expect(questions.length).toBeGreaterThanOrEqual(8);
 });

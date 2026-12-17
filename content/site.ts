@@ -107,28 +107,72 @@ export const SITE = {
     ],
     // Visitors tap a question and the answer appears in a small chat, with a card of quick facts.
     ask: {
-      greeting: "Hi, I'm Mark. Tap a question and I'll answer.",
+      greeting: "Hi, I'm Mark. Tap a question or type your own and I'll answer.",
       status: "Available for work",
+      // What the chat says when typed words match nothing in the list below.
+      fallback: "I don't have an answer for that yet, but I reply to every message.",
+      // Sample answers. Rewrite them in your own words, especially pricing, timing and payment.
+      // The first four are the suggested buttons; typed questions are matched on keywords.
       questions: [
         {
           question: "Where are you based?",
           answer: "I'm based in the Philippines.",
           card: { label: "Based in", items: ["Philippines", "UTC+8"] },
+          keywords: ["where", "based", "location", "country", "philippines", "timezone", "time zone"],
         },
         {
           question: "Are you available?",
           answer: "Yes, for freelance, part-time or full-time work.",
           card: { label: "Open to", items: ["Freelance", "Part-time", "Full-time"] },
+          keywords: ["available", "availab", "hire", "freelance", "part-time", "full-time", "slot"],
         },
         {
           question: "What languages do you speak?",
           answer: "English and Filipino.",
           card: { label: "Speaks", items: ["English", "Filipino"] },
+          keywords: ["language", "speak", "english", "filipino", "tagalog", "communicat"],
         },
         {
           question: "How fast do you reply?",
           answer: "Within a day.",
           card: { label: "Replies", items: ["Within a day"] },
+          keywords: ["reply", "respond", "response", "answer", "get back", "contact"],
+        },
+        {
+          question: "What do you offer?",
+          answer: "Websites, video editing, social media designs and animated reels.",
+          card: { label: "I make", items: ["Websites", "Video editing", "Social media designs", "Animated reels"] },
+          keywords: ["offer", "service", "what do you do", "what can you", "what do you make", "do you make", "do you do", "do you offer"],
+        },
+        {
+          question: "How much does it cost?",
+          answer: "It depends on the project. Send me the details and I'll reply with a price.",
+          card: { label: "Pricing", items: ["Per project", "Quote after a short chat"] },
+          keywords: ["cost", "price", "pric", "how much", "rate", "budget", "charge", "fee", "quote", "afford", "cheap"],
+        },
+        {
+          question: "How long does a project take?",
+          answer: "A short edit can take a few days and a website takes longer. We agree on the date before I start.",
+          card: { label: "Usually", items: ["Edits: a few days", "Websites: a few weeks"] },
+          keywords: ["how long", "how fast", "turnaround", "deadline", "deliver", "finish", "days", "weeks", "rush", "urgent", "timeline", "when"],
+        },
+        {
+          question: "How many revisions do I get?",
+          answer: "I fix what you point out until you're happy, within what we agreed on at the start.",
+          card: { label: "Revisions", items: ["Agreed before I start"] },
+          keywords: ["revision", "revise", "change", "edit again", "fix", "unlimited", "redo", "adjust"],
+        },
+        {
+          question: "How do I pay?",
+          answer: "We agree on payment before I start, and I share the details once you approve the plan.",
+          card: { label: "Payment", items: ["Agreed upfront", "Details after approval"] },
+          keywords: ["pay", "payment", "gcash", "paypal", "invoice", "deposit", "downpayment", "down payment", "bank"],
+        },
+        {
+          question: "What do you need from me?",
+          answer: "Tell me what you want, your deadline and your budget. If you have a logo, footage or photos, send those too.",
+          card: { label: "Send me", items: ["Your goal", "Deadline", "Budget", "Logo or footage"] },
+          keywords: ["need from", "start", "begin", "send", "prepare", "bring", "provide", "require", "how do i", "get started"],
         },
       ] as AskQuestion[],
     },

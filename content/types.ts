@@ -55,4 +55,6 @@ export type AskQuestion = {
   question: string;
   answer: string;
   card: { label: string; items: string[] };
+  /** Words a visitor might type for this question. A keyword matches the start of a word. */
+  keywords: string[];
 };

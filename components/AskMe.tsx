@@ -1,17 +1,25 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { SITE } from "@/content/site";
 import type { AskQuestion } from "@/content/types";
+import { matchQuestion } from "@/lib/matchQuestion";
 
-type Message = { from: "visitor" | "me"; text: string; card?: AskQuestion["card"] };
+type Message = {
+  from: "visitor" | "me";
+  text: string;
+  card?: AskQuestion["card"];
+  /** Shown when I have no answer: a way to reach me instead. */
+  link?: { label: string; href: string };
+};
 
-/** Tap a question and I answer in a small chat, after a short typing pause. */
+/** Tap a suggestion or type a question; I answer from my own list, after a short typing pause. */
 export function AskMe() {
-  const { greeting, status, questions } = SITE.about.ask;
+  const { greeting, status, fallback, questions } = SITE.about.ask;
   const [messages, setMessages] = useState<Message[]>([{ from: "me", text: greeting }]);
   const [asked, setAsked] = useState<string[]>([]);
   const [typing, setTyping] = useState(false);
+  const [draft, setDraft] = useState("");
   const log = useRef<HTMLDivElement>(null);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -26,16 +34,38 @@ export function AskMe() {
     };
   }, []);
 
-  function ask(q: AskQuestion) {
-    if (typing || asked.includes(q.question)) return;
-    setAsked((a) => [...a, q.question]);
-    setMessages((m) => [...m, { from: "visitor", text: q.question }]);
+  /** Shows the visitor's words, then my answer after a short typing pause. */
+  function send(visitorText: string, reply: Message, answered?: AskQuestion) {
+    if (answered) setAsked((a) => (a.includes(answered.question) ? a : [...a, answered.question]));
+    setMessages((m) => [...m, { from: "visitor", text: visitorText }]);
     setTyping(true);
     timer.current = setTimeout(() => {
       setTyping(false);
-      setMessages((m) => [...m, { from: "me", text: q.answer, card: q.card }]);
+      setMessages((m) => [...m, reply]);
     }, 800);
   }
+
+  function ask(q: AskQuestion) {
+    if (typing) return;
+    send(q.question, { from: "me", text: q.answer, card: q.card }, q);
+  }
+
+  function submit(e: FormEvent) {
+    e.preventDefault();
+    const text = draft.trim();
+    if (typing || !text) return;
+    setDraft("");
+    const found = matchQuestion(text, questions);
+    send(
+      text,
+      found
+        ? { from: "me", text: found.answer, card: found.card }
+        : { from: "me", text: fallback, link: { label: "Send me a message", href: "#contact" } },
+      found ?? undefined,
+    );
+  }
+
+  const suggestions = questions.filter((q) => !asked.includes(q.question)).slice(0, 4);
 
   return (
     <div className="flex flex-col overflow-hidden rounded-2xl border border-line bg-panel">
@@ -99,6 +129,11 @@ export function AskMe() {
                 </div>
               </div>
             )}
+            {m.link && (
+              <a href={m.link.href} className="px-1 text-sm font-medium underline underline-offset-4">
+                {m.link.label}
+              </a>
+            )}
             {m.from === "visitor" && messages[i + 1] && <span className="px-1 text-[11px] text-muted">Seen</span>}
           </div>
         ))}
@@ -111,18 +146,41 @@ export function AskMe() {
         )}
       </div>
 
-      <div className="flex flex-wrap gap-2 border-t border-line bg-white/50 px-5 py-4">
-        {questions.map((q) => (
+      <div className="border-t border-line bg-white/50 px-5 py-4">
+        {suggestions.length > 0 && (
+          <div className="mb-3 flex flex-wrap gap-2">
+            {suggestions.map((q) => (
+              <button
+                key={q.question}
+                type="button"
+                disabled={typing}
+                onClick={() => ask(q)}
+                className="rounded-full border border-line bg-white px-4 py-2 text-[13.5px] font-medium transition-colors hover:bg-panel disabled:cursor-default disabled:opacity-40"
+              >
+                {q.question}
+              </button>
+            ))}
+          </div>
+        )}
+        <form onSubmit={submit} className="flex gap-2">
+          <input
+            type="text"
+            value={draft}
+            onChange={(e) => setDraft(e.target.value)}
+            aria-label="Type your question"
+            placeholder="Type your question"
+            autoComplete="off"
+            maxLength={200}
+            className="min-w-0 flex-1 rounded-full border border-line bg-white px-4 py-2 text-[15px] placeholder:text-muted/70"
+          />
           <button
-            key={q.question}
-            type="button"
-            disabled={typing || asked.includes(q.question)}
-            onClick={() => ask(q)}
-            className="rounded-full border border-line bg-white px-4 py-2 text-[13.5px] font-medium transition-colors hover:bg-panel disabled:cursor-default disabled:opacity-40"
+            type="submit"
+            disabled={typing}
+            className="rounded-full bg-ink px-5 py-2 text-[14px] font-medium text-panel disabled:cursor-default disabled:opacity-40"
           >
-            {q.question}
+            Send
           </button>
-        ))}
+        </form>
       </div>
     </div>
   );
