@@ -46,32 +46,35 @@ export function VideoEdits({ videos }: { videos: Project[] }) {
                   setOpen(video);
                 }}
                 aria-label={`Play ${video.title}`}
-                className="flex h-full w-full flex-col overflow-hidden rounded-2xl border border-line bg-surface text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
+                className="flex h-full w-full flex-col rounded-2xl text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
               >
-                <span className="relative block aspect-[9/16] w-full overflow-hidden border-b border-line bg-ink">
-                  {poster && (
-                    <Image
-                      src={poster}
-                      alt=""
-                      fill
-                      sizes="(max-width: 1024px) 50vw, 18rem"
-                      className="object-cover"
-                    />
-                  )}
-                  <span className="absolute inset-0 grid place-items-center">
-                    <span className="grid size-12 place-items-center rounded-full bg-ink/60 text-paper">
-                      <svg viewBox="0 0 16 16" className="ml-0.5 size-4" aria-hidden="true">
-                        <path d="M4 2.5v11l9-5.5z" fill="currentColor" />
-                      </svg>
+                <span className="block rounded-[1.75rem] border border-line bg-surface p-2">
+                  <span aria-hidden="true" className="mx-auto mb-2 mt-1 block h-1 w-12 rounded-full bg-line" />
+                  <span className="relative block aspect-[9/16] w-full overflow-hidden rounded-[1.25rem] bg-ink">
+                    {poster && (
+                      <Image
+                        src={poster}
+                        alt=""
+                        fill
+                        sizes="(max-width: 1024px) 50vw, 18rem"
+                        className="object-cover"
+                      />
+                    )}
+                    <span className="absolute inset-0 grid place-items-center">
+                      <span className="grid size-12 place-items-center rounded-full bg-ink/60 text-paper">
+                        <svg viewBox="0 0 16 16" className="ml-0.5 size-4" aria-hidden="true">
+                          <path d="M4 2.5v11l9-5.5z" fill="currentColor" />
+                        </svg>
+                      </span>
                     </span>
+                    {video.sample && (
+                      <span className="absolute left-3 top-3 rounded-full border border-line bg-paper px-2.5 py-0.5 text-xs font-medium text-ink">
+                        Sample
+                      </span>
+                    )}
                   </span>
-                  {video.sample && (
-                    <span className="absolute left-3 top-3 rounded-full border border-line bg-paper px-2.5 py-0.5 text-xs font-medium text-ink">
-                      Sample
-                    </span>
-                  )}
                 </span>
-                <span className="block p-4">
+                <span className="block px-1 pt-4">
                   <span className="line-clamp-1 text-base font-semibold">{video.title}</span>
                   <span className="mt-1 line-clamp-1 text-sm text-muted">{VIDEO_KIND[video.track]}</span>
                 </span>

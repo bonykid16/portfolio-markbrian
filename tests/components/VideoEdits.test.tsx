@@ -84,3 +84,56 @@ test("Escape (the browser's own close event) still closes it and returns focus",
   expect(document.querySelector("dialog")).toBeNull();
   expect(card).toHaveFocus();
 });
+
+describe("phone frame", () => {
+  const sample: Project = { ...reel, id: "reel-b", title: "Reel B", sample: true };
+
+  function frames() {
+    const { container } = render(<VideoEdits videos={[reel, sample]} />);
+    return { container, cards: screen.getAllByRole("button") };
+  }
+
+  test("each thumbnail sits inside a phone bezel with a decorative notch", () => {
+    const { cards } = frames();
+    expect(cards).toHaveLength(2);
+    cards.forEach((card) => {
+      const frame = card.querySelector("img")!.closest('[class*="rounded-[1.75rem]"]') as HTMLElement;
+      expect(frame).not.toBeNull();
+      expect(card.contains(frame)).toBe(true);
+      expect(frame.className).toContain("border-line");
+      expect(frame.className).toContain("bg-surface");
+      const notch = frame.querySelector(".w-12.h-1, .h-1.w-12") as HTMLElement;
+      expect(notch).not.toBeNull();
+      expect(notch.getAttribute("aria-hidden")).toBe("true");
+      expect(notch.className).toContain("rounded-full");
+      expect(notch.className).toContain("bg-line");
+      const screenEl = card.querySelector("img")!.parentElement as HTMLElement;
+      expect(screenEl.className).toContain("rounded-[1.25rem]");
+      expect(screenEl.className).toContain("overflow-hidden");
+      expect(frame.contains(screenEl)).toBe(true);
+    });
+  });
+
+  test("the play disc and the Sample tag are inside the screen", () => {
+    const { cards } = frames();
+    const screenEl = cards[1].querySelector("img")!.parentElement as HTMLElement;
+    expect(screenEl.textContent).toContain("Sample");
+    expect(screenEl.querySelector("svg")).not.toBeNull();
+    const plain = cards[0].querySelector("img")!.parentElement as HTMLElement;
+    expect(plain.textContent).not.toContain("Sample");
+  });
+
+  test("the title and kind sit below the frame, not inside it", () => {
+    const { cards } = frames();
+    const frame = cards[0].querySelector("img")!.closest('[class*="rounded-[1.75rem]"]') as HTMLElement;
+    const title = screen.getAllByText("Reel A")[0];
+    expect(frame.contains(title)).toBe(false);
+    expect(frame.compareDocumentPosition(title) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  });
+
+  test("no shadow and no gradient in the section", () => {
+    const { container } = frames();
+    expect(container.innerHTML).not.toMatch(/shadow/);
+    expect(container.innerHTML).not.toMatch(/gradient/);
+  });
+});
