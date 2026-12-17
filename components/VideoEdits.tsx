@@ -166,7 +166,7 @@ function Tile({
         </span>
       </span>
       <span className="flex items-center justify-center gap-2 px-1 py-3">
-        <span className="truncate text-base font-semibold">{video.title}</span>
+        <span className="text-center text-base font-semibold text-balance">{video.title}</span>
         {video.sample && (
           <span className="shrink-0 rounded-full border border-line bg-paper px-2.5 py-0.5 text-xs font-medium text-ink">
             Sample
