@@ -2,7 +2,7 @@ import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { Services } from "@/components/Services";
 
-test("four services are tabs in track order, each with its track color", () => {
+test("four services are tabs in track order", () => {
   render(<Services />);
   const tabs = screen.getAllByRole("tab");
   expect(tabs.map((t) => t.textContent)).toEqual([
@@ -11,9 +11,31 @@ test("four services are tabs in track order, each with its track color", () => {
     "Social media design",
     "Websites",
   ]);
-  ["bg-animation", "bg-video", "bg-social", "bg-web"].forEach((c, i) =>
-    expect(tabs[i].querySelector(`.${c}`)).not.toBeNull(),
-  );
+});
+
+test("tabs are centered above one panel", () => {
+  render(<Services />);
+  const tablist = screen.getByRole("tablist");
+  expect(tablist.className).toContain("justify-center");
+  expect(screen.getAllByRole("tabpanel")).toHaveLength(1);
+});
+
+test("the selected tab shows an accent underline", () => {
+  render(<Services />);
+  const [first, second] = screen.getAllByRole("tab");
+  expect(first.className).toContain("border-accent");
+  expect(first.className).toContain("border-b-2");
+  expect(first.className).toContain("aria-selected:text-ink");
+  expect(second.className).toContain("border-transparent");
+  expect(first).toHaveAttribute("aria-selected", "true");
+  expect(second).toHaveAttribute("aria-selected", "false");
+});
+
+test("no element uses a track colour class", () => {
+  const { container } = render(<Services />);
+  for (const c of ["bg-animation", "bg-video", "bg-social", "bg-web", "bg-panel", "bg-bench"]) {
+    expect(container.innerHTML).not.toContain(c);
+  }
 });
 
 test("the first service is open and its description shows in the panel", () => {
@@ -45,6 +67,10 @@ test("arrow keys move between services", async () => {
   expect(screen.getByRole("tab", { name: "Video editing" })).toHaveFocus();
   expect(screen.getByRole("tabpanel")).toHaveTextContent(/raw footage/);
   await userEvent.keyboard("{ArrowUp}{ArrowUp}");
+  expect(screen.getByRole("tab", { name: "Websites" })).toHaveFocus();
+  await userEvent.keyboard("{ArrowRight}");
+  expect(screen.getByRole("tab", { name: "Animated reels" })).toHaveFocus();
+  await userEvent.keyboard("{ArrowLeft}");
   expect(screen.getByRole("tab", { name: "Websites" })).toHaveFocus();
 });
 
