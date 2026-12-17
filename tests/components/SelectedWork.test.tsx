@@ -1,6 +1,7 @@
 import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { SelectedWork } from "@/components/SelectedWork";
+import { SITE } from "@/content/site";
 import type { Project } from "@/content/types";
 
 const reel: Project = {
@@ -96,12 +97,28 @@ test("a site without a desktop screenshot falls back to its phone screenshot", (
   expect(screen.getByAltText("Sample site, home page").getAttribute("src")).toContain("s2.svg");
 });
 
-test("cards glide in from alternate sides, the second a beat later", () => {
+test("heading and intro are centered", () => {
+  render(<SelectedWork projects={[liveSite]} />);
+  expect(screen.getByRole("heading", { level: 2, name: "Selected work" })).toHaveClass("text-center");
+  expect(screen.getByText(SITE.work.intro)).toHaveClass("text-center");
+});
+
+test("websites render in a two column grid", () => {
   render(<SelectedWork projects={[liveSite, sampleSite]} />);
-  const [first, second] = within(websites()).getAllByRole("listitem");
-  expect(first).toHaveAttribute("data-glide", "left");
-  expect(second).toHaveAttribute("data-glide", "right");
-  expect(second.style.getPropertyValue("--reveal-delay")).toBe("0.085s");
+  expect(websites().className).toContain("md:grid-cols-2");
+});
+
+test("the section is a scroll target that clears the sticky header", () => {
+  const { container } = render(<SelectedWork projects={[liveSite]} />);
+  const section = container.querySelector("section");
+  expect(section).toHaveAttribute("id", "selected-work");
+  expect(section).toHaveClass("scroll-mt-24");
+});
+
+test("cards are plain frames: no glide, shadow, gradient or old colour classes", () => {
+  const { container } = render(<SelectedWork projects={[liveSite, sampleSite, reel]} />);
+  expect(container.querySelector("[data-glide]")).toBeNull();
+  expect(container.innerHTML).not.toMatch(/shadow|gradient|bg-panel|bg-bench|playhead|site-card/);
 });
 
 test("video edits and animated shorts get upright cards with a title and kind", () => {
