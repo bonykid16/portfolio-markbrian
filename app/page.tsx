@@ -2,6 +2,7 @@ import { About } from "@/components/About";
 import { ContactForm } from "@/components/ContactForm";
 import { Hero } from "@/components/Hero";
 import { HowIWork } from "@/components/HowIWork";
+import { RiseOnScroll } from "@/components/RiseOnScroll";
 import { SelectedWork } from "@/components/SelectedWork";
 import { Services } from "@/components/Services";
 import { SiteFooter } from "@/components/SiteFooter";
@@ -22,6 +23,7 @@ export default function Home() {
         <ContactForm />
       </main>
       <SiteFooter />
+      <RiseOnScroll />
     </>
   );
 }

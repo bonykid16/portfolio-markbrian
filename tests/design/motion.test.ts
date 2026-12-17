@@ -139,47 +139,38 @@ describe("tools strip motion", () => {
   });
 });
 
-describe("soft rise on scroll", () => {
+describe("soft rise", () => {
   const bare = css.replace(/\/\*[\s\S]*?\*\//g, "");
-  const SUPPORTS = "@supports (animation-timeline: view())";
+  const { outside, inside } = splitMotion(bare);
+  const screen = blockAt(inside, "@media screen")?.body ?? "";
+  const rule = (selector: string) =>
+    new RegExp(`(?:^|\\})\\s*${selector.replace(/\./g, "\\.")}\\s*\\{([^}]*)\\}`).exec(screen)?.[1] ?? "";
 
-  /** The @supports block that sits inside a no-preference block, and everything that is not it. */
-  function splitRise(): { gated: string; rest: string } {
-    const { outside, inside } = splitMotion(bare);
-    const block = blockAt(inside, SUPPORTS);
-    if (!block) return { gated: "", rest: outside + inside };
-    return { gated: block.body, rest: outside + inside.slice(0, inside.indexOf(SUPPORTS)) + inside.slice(block.end) };
-  }
-
-  it("exists only when motion is allowed and view() timelines are supported", () => {
-    const { gated, rest } = splitRise();
-    expect(gated).toMatch(/@keyframes rise\s*\{/);
-    expect(gated).toMatch(/\.rise\s*\{[^}]*animation:\s*rise\s/);
-    expect(gated).toMatch(/\.rise\s*\{[^}]*animation-timeline:\s*view\(\)/);
-    expect(rest).not.toMatch(/@keyframes rise(?![\w-])/);
-    expect(rest).not.toMatch(/\.rise(?![\w])/);
-    expect(rest.replaceAll(SUPPORTS, "")).not.toContain("animation-timeline");
+  it("hides only on screens that allow motion, so reduced motion and print show everything", () => {
+    expect(screen).toContain(".rise-hidden");
+    expect(outside).not.toMatch(/\.rise(?![\w])/);
+    expect(inside.replace(screen, "")).not.toMatch(/\.rise(?![\w])/);
   });
 
-  it("fades in while moving up 24px with translate, leaving transforms alone", () => {
-    const frames = blockAt(splitRise().gated, "@keyframes rise")?.body ?? "";
-    expect(frames).toMatch(/from\s*\{\s*opacity:\s*0;\s*translate:\s*0 24px;/);
-    expect(frames).toMatch(/to\s*\{\s*opacity:\s*1;\s*translate:\s*0 0;/);
-    expect(frames).not.toContain("transform");
+  it("starts 40px low and invisible, then plays for 0.8s on its own clock", () => {
+    expect(rule(".rise-hidden")).toMatch(/opacity:\s*0;\s*translate:\s*0 40px;/);
+    const shown = rule(".rise-hidden.rise-in");
+    expect(shown).toMatch(/opacity:\s*1;\s*translate:\s*0 0;/);
+    expect(shown).toMatch(/transition:\s*opacity \.8s cubic-bezier\(\.2,\s*\.8,\s*\.2,\s*1\),\s*translate \.8s/);
+    expect(shown).not.toContain("transform");
+    // The old scroll-linked version barely moved; none of it is left.
+    expect(bare).not.toContain("animation-timeline");
+    expect(bare).not.toContain("animation-range");
+    expect(bare).not.toMatch(/@keyframes rise(?![\w-])/);
+    expect(bare).not.toMatch(/\.rise\s*\{/);
   });
 
-  it("sets the timeline and range after the shorthand, which would otherwise reset them", () => {
-    const rule = /\.rise\s*\{([^}]*)\}/.exec(splitRise().gated)?.[1] ?? "";
-    const shorthand = rule.search(/animation:/);
-    expect(shorthand).toBeGreaterThanOrEqual(0);
-    expect(rule.indexOf("animation-timeline:")).toBeGreaterThan(shorthand);
-    expect(rule.indexOf("animation-range:")).toBeGreaterThan(shorthand);
-    expect(rule).toMatch(/animation-range:\s*entry 0px entry 160px/);
+  it("delays the second card of a pair, after the shorthand that would reset the delay", () => {
+    expect(rule(".rise-late.rise-in")).toMatch(/transition-delay:\s*\.15s/);
+    expect(screen.indexOf(".rise-late.rise-in")).toBeGreaterThan(screen.indexOf(".rise-hidden.rise-in"));
   });
 
-  it("gives the second card of a pair a later range, declared after .rise", () => {
-    const { gated } = splitRise();
-    expect(gated).toMatch(/\.rise-late\s*\{[^}]*animation-range:\s*entry 40px entry 200px/);
-    expect(gated.indexOf(".rise-late")).toBeGreaterThan(gated.search(/\.rise\s*\{/));
+  it("never leaves a keyboard-focused block invisible", () => {
+    expect(rule(".rise-hidden:focus-within")).toMatch(/opacity:\s*1;\s*translate:\s*0 0;/);
   });
 });
