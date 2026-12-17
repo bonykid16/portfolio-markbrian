@@ -52,13 +52,37 @@ describe("hero rotating word motion", () => {
     expect(/\.hero-word:first-child\s*\{([^}]*)\}/.exec(outside)?.[1] ?? "").toContain("opacity: 1");
   });
 
-  it("staggers four words over one 9.6s loop and pauses on hover", () => {
+  it("staggers five words over one 11s loop and pauses on hover", () => {
     const { inside } = splitMotion(css);
-    expect(inside).toContain("9.6s");
-    for (const [n, delay] of [[1, "0s"], [2, "2.4s"], [3, "4.8s"], [4, "7.2s"]]) {
+    expect(inside).toContain("11s");
+    expect(inside).not.toContain("9.6s");
+    for (const [n, delay] of [[1, "0s"], [2, "2.2s"], [3, "4.4s"], [4, "6.6s"], [5, "8.8s"]]) {
       expect(inside).toMatch(new RegExp(`\\.hero-word:nth-child\\(${n}\\)\\s*\\{\\s*animation-delay:\\s*${delay}`));
     }
     expect(inside).toMatch(/hover[^{]*\.hero-word\s*\{[^}]*animation-play-state:\s*paused/);
+  });
+
+  it("alternates direction: even words enter from above on the down keyframes", () => {
+    const { outside, inside } = splitMotion(css);
+    expect(inside).toContain("@keyframes hero-word-down");
+    expect(outside).not.toContain("hero-word-down");
+    const down = blockAt(inside, "@keyframes hero-word-down")!.body;
+    expect(down).toMatch(/0%\s*\{[^}]*opacity:\s*0;[^}]*translateY\(-105%\)/);
+    expect(down).toMatch(/100%\s*\{[^}]*opacity:\s*0;[^}]*translateY\(105%\)/);
+    expect(inside).toMatch(/\.hero-word:nth-child\(even\)\s*\{[^}]*animation-name:\s*hero-word-down/);
+    // Odd words (the base keyframes) enter from below and leave upward.
+    const up = blockAt(inside, "@keyframes hero-word {")!.body;
+    expect(up).toMatch(/0%\s*\{[^}]*translateY\(105%\)/);
+    expect(up).toMatch(/100%\s*\{[^}]*translateY\(-105%\)/);
+  });
+
+  it("each word leaves exactly as the next enters (20% of 11s is 2.2s)", () => {
+    const { inside } = splitMotion(css);
+    for (const name of ["@keyframes hero-word {", "@keyframes hero-word-down {"]) {
+      const body = blockAt(inside, name)!.body;
+      expect(body, name).toMatch(/3\.5%,\s*17%\s*\{[^}]*opacity:\s*1/);
+      expect(body, name).toMatch(/20%,\s*100%\s*\{[^}]*opacity:\s*0/);
+    }
   });
 });
 

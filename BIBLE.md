@@ -119,7 +119,7 @@ Testimonials and a "Clients" strip are **not** in v2 until Mark has real ones.
 
 - Nothing moves on scroll and nothing fades in.
 - Moving things: the hero's rotating word, the Tools strip, the typing dots in the chats, tab content swapping. Everything else is still.
-- The rotating word is the page's one orchestrated moment on load. Four words (Websites, Videos, Reels, Ads) share one grid cell inside a masked line and take turns rising in and out, 2.4s apart (9.6s loop). Pure CSS, no JS and no timers. It pauses while the pointer is over it. The h1 keeps one full sentence for screen readers and the visual copy is `aria-hidden`.
+- The rotating word is the page's one orchestrated moment on load. Five words (Websites, Videos, Reels, Posts, Ads) share one grid cell inside a masked line and take turns, 2.2s apart (11s loop). Odd words rise in from below and leave upward; even words drop in from above and leave downward, so the line never moves the same way twice in a row. Pure CSS, no JS and no timers. It pauses while the pointer is over it. The h1 keeps one full sentence for screen readers and the visual copy is `aria-hidden`.
 - With reduced motion the animation is off and only the first word, "Websites", shows.
 - Every animation is behind `prefers-reduced-motion: no-preference`.
 - Transitions are 150 to 200ms on colour and opacity only.
@@ -154,7 +154,7 @@ Removed: the timeline hero and its device frame, the four track colours, the spo
 ## 14. Decisions still open (Mark)
 
 1. A photo of Mark for the hero? Default: no photo, type only.
-2. The hero sentence in Mark's own words. Default: "Websites, videos, reels and ads for small businesses."
+2. The hero sentence in Mark's own words. Default: "Websites, videos, reels, posts and ads for small businesses."
 3. Real clients or collaborators (logos or names) and real testimonials. Default: none shown.
 4. Real work for each service. Until it exists, samples stay and are labelled "Sample".
 5. Which tools to show (the current list of 14 is the default).

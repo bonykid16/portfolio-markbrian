@@ -101,9 +101,11 @@ html {
   }
 }
 
-/* Hero headline: four words share one grid cell (the widest sets the width, so nothing shifts) and
-   take turns rising into a masked line. By default only the first word shows, which is also what
-   reduced motion gets. The loop is 9.6s, each word 2.4s after the last. */
+/* Hero headline: five words share one grid cell (the widest sets the width, so nothing shifts) and
+   take turns in a masked line. Odd words rise in from below and leave upward; even words drop in
+   from above and leave downward. By default only the first word shows, which is also what reduced
+   motion gets. The loop is 11s, each word 2.2s after the last: a word leaves (20%) exactly as the
+   next one enters. */
 .hero-words {
   display: inline-grid;
   overflow: hidden;
@@ -123,24 +125,44 @@ html {
       opacity: 0;
       transform: translateY(105%);
     }
-    5%,
-    22% {
+    3.5%,
+    17% {
       opacity: 1;
       transform: none;
     }
-    27%,
+    20%,
     100% {
       opacity: 0;
       transform: translateY(-105%);
     }
   }
+  @keyframes hero-word-down {
+    0% {
+      opacity: 0;
+      transform: translateY(-105%);
+    }
+    3.5%,
+    17% {
+      opacity: 1;
+      transform: none;
+    }
+    20%,
+    100% {
+      opacity: 0;
+      transform: translateY(105%);
+    }
+  }
   .hero-word {
-    animation: hero-word 9.6s cubic-bezier(0.2, 0.8, 0.2, 1) infinite both;
+    animation: hero-word 11s cubic-bezier(0.2, 0.8, 0.2, 1) infinite both;
+  }
+  .hero-word:nth-child(even) {
+    animation-name: hero-word-down;
   }
   .hero-word:nth-child(1) { animation-delay: 0s; }
-  .hero-word:nth-child(2) { animation-delay: 2.4s; }
-  .hero-word:nth-child(3) { animation-delay: 4.8s; }
-  .hero-word:nth-child(4) { animation-delay: 7.2s; }
+  .hero-word:nth-child(2) { animation-delay: 2.2s; }
+  .hero-word:nth-child(3) { animation-delay: 4.4s; }
+  .hero-word:nth-child(4) { animation-delay: 6.6s; }
+  .hero-word:nth-child(5) { animation-delay: 8.8s; }
   .hero-words:hover .hero-word {
     animation-play-state: paused;
   }

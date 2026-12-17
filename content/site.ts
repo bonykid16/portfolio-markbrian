@@ -14,9 +14,9 @@ export const SITE = {
 
   hero: {
     headline: {
-      words: ["Websites", "Videos", "Reels", "Ads"],
+      words: ["Websites", "Videos", "Reels", "Posts", "Ads"],
       rest: "for small businesses.",
-      full: "Websites, videos, reels and ads for small businesses.",
+      full: "Websites, videos, reels, posts and ads for small businesses.",
     },
     sub: "I'm Mark Bonilla. I make websites, video edits, social media designs and animated reels, from the first draft to the final files.",
     primaryCta: "See my work",

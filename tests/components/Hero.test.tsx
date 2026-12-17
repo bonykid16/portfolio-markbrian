@@ -6,21 +6,21 @@ test("renders the headline as the only h1, named by one sentence", () => {
   render(<Hero />);
   const headings = screen.getAllByRole("heading", { level: 1 });
   expect(headings).toHaveLength(1);
-  expect(headings[0]).toHaveAccessibleName(/Websites, videos, reels and ads for small businesses/);
-  expect(SITE.hero.headline.full).toBe("Websites, videos, reels and ads for small businesses.");
+  expect(headings[0]).toHaveAccessibleName(/Websites, videos, reels, posts and ads for small businesses/);
+  expect(SITE.hero.headline.full).toBe("Websites, videos, reels, posts and ads for small businesses.");
 });
 
 test("the rotating words sit in one aria-hidden wrapper, first word first", () => {
   const { container } = render(<Hero />);
   const h1 = container.querySelector("h1")!;
   const words = Array.from(h1.querySelectorAll(".hero-word"));
-  expect(words.map((w) => w.textContent)).toEqual(["Websites", "Videos", "Reels", "Ads"]);
+  expect(words.map((w) => w.textContent)).toEqual(["Websites", "Videos", "Reels", "Posts", "Ads"]);
   expect(words.map((w) => w.textContent)).toEqual(SITE.hero.headline.words);
   const wrapper = words[0].closest('[aria-hidden="true"]');
   expect(wrapper).not.toBeNull();
   expect(h1.contains(wrapper)).toBe(true);
   for (const w of words) expect(w.closest('[aria-hidden="true"]')).toBe(wrapper);
-  // All four share one parent (one grid cell stack), and the first is the default-visible child.
+  // All five share one parent (one grid cell stack), and the first is the default-visible child.
   expect(new Set(words.map((w) => w.parentElement)).size).toBe(1);
   expect(words[0].parentElement!.firstElementChild).toBe(words[0]);
   expect(wrapper).toHaveTextContent(SITE.hero.headline.rest);
