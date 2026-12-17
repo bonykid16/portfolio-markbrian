@@ -17,7 +17,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${poppins.variable} antialiased`}>
-      <body className="min-h-screen bg-bench font-sans text-ink">{children}</body>
+      <body className="min-h-screen bg-paper font-sans text-ink">{children}</body>
     </html>
   );
 }
