@@ -20,8 +20,10 @@ test("the footer is one centered line with the name and the current year", () =>
   const footer = screen.getByRole("contentinfo");
   expect(footer).toHaveTextContent(SITE.name);
   expect(footer).toHaveTextContent(String(new Date().getFullYear()));
-  expect(footer.className).toMatch(/border-line/);
-  expect(footer.className).toMatch(/text-center|justify-center/);
+  const line = footer.querySelector(".border-t");
+  expect(line?.className).toMatch(/border-line/);
+  expect(line?.className).toMatch(/justify-center/);
+  expect(footer.className).toMatch(/max-w-5xl/);
 });
 
 test("the footer has no back to top link", () => {

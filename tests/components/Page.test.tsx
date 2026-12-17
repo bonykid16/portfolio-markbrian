@@ -44,10 +44,33 @@ test("the tools label is a labelled list, not an h2", () => {
   expect(h2s.some((t) => /Tools I use/.test(t ?? ""))).toBe(false);
 });
 
-test("the section divider sits on each section's top edge", () => {
+function dividerRule() {
+  const start = css.indexOf("main > section + section::before");
+  return css.slice(start, css.indexOf("}", start));
+}
+
+test("the section divider is one 1px line on each section's top edge", () => {
   expect(css).toContain("main > section + section::before");
-  const rule = css.slice(css.indexOf("main > section + section::before"));
-  expect(rule.slice(0, rule.indexOf("}"))).toContain("top: 0");
+  const rule = dividerRule();
+  expect(rule).toMatch(/top:\s*0\s*;/);
+  expect(rule).toContain("background: var(--color-line)");
+  expect(rule).not.toContain("rgb(");
   expect(css).not.toContain("top: -3rem");
   expect(css).not.toContain("top: -4rem");
+});
+
+test("the divider is as wide as the max-w-5xl content, whatever the section box is", () => {
+  const rule = dividerRule();
+  expect(rule).toMatch(/width:[^;]*60rem/);
+  expect(rule).toMatch(/left:\s*50%/);
+  // No insets measured from the section box, which differs from section to section.
+  expect(rule).not.toMatch(/right:/);
+  expect(rule).not.toMatch(/left:\s*\d+(\.\d+)?rem/);
+});
+
+test("the footer follows the main content", () => {
+  const { container } = render(<Home />);
+  const main = container.querySelector("main")!;
+  const footer = container.querySelector("footer")!;
+  expect(main.compareDocumentPosition(footer) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
 });
