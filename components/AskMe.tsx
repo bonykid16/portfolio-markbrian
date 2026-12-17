@@ -68,27 +68,25 @@ export function AskMe() {
   const suggestions = questions.filter((q) => !asked.includes(q.question)).slice(0, 4);
 
   return (
-    <div className="flex flex-col overflow-hidden rounded-2xl border border-line bg-panel">
+    <div className="flex flex-col overflow-hidden rounded-2xl border border-line bg-surface">
       <div
         role="group"
         aria-label={`Chat with ${SITE.name}`}
-        className="flex items-center gap-3 border-b border-line bg-white/50 px-5 py-3"
+        className="flex items-center gap-3 border-b border-line bg-white px-5 py-3"
       >
         <span
           aria-hidden="true"
-          className="grid size-10 place-items-center rounded-full bg-[conic-gradient(var(--color-animation),var(--color-social),var(--color-video),var(--color-web),var(--color-animation))]"
+          className="grid size-10 place-items-center rounded-full bg-ink text-xs font-semibold text-paper"
         >
-          <span className="grid size-[34px] place-items-center rounded-full bg-ink text-xs font-semibold text-panel">
-            {SITE.name
-              .split(" ")
-              .map((w) => w[0])
-              .join("")}
-          </span>
+          {SITE.name
+            .split(" ")
+            .map((w) => w[0])
+            .join("")}
         </span>
         <div>
           <p className="text-sm font-semibold leading-tight">{SITE.name}</p>
           <p className="mt-0.5 flex items-center gap-1.5 text-xs text-muted">
-            <span aria-hidden="true" className="size-2 rounded-full bg-emerald-500" />
+            <span aria-hidden="true" className="size-2 rounded-full bg-ink" />
             {status}
           </p>
         </div>
@@ -111,7 +109,7 @@ export function AskMe() {
             <p
               className={`rounded-2xl px-4 py-2.5 text-[15px] leading-relaxed ${
                 m.from === "visitor"
-                  ? "rounded-br-sm bg-ink text-panel"
+                  ? "rounded-br-sm bg-ink text-paper"
                   : "rounded-bl-sm border border-line bg-white"
               }`}
             >
@@ -122,7 +120,7 @@ export function AskMe() {
                 <p className="text-xs font-medium text-muted">{m.card.label}</p>
                 <div className="mt-2 flex flex-wrap gap-1.5">
                   {m.card.items.map((item) => (
-                    <span key={item} className="rounded-full bg-ink/[0.07] px-3 py-1 text-[13px] font-medium">
+                    <span key={item} className="rounded-full border border-line bg-white px-3 py-1 text-[13px] font-medium">
                       {item}
                     </span>
                   ))}
@@ -138,7 +136,7 @@ export function AskMe() {
           </div>
         ))}
         {typing && (
-          <div data-testid="typing" aria-hidden="true" className="chat-typing self-start rounded-2xl rounded-bl-sm bg-ink/10 px-4 py-3.5">
+          <div data-testid="typing" aria-hidden="true" className="chat-typing self-start rounded-2xl rounded-bl-sm bg-line px-4 py-3.5">
             <i />
             <i />
             <i />
@@ -146,7 +144,7 @@ export function AskMe() {
         )}
       </div>
 
-      <div className="border-t border-line bg-white/50 px-5 py-4">
+      <div className="border-t border-line bg-white px-5 py-4">
         {suggestions.length > 0 && (
           <div className="mb-3 flex flex-wrap gap-2">
             {suggestions.map((q) => (
@@ -155,7 +153,7 @@ export function AskMe() {
                 type="button"
                 disabled={typing}
                 onClick={() => ask(q)}
-                className="rounded-full border border-line bg-white px-4 py-2 text-[13.5px] font-medium transition-colors hover:bg-panel disabled:cursor-default disabled:opacity-40"
+                className="rounded-full border border-line bg-white px-4 py-2 text-[13.5px] font-medium transition-colors hover:bg-surface disabled:cursor-default disabled:opacity-40"
               >
                 {q.question}
               </button>
@@ -171,12 +169,12 @@ export function AskMe() {
             placeholder="Type your question"
             autoComplete="off"
             maxLength={200}
-            className="min-w-0 flex-1 rounded-full border border-line bg-white px-4 py-2 text-[15px] placeholder:text-muted/70"
+            className="min-w-0 flex-1 rounded-xl border border-line bg-white px-4 py-2 text-[15px] placeholder:text-muted/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
           />
           <button
             type="submit"
             disabled={typing}
-            className="rounded-full bg-ink px-5 py-2 text-[14px] font-medium text-panel disabled:cursor-default disabled:opacity-40"
+            className="rounded-full bg-ink px-5 py-2 text-[14px] font-medium text-paper transition-colors hover:bg-ink/85 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 disabled:cursor-default disabled:opacity-40"
           >
             Send
           </button>

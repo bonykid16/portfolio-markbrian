@@ -10,6 +10,29 @@ test("about introduces Mark and lets visitors ask him questions", () => {
   expect(screen.queryByRole("list", { name: "Tools I use" })).toBeNull();
 });
 
+test("about centers its heading and paragraphs", () => {
+  const { container } = render(<About />);
+  const section = container.querySelector("section#about")!;
+  expect(section.className).toContain("scroll-mt-24");
+  const h2 = screen.getByRole("heading", { level: 2, name: "Who you'll work with" });
+  expect(h2.className).toContain("text-center");
+  const paragraphs = screen.getAllByText(/I'm Mark Bonilla/).map((p) => p.closest("p")!);
+  expect(paragraphs.length).toBeGreaterThan(0);
+  paragraphs.forEach((p) => {
+    expect(p.className).toContain("text-center");
+    expect(p.className).toContain("max-w-[60ch]");
+  });
+  expect(section.className).not.toContain("grid");
+});
+
+test("the chat sits under the text", () => {
+  const { container } = render(<About />);
+  const paragraphs = Array.from(container.querySelectorAll("section#about p")).filter((p) => !p.closest('[role="log"]') && !p.closest('[role="group"]'));
+  const last = paragraphs[paragraphs.length - 1];
+  const log = screen.getByRole("log", { name: "Ask me" });
+  expect(last.compareDocumentPosition(log) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+});
+
 test("tools are their own section with a big heading", () => {
   const { container } = render(<Tools />);
   expect(screen.getByRole("heading", { level: 2, name: "Tools I use" })).toBeInTheDocument();

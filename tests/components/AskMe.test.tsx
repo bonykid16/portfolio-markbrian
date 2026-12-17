@@ -131,6 +131,41 @@ test("an empty message is not sent, and typing is locked while an answer is on i
   expect(screen.getByRole("button", { name: "Send" })).toBeEnabled();
 });
 
+test("my bubbles are bordered white and the visitor's are ink", async () => {
+  vi.useFakeTimers();
+  render(<AskMe />);
+  const chat = screen.getByRole("log", { name: "Ask me" });
+  const mine = within(chat).getByText(greeting);
+  expect(mine.className).toContain("bg-white");
+  expect(mine.className).toContain("border-line");
+  fireEvent.click(screen.getByRole("button", { name: questions[0].question }));
+  const visitor = within(chat).getByText(questions[0].question);
+  expect(visitor.className).toContain("bg-ink");
+  expect(visitor.className).toContain("text-paper");
+  await act(() => vi.advanceTimersByTimeAsync(900));
+});
+
+test("the send button is ink", () => {
+  render(<AskMe />);
+  const send = screen.getByRole("button", { name: "Send" });
+  expect(send.className).toContain("bg-ink");
+  expect(send.className).toContain("text-paper");
+});
+
+test("the header avatar and status dot are plain ink, with no colour", () => {
+  const { container } = render(<AskMe />);
+  const header = screen.getByRole("group", { name: `Chat with ${SITE.name}` });
+  expect(header.querySelector(".bg-ink")).not.toBeNull();
+  expect(container.innerHTML).not.toMatch(/conic-gradient|emerald|var\(--color-(animation|social|video|web)\)/);
+});
+
+test("the typing box has a 12px radius and an accent focus ring", () => {
+  render(<AskMe />);
+  const input = screen.getByRole("textbox", { name: "Type your question" });
+  expect(input.className).toContain("rounded-xl");
+  expect(input.className).toContain("focus-visible:ring-accent");
+});
+
 test("every knowledge base entry has keywords, so typing can find it", () => {
   questions.forEach((q) => expect(q.keywords.length).toBeGreaterThan(0));
   expect(questions.length).toBeGreaterThanOrEqual(8);
