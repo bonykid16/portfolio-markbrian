@@ -29,14 +29,13 @@ html {
   }
 }
 
-/* Tools strip: logos slide left on their own and stop while the pointer is over
-   the row. The logo under the pointer stays bright while the others fade back.
-   With reduced motion the row stands still and you swipe or scroll it. */
+/* Tools strip: one slim row of greyscale logos drifting left, edges faded by a mask.
+   The row pauses while the pointer is over it. With reduced motion it stands still
+   and you swipe or scroll it. */
 .tools-strip {
   overflow-x: auto;
   scrollbar-width: none;
-  padding-block: 18px 26px;
-  mask-image: linear-gradient(to right, transparent, #000 32px, #000 calc(100% - 32px), transparent);
+  mask-image: linear-gradient(to right, transparent, #000 48px, #000 calc(100% - 48px), transparent);
 }
 .tools-strip::-webkit-scrollbar {
   display: none;
@@ -48,37 +47,18 @@ html {
 .tools-list,
 .tools-copy {
   display: flex;
-  gap: 1rem;
-  padding-right: 1rem;
+  align-items: center;
+  gap: 7.5rem;
+  padding-right: 7.5rem;
 }
 .tools-copy {
   display: none;
 }
-.tool-card {
+.tool-logo {
   display: flex;
-  width: 10rem;
   flex: none;
-  flex-direction: column;
   align-items: center;
-  gap: 0.85rem;
-  padding-block: 0.5rem;
-  text-align: center;
-  color: var(--color-muted);
-  transition:
-    opacity 0.3s,
-    color 0.3s;
-}
-.tool-card img {
-  width: 4rem;
-  height: 4rem;
-}
-/* Spotlight: while the pointer is on a logo, every other logo fades back. */
-.tools-track:has(.tool-card:hover) .tool-card {
-  opacity: 0.3;
-}
-.tools-track:has(.tool-card:hover) .tool-card:hover {
-  opacity: 1;
-  color: var(--color-ink);
+  height: 1.75rem;
 }
 @keyframes tools-slide {
   to {
@@ -93,7 +73,7 @@ html {
     display: flex;
   }
   .tools-track {
-    animation: tools-slide 45s linear infinite;
+    animation: tools-slide 40s linear infinite;
   }
   .tools-strip:hover .tools-track {
     animation-play-state: paused;

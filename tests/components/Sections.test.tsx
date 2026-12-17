@@ -33,26 +33,54 @@ test("the chat sits under the text", () => {
   expect(last.compareDocumentPosition(log) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
 });
 
-test("tools are their own section with a big heading", () => {
+test("the label above the strip is the tiny spaced label, not a heading", () => {
   const { container } = render(<Tools />);
-  expect(screen.getByRole("heading", { level: 2, name: "Tools I use" })).toBeInTheDocument();
-  expect(container.querySelector("section#tools")).not.toBeNull();
-  const tools = screen.getByRole("list", { name: "Tools I use" });
-  expect(within(tools).getByText("Blender")).toBeInTheDocument();
-  expect(within(tools).getAllByRole("listitem")).toHaveLength(14);
+  const label = screen.getByText("Tools I use");
+  expect(label.tagName).not.toBe("H2");
+  expect(screen.queryByRole("heading")).toBeNull();
+  expect(label.className).toContain("uppercase");
+  expect(label.className).toContain("tracking-[0.18em]");
+  expect(label.className).toContain("text-muted");
+  expect(label.className).toContain("text-center");
+  const section = container.querySelector("section#tools")!;
+  expect(section).not.toBeNull();
+  expect(section.className).toContain("scroll-mt-24");
+  expect(section.getAttribute("aria-labelledby")).toBe(label.id);
 });
 
-test("tools sit in one strip with a logo each, and a hidden copy for the loop", () => {
+test("one row of logos, named by alt and with no visible names", () => {
+  render(<Tools />);
+  const tools = screen.getByRole("list", { name: "Tools I use" });
+  const items = within(tools).getAllByRole("listitem");
+  expect(items).toHaveLength(14);
+  items.forEach((li) => {
+    const img = li.querySelector("img")!;
+    expect(img).not.toBeNull();
+    expect(img.getAttribute("alt")).toBeTruthy();
+    expect(li.textContent).toBe("");
+    expect(img.className).toContain("grayscale");
+    expect(img.className).toContain("opacity-60");
+    expect(img.className).toContain("hover:opacity-100");
+    expect(img.className).toContain("h-7");
+  });
+  expect(within(tools).getByRole("img", { name: "Blender" }).getAttribute("src")).toBe("/tools/blender.svg");
+  expect(within(tools).getByRole("img", { name: "Slack" }).getAttribute("src")).toBe("/tools/slack.svg");
+});
+
+test("a tool without a logo falls back to its name as text", () => {
+  render(<Tools tools={[{ name: "Blender", logo: "/tools/blender.svg" }, { name: "Mystery App" }]} />);
+  const tools = screen.getByRole("list", { name: "Tools I use" });
+  const items = within(tools).getAllByRole("listitem");
+  expect(items).toHaveLength(2);
+  expect(items[1].querySelector("img")).toBeNull();
+  const name = within(items[1]).getByText("Mystery App");
+  expect(name.className).toContain("text-muted");
+  expect(name.className).toContain("text-[14px]");
+});
+
+test("the loop copy is hidden from screen readers and matches the list", () => {
   const { container } = render(<Tools />);
   const tools = screen.getByRole("list", { name: "Tools I use" });
-  const blender = within(tools).getByText("Blender").closest("li")!;
-  const logo = blender.querySelector("img")!;
-  expect(logo.getAttribute("src")).toBe("/tools/blender.svg");
-  expect(logo.getAttribute("alt")).toBe("");
-  expect(within(tools).getByText("Slack").closest("li")!.querySelector("img")!.getAttribute("src")).toBe(
-    "/tools/slack.svg",
-  );
-  expect(tools.querySelectorAll("li img")).toHaveLength(14);
   const copy = container.querySelector('ul[aria-hidden="true"]')!;
   expect(copy).not.toBeNull();
   expect(copy.querySelectorAll("li")).toHaveLength(14);

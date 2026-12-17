@@ -1,43 +1,51 @@
 import { SITE } from "@/content/site";
 
-/** Its own section: the apps I use, sliding past in one strip. */
-export function Tools() {
-  const { about } = SITE;
+type Tool = { name: string; logo?: string };
+
+/** The apps I use: a quiet greyscale strip of logos drifting left, like a "trusted by" row. */
+export function Tools({ tools = SITE.about.tools }: { tools?: Tool[] }) {
   return (
     <section
       id="tools"
       aria-labelledby="tools-heading"
-      className="mx-auto mt-24 max-w-6xl px-5 md:mt-32 md:px-8"
+      className="mx-auto max-w-6xl scroll-mt-24 px-5 py-24 md:px-8 md:py-36"
     >
-      <h2 id="tools-heading" className="text-3xl font-bold tracking-[-0.03em] md:text-4xl">
-        {about.toolsHeading}
-      </h2>
-      <div className="tools-strip mt-4">
+      <p
+        id="tools-heading"
+        className="text-center text-[12px] font-medium uppercase tracking-[0.18em] text-muted"
+      >
+        {SITE.about.toolsHeading}
+      </p>
+      <div className="tools-strip mt-12">
         <div className="tools-track">
-          <ToolList />
-          <ToolList copy />
+          <ToolList tools={tools} />
+          <ToolList tools={tools} copy />
         </div>
       </div>
     </section>
   );
 }
 
-type Tool = (typeof SITE.about.tools)[number];
-
-function ToolList({ copy = false }: { copy?: boolean }) {
+function ToolList({ tools, copy = false }: { tools: Tool[]; copy?: boolean }) {
   return (
     <ul
       aria-labelledby={copy ? undefined : "tools-heading"}
       aria-hidden={copy || undefined}
       className={copy ? "tools-copy" : "tools-list"}
     >
-      {SITE.about.tools.map((tool: Tool) => (
-        <li key={tool.name} className="tool-card">
-          {tool.logo && (
-            // eslint-disable-next-line @next/next/no-img-element -- tiny local SVG, nothing to optimise
-            <img src={tool.logo} alt="" width={64} height={64} className="object-contain" />
+      {tools.map((tool) => (
+        <li key={tool.name} className="tool-logo">
+          {tool.logo ? (
+            // eslint-disable-next-line @next/next/no-img-element -- tiny local logo, nothing to optimise
+            <img
+              src={tool.logo}
+              alt={tool.name}
+              height={28}
+              className="h-7 w-auto opacity-60 grayscale transition-opacity duration-200 hover:opacity-100"
+            />
+          ) : (
+            <span className="whitespace-nowrap text-[14px] text-muted">{tool.name}</span>
           )}
-          <span className="text-[15px] font-semibold leading-tight">{tool.name}</span>
         </li>
       ))}
     </ul>
