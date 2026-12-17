@@ -101,15 +101,6 @@ main > section + section::before {
   }
 }
 
-/* A block in the four track colors peeks out behind the contact card. */
-.contact-tilt::before {
-  content: "";
-  position: absolute;
-  inset: -14px -14px 14px 14px;
-  border-radius: 24px;
-  background: linear-gradient(135deg, var(--color-animation), var(--color-social) 45%, var(--color-video) 70%, var(--color-web));
-}
-
 /* Services: the stage swaps with a short rise, and each service has a small looping sketch. */
 .sk-scene {
   position: absolute;

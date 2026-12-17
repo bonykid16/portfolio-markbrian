@@ -85,7 +85,7 @@ test("the heading has two lines and the form sits in a card with its own heading
   expect(screen.queryByLabelText(/Budget/)).toBeNull();
 });
 
-test("the service is picked from colored chips, with Not sure yet chosen to start", () => {
+test("the service is picked from chips, with Not sure yet chosen to start", () => {
   render(<ContactForm />);
   const group = screen.getByRole("radiogroup", { name: "What do you need?" });
   expect(within(group).getAllByRole("radio")).toHaveLength(5);
@@ -124,4 +124,30 @@ test("social links open the profiles", () => {
     "href",
     "https://facebook.com/me",
   );
+});
+
+test("the form card has no gradient block behind it", () => {
+  const { container } = render(<ContactForm />);
+  expect(container.querySelector(".contact-tilt")).toBeNull();
+  const card = screen.getByRole("heading", { level: 3, name: "Send a message" }).parentElement!;
+  expect(card).toHaveClass("bg-surface", "rounded-2xl", "border-line");
+  expect(card.className).not.toMatch(/shadow/);
+});
+
+test("selected chip is ink with white text", () => {
+  render(<ContactForm />);
+  const radio = screen.getByRole("radio", { name: "Not sure yet" });
+  expect(radio).toBeChecked();
+  const chip = radio.nextElementSibling as HTMLElement;
+  expect(chip).toHaveClass("peer-checked:bg-ink", "peer-checked:text-paper", "rounded-full", "border-line");
+});
+
+test("the contact section has no gradient and no track colors", () => {
+  const { container } = render(<ContactForm />);
+  const html = container.innerHTML;
+  expect(html).not.toMatch(/gradient/);
+  expect(html).not.toMatch(/(?:bg|text|border|ring|from|via|to)-(?:animation|video|social|web|playhead|bench|panel)\b/);
+  expect(html).not.toMatch(/--color-/);
+  expect(container.querySelector("section")).toHaveAttribute("id", "contact");
+  expect(container.querySelector("section")).toHaveClass("scroll-mt-24", "py-24", "md:py-36");
 });

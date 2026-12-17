@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type CSSProperties, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { SocialIcon, SOCIAL_LABEL } from "@/components/SocialIcon";
 import { SITE } from "@/content/site";
 import type { SocialPlatform } from "@/content/types";
@@ -27,16 +27,7 @@ const EMPTY: ContactInput = {
 const FIELD_ORDER: Field[] = ["name", "email", "message"];
 
 const inputClass =
-  "mt-2 w-full rounded-xl border border-line/80 bg-white/60 px-4 py-2.5 text-sm text-ink shadow-[0_1px_2px_rgb(0_0_0/0.05)] placeholder:text-muted/80 focus-visible:border-ink/40 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ink/40 aria-[invalid=true]:border-error";
-
-// Each chip wears its track's color, the same as the timeline above.
-const SERVICE_COLOR: Record<ServiceChoice, string> = {
-  animation: "var(--color-animation)",
-  video: "var(--color-video)",
-  social: "var(--color-social)",
-  web: "var(--color-web)",
-  unsure: "var(--color-line)",
-};
+  "mt-2 w-full rounded-xl border border-line bg-paper px-4 py-2.5 text-base text-ink placeholder:text-muted focus-visible:border-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent aria-[invalid=true]:border-error";
 
 type Fallback = { label: string; href: string };
 
@@ -96,17 +87,17 @@ export function ContactForm({
     <section
       id="contact"
       aria-labelledby="contact-heading"
-      className="mx-auto mt-24 grid max-w-6xl items-stretch gap-12 px-5 md:mt-32 md:grid-cols-[1.1fr_1fr] md:gap-14 md:px-8"
+      className="mx-auto grid max-w-5xl scroll-mt-24 items-stretch gap-12 px-5 py-24 md:grid-cols-[1.1fr_1fr] md:gap-14 md:px-8 md:py-36"
     >
       <div className="flex flex-col">
         <h2
           id="contact-heading"
-          className="text-5xl font-semibold leading-[0.92] tracking-[-0.055em] sm:text-6xl lg:text-[4.5rem]"
+          className="text-[clamp(2.25rem,5vw,3.75rem)] font-semibold leading-[1.05] tracking-[-0.04em]"
         >
-          <span className="block">{SITE.contact.heading[0]}</span>
+          <span className="block text-ink">{SITE.contact.heading[0]}</span>
           <span className="block text-muted">{SITE.contact.heading[1]}</span>
         </h2>
-        <p className="mt-7 max-w-md leading-relaxed text-muted md:text-lg">{SITE.contact.sub}</p>
+        <p className="mt-6 max-w-[60ch] text-muted">{SITE.contact.sub}</p>
 
         {(email || socials.length > 0) && (
           <div className="mt-12 md:mt-auto md:pt-16">
@@ -119,7 +110,7 @@ export function ContactForm({
                       href={s.href}
                       target="_blank"
                       rel="noreferrer"
-                      className="grid size-9 place-items-center rounded-full border border-line bg-panel text-ink transition-colors hover:bg-white"
+                      className="grid size-9 place-items-center rounded-full border border-line bg-paper text-ink transition-colors hover:bg-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
                     >
                       <SocialIcon platform={s.platform} />
                       <span className="sr-only">{SOCIAL_LABEL[s.platform]}</span>
@@ -132,9 +123,8 @@ export function ContactForm({
         )}
       </div>
 
-      {/* A block of the four track colors peeks out behind the card. */}
-      <div className="contact-tilt relative">
-        <div className="relative rounded-2xl border border-line/80 bg-panel p-6 shadow-[0_1px_3px_rgb(0_0_0/0.06)] md:p-8">
+      <div>
+        <div className="rounded-2xl border border-line bg-surface p-6 md:p-8">
           <h3 className="text-2xl font-semibold tracking-[-0.02em] md:text-[1.75rem]">
             {SITE.contact.formHeading}
           </h3>
@@ -191,10 +181,7 @@ export function ContactForm({
                       onChange={() => set("service", o.value as ServiceChoice)}
                       className="peer sr-only"
                     />
-                    <span
-                      style={{ "--chip": SERVICE_COLOR[o.value as ServiceChoice] } as CSSProperties}
-                      className="flex items-center gap-2 rounded-full border border-line bg-white/60 px-3.5 py-2 text-[13.5px] transition-colors before:size-2.5 before:rounded-full before:bg-[var(--chip)] hover:bg-white peer-checked:border-ink peer-checked:bg-ink peer-checked:text-panel peer-focus-visible:ring-2 peer-focus-visible:ring-ink/40 peer-focus-visible:ring-offset-2"
-                    >
+                    <span className="flex items-center rounded-full border border-line bg-paper px-4 py-2 text-sm transition-colors hover:border-ink peer-checked:border-ink peer-checked:bg-ink peer-checked:text-paper peer-focus-visible:ring-2 peer-focus-visible:ring-accent peer-focus-visible:ring-offset-2">
                       {o.label}
                     </span>
                   </label>
@@ -234,7 +221,7 @@ export function ContactForm({
               <button
                 type="submit"
                 disabled={status === "sending"}
-                className="flex h-11 items-center justify-center rounded-xl bg-ink px-8 font-medium text-panel shadow-[0_1px_3px_rgb(0_0_0/0.1)] transition-colors hover:bg-ink/90 disabled:opacity-60"
+                className="flex h-11 items-center justify-center rounded-full bg-ink px-6 font-medium text-paper transition-colors hover:bg-ink/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-40"
               >
                 {status === "sending" ? SITE.contact.sending : SITE.contact.submit}
               </button>
@@ -286,14 +273,14 @@ function CopyEmail({ email }: { email: string }) {
       <div className="mt-1 flex flex-wrap items-center gap-2">
         <a
           href={`mailto:${email}`}
-          className="break-all text-xl font-semibold tracking-[-0.02em] md:text-2xl"
+          className="break-all text-xl font-semibold tracking-[-0.02em] hover:text-accent focus-visible:text-accent md:text-2xl"
         >
           {email}
         </a>
         <button
           type="button"
           onClick={copy}
-          className="grid size-8 place-items-center rounded-md text-ink transition-colors hover:bg-panel"
+          className="grid size-8 place-items-center rounded-md text-ink transition-colors hover:bg-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
         >
           <svg viewBox="0 0 16 16" className="size-[18px]" aria-hidden="true">
             <rect x="5.5" y="5.5" width="8" height="8" rx="1.6" fill="none" stroke="currentColor" strokeWidth="1.4" />
