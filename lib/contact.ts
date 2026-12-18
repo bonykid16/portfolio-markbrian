@@ -1,9 +1,6 @@
-export type ServiceChoice = "animation" | "video" | "social" | "web" | "unsure";
-
 export type ContactInput = {
   name: string;
   email: string;
-  service: ServiceChoice;
   budget: string;
   message: string;
   /** Web3Forms honeypot: real people never tick it. */
@@ -47,7 +44,6 @@ export async function submitContact(
         subject: `New project inquiry from ${input.name.trim()}`,
         name: input.name.trim(),
         email: input.email.trim(),
-        service: input.service,
         budget: input.budget.trim(),
         message: input.message.trim(),
         botcheck: input.botcheck,

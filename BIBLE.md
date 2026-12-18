@@ -93,7 +93,7 @@ Every section below is centered unless it says otherwise.
 4. **How a project goes.** Heading, the four steps as a centered row, and the chat window under them (the current chat, in black and white: Mark's messages are ink bubbles, the client's are white with a border).
 5. **Who you'll work with.** Heading, two centered paragraphs, then the Ask me chat window centered below. The chat keeps its knowledge-base answers and the fallback to the contact form.
 6. **Tools.** The collaborators-style strip (section 8).
-7. **Contact.** Two-tone headline left, "Send a message" card right, email and copy button under the headline. Service chips are black and white.
+7. **Contact.** Two-tone headline left, "Send a message" card right, email and copy button under the headline. The card asks for name, email and a message only.
 8. **Footer.** One line: name, email, year. Hairline above.
 
 Testimonials and a "Clients" strip are **not** in v2 until Mark has real ones.
@@ -103,7 +103,7 @@ Testimonials and a "Clients" strip are **not** in v2 until Mark has real ones.
 - **Primary button:** ink background, white text, fully round, 44px tall, `px-6`. Hover: `#262626`. Focus: 2px `accent` ring with 2px offset. Disabled: 40% opacity.
 - **Secondary button:** white, 1px `ink` border, ink text. Hover: `surface`.
 - **Link:** ink text with an underline; hover and focus use `accent`.
-- **Chip (service choice, chat suggestion):** fully round, 1px `line` border, white. Selected: ink background, white text. No coloured dots.
+- **Chip (chat suggestion):** fully round, 1px `line` border, white. Selected: ink background, white text. No coloured dots.
 - **Input:** 12px radius, 1px `line` border, white, 16px text. Focus: `accent` ring. Error: `error` border and a one-line message below.
 - **Card / chat window:** `surface` background, 1px `line` border, 16px radius, no shadow.
 - **Chat bubble:** Mark: ink background, white text. Client or visitor: white, 1px `line` border. Time and "Seen" in 11px `muted`. File and video attachments are white cards with a `line` border; the progress bar on a video card is ink.

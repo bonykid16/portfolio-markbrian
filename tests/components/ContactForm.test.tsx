@@ -19,13 +19,13 @@ test("shows inline errors and does not submit when invalid", async () => {
   expect(submit).not.toHaveBeenCalled();
 });
 
-test("sends the chosen service", async () => {
+test("sends the name, email and message, with no service question", async () => {
   const submit = vi.fn().mockResolvedValue({ ok: true });
   render(<ContactForm submit={submit} />);
   await fillValid();
-  await userEvent.click(screen.getByRole("radio", { name: "Animated reel" }));
   await userEvent.click(screen.getByRole("button", { name: "Send message" }));
-  expect(submit.mock.calls[0][0]).toMatchObject({ name: "Ana", service: "animation", botcheck: false });
+  expect(submit.mock.calls[0][0]).toMatchObject({ name: "Ana", email: "ana@example.com", message: "Need a reel" });
+  expect(submit.mock.calls[0][0]).not.toHaveProperty("service");
 });
 
 test("success clears form and shows message", async () => {
@@ -85,18 +85,12 @@ test("the heading has two lines and the form sits in a card with its own heading
   expect(screen.queryByLabelText(/Budget/)).toBeNull();
 });
 
-test("the service is picked from chips, with Not sure yet chosen to start", () => {
+test("the card asks only for name, email and a message", () => {
   render(<ContactForm />);
-  const group = screen.getByRole("radiogroup", { name: "What do you need?" });
-  expect(within(group).getAllByRole("radio")).toHaveLength(5);
-  expect(within(group).getByRole("radio", { name: "Not sure yet" })).toBeChecked();
-});
-
-test("choosing a chip moves the selection to it", async () => {
-  render(<ContactForm />);
-  await userEvent.click(screen.getByRole("radio", { name: "Website" }));
-  expect(screen.getByRole("radio", { name: "Website" })).toBeChecked();
-  expect(screen.getByRole("radio", { name: "Not sure yet" })).not.toBeChecked();
+  expect(screen.queryByText("What do you need?")).toBeNull();
+  expect(screen.queryByRole("radiogroup")).toBeNull();
+  expect(screen.queryAllByRole("radio")).toHaveLength(0);
+  expect(screen.getAllByRole("textbox")).toHaveLength(3);
 });
 
 test("no email or social links show until they are set", () => {
@@ -132,14 +126,6 @@ test("the form card has no gradient block behind it", () => {
   const card = screen.getByRole("heading", { level: 3, name: "Send a message" }).parentElement!;
   expect(card).toHaveClass("bg-surface", "rounded-2xl", "border-line");
   expect(card.className).not.toMatch(/shadow/);
-});
-
-test("selected chip is ink with white text", () => {
-  render(<ContactForm />);
-  const radio = screen.getByRole("radio", { name: "Not sure yet" });
-  expect(radio).toBeChecked();
-  const chip = radio.nextElementSibling as HTMLElement;
-  expect(chip).toHaveClass("peer-checked:bg-ink", "peer-checked:text-paper", "rounded-full", "border-line");
 });
 
 test("the contact section has no gradient and no track colors", () => {

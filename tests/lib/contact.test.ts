@@ -3,7 +3,6 @@ import { submitContact, validateContact, type ContactInput } from "@/lib/contact
 const base: ContactInput = {
   name: "Ana",
   email: "ana@example.com",
-  service: "web",
   budget: "",
   message: "Hi",
   botcheck: false,
@@ -41,6 +40,7 @@ test("posts to web3forms and returns ok", async () => {
     email: "ana@example.com",
     subject: "New project inquiry from Ana",
   });
+  expect(body).not.toHaveProperty("service");
 });
 
 test("failure cases return ok:false", async () => {

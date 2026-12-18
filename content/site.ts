@@ -214,16 +214,8 @@ export const SITE = {
     labels: {
       name: "Name",
       email: "Email",
-      service: "What do you need?",
       message: "Message",
     },
-    serviceOptions: [
-      { value: "animation", label: "Animated reel" },
-      { value: "video", label: "Video editing" },
-      { value: "social", label: "Social media design" },
-      { value: "web", label: "Website" },
-      { value: "unsure", label: "Not sure yet" },
-    ],
     submit: "Send message",
     sending: "Sending…",
     success: "Message sent. I'll reply within 1–2 days.",

@@ -9,7 +9,6 @@ import {
   validateContact,
   type ContactErrors,
   type ContactInput,
-  type ServiceChoice,
 } from "@/lib/contact";
 
 type Status = "idle" | "sending" | "sent" | "error";
@@ -18,7 +17,6 @@ type Field = "name" | "email" | "message";
 const EMPTY: ContactInput = {
   name: "",
   email: "",
-  service: "unsure",
   budget: "",
   message: "",
   botcheck: false,
@@ -167,29 +165,6 @@ export function ContactForm({
               />
               <ErrorText field="email" message={errors.email} />
             </div>
-
-            <fieldset>
-              <legend id="service-label" className="text-sm font-medium">
-                {L.service}
-              </legend>
-              <div role="radiogroup" aria-labelledby="service-label" className="mt-2.5 flex flex-wrap gap-2">
-                {SITE.contact.serviceOptions.map((o) => (
-                  <label key={o.value} className="cursor-pointer">
-                    <input
-                      type="radio"
-                      name="service"
-                      value={o.value}
-                      checked={values.service === o.value}
-                      onChange={() => set("service", o.value as ServiceChoice)}
-                      className="peer sr-only"
-                    />
-                    <span className="flex items-center rounded-full border border-line bg-paper px-4 py-2 text-sm motion-safe:transition-colors hover:border-ink peer-checked:border-ink peer-checked:bg-ink peer-checked:text-paper peer-focus-visible:ring-2 peer-focus-visible:ring-accent peer-focus-visible:ring-offset-2">
-                      {o.label}
-                    </span>
-                  </label>
-                ))}
-              </div>
-            </fieldset>
 
             <div>
               <label htmlFor="message" className="text-sm font-medium">
