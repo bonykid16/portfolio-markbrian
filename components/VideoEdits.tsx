@@ -43,7 +43,7 @@ export function VideoEdits({ videos }: { videos: Project[] }) {
       </h3>
       <ul
         aria-labelledby="videos-heading"
-        className={`mt-8 grid grid-cols-2 gap-3 ${mosaic ? "md:grid-cols-[81fr_175fr_81fr]" : "items-start md:grid-cols-4"}`}
+        className={`mx-auto mt-8 grid max-w-3xl grid-cols-2 gap-3 ${mosaic ? "md:grid-cols-[81fr_175fr_81fr]" : "items-start md:grid-cols-4"}`}
       >
         {videos.map((video, i) => {
           const span = orientationOf(video) === "landscape" ? "col-span-2" : "col-span-1";
