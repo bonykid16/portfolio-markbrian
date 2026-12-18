@@ -20,11 +20,10 @@ export const SITE = {
     },
     // Footage that plays inside the letters of a word above. A word with no entry stays solid black.
     clips: {
-      // Websites and Posts borrow a clip until they have their own.
-      Websites: { src: "/work/hero/reels.mp4", poster: "/work/hero/reels.jpg" },
+      Websites: { src: "/work/hero/websites.mp4", poster: "/work/hero/websites.jpg" },
       Videos: { src: "/work/hero/videos.mp4", poster: "/work/hero/videos.jpg" },
       Reels: { src: "/work/hero/reels.mp4", poster: "/work/hero/reels.jpg" },
-      Posts: { src: "/work/hero/videos.mp4", poster: "/work/hero/videos.jpg" },
+      Posts: { src: "/work/hero/posts.mp4", poster: "/work/hero/posts.jpg" },
       Ads: { src: "/work/hero/ads.mp4", poster: "/work/hero/ads.jpg" },
     } as Partial<Record<string, { src: string; poster: string }>>,
     sub: "I'm Mark Bonilla. I make websites, video edits, social media designs and animated reels, from the first draft to the final files.",

@@ -72,8 +72,6 @@ test("has no timeline or device frame", () => {
 });
 
 const CLIPPED = ["Websites", "Videos", "Reels", "Posts", "Ads"];
-/** Websites and Posts borrow another word's clip until they have their own. */
-const FILE: Record<string, string> = { Websites: "reels", Videos: "videos", Reels: "reels", Posts: "videos", Ads: "ads" };
 const wordsOf = (container: HTMLElement) => Array.from(container.querySelectorAll<HTMLElement>(".hero-word"));
 
 test("each word carries muted looping footage inside its letters", () => {
@@ -83,7 +81,7 @@ test("each word carries muted looping footage inside its letters", () => {
     const fill = word.querySelector(":scope > .hero-fill")!;
     expect(fill, name).not.toBeNull();
     const video = fill.querySelector("video")!;
-    const file = `/work/hero/${FILE[name]}`;
+    const file = `/work/hero/${name.toLowerCase()}`;
     expect(video.muted, name).toBe(true);
     for (const attr of ["autoplay", "loop", "playsinline", "disablepictureinpicture"]) {
       expect(video.hasAttribute(attr), `${name} ${attr}`).toBe(true);
