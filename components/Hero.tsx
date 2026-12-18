@@ -6,8 +6,31 @@ const primaryClass =
 const secondaryClass =
   "rounded-full border border-line px-6 py-3 text-[15px] font-medium text-ink hover:border-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2";
 
+/** A word with muted footage showing through its letters (the blend is in globals.css). */
+function FilledWord({ word, clip }: { word: string; clip: { src: string; poster: string } }) {
+  return (
+    <span className="hero-fill">
+      <video
+        autoPlay
+        muted
+        loop
+        playsInline
+        preload="auto"
+        poster={clip.poster}
+        tabIndex={-1}
+        aria-hidden="true"
+        disablePictureInPicture
+      >
+        {/* The media query keeps reduced-motion visitors from loading footage they never see. */}
+        <source src={clip.src} type="video/mp4" media="(prefers-reduced-motion: no-preference)" />
+      </video>
+      <span className="hero-fill-text">{word}</span>
+    </span>
+  );
+}
+
 export function Hero() {
-  const { headline, sub, primaryCta, secondaryCta, status } = SITE.hero;
+  const { headline, clips, sub, primaryCta, secondaryCta, status } = SITE.hero;
   return (
     <section aria-labelledby="hero-heading" className="px-5 py-24 text-center md:px-8 md:py-36">
       <div className="mx-auto flex max-w-5xl flex-col items-center">
@@ -18,11 +41,14 @@ export function Hero() {
           <span className="sr-only">{headline.full}</span>
           <span aria-hidden="true">
             <span className="hero-words">
-              {headline.words.map((word) => (
-                <span key={word} className="hero-word">
-                  {word}
-                </span>
-              ))}
+              {headline.words.map((word) => {
+                const clip = clips[word];
+                return (
+                  <span key={word} className="hero-word">
+                    {clip ? <FilledWord word={word} clip={clip} /> : word}
+                  </span>
+                );
+              })}
             </span>
             <br />
             {headline.rest}

@@ -86,6 +86,46 @@ describe("hero rotating word motion", () => {
   });
 });
 
+describe("footage inside the hero words", () => {
+  const bare = css.replace(/\/\*[\s\S]*?\*\//g, "");
+  const { outside, inside } = splitMotion(bare);
+  const guarded = blockAt(inside, "@media screen and (forced-colors: none)")?.body ?? "";
+  const rule = (source: string, selector: string) =>
+    new RegExp(`(?:^|\\})\\s*${selector.replace(/\./g, "\\.")}\\s*\\{([^}]*)\\}`).exec(source)?.[1] ?? "";
+
+  it("hides the video by default, so reduced motion, print and forced colours get plain ink", () => {
+    expect(rule(outside, ".hero-fill video")).toMatch(/display:\s*none/);
+    // Nothing else about the footage exists outside the guarded block.
+    expect(outside.match(/\.hero-fill[\w-]*/g)).toEqual([".hero-fill"]);
+    expect(outside).not.toContain("mix-blend-mode");
+    expect(inside.replace(guarded, "")).not.toMatch(/hero-fill|mix-blend-mode/);
+  });
+
+  it("shows the video and screen-blends the letters only on screens that allow motion", () => {
+    const video = rule(guarded, ".hero-fill video");
+    expect(video).toMatch(/display:\s*block/);
+    expect(video).toMatch(/position:\s*absolute/);
+    expect(video).toMatch(/object-fit:\s*cover/);
+    const text = rule(guarded, ".hero-fill-text");
+    expect(text).toMatch(/position:\s*relative/);
+    expect(text).toMatch(/background:\s*var\(--color-paper\)/);
+    expect(text).toMatch(/(?<![\w-])color:\s*#000/);
+    expect(text).toMatch(/mix-blend-mode:\s*screen/);
+  });
+
+  it("keeps the blend inside the word and leaves the headline the size it was", () => {
+    const fill = rule(guarded, ".hero-fill");
+    expect(fill).toMatch(/display:\s*inline-block/);
+    expect(fill).toMatch(/position:\s*relative/);
+    expect(fill).toMatch(/isolation:\s*isolate/);
+    expect(fill).toMatch(/overflow:\s*hidden/);
+    // Top-aligned, and the negative margin gives back exactly what the text padding adds.
+    expect(fill).toMatch(/vertical-align:\s*top/);
+    expect(fill).toMatch(/margin:\s*0 -0\.04em -0\.08em/);
+    expect(rule(guarded, ".hero-fill-text")).toMatch(/padding:\s*0 0\.04em 0\.08em/);
+  });
+});
+
 describe("online status dot", () => {
   it("pings only when motion is allowed, so reduced motion gets a plain green dot", () => {
     const { outside, inside } = splitMotion(css);
@@ -142,7 +182,7 @@ describe("tools strip motion", () => {
 describe("soft rise", () => {
   const bare = css.replace(/\/\*[\s\S]*?\*\//g, "");
   const { outside, inside } = splitMotion(bare);
-  const screen = blockAt(inside, "@media screen")?.body ?? "";
+  const screen = blockAt(inside, "@media screen {")?.body ?? "";
   const rule = (selector: string) =>
     new RegExp(`(?:^|\\})\\s*${selector.replace(/\./g, "\\.")}\\s*\\{([^}]*)\\}`).exec(screen)?.[1] ?? "";
 

@@ -142,6 +142,22 @@ Para mabilis ang site:
 
 Mga larawan: JPG o WebP, hindi lalaki sa mga 1600px ang haba.
 
+### Video sa loob ng mga letra ng headline
+
+Sa taas ng page, may tumutugtog na video sa loob ng mga salitang **"Videos"**, **"Reels"** at **"Ads"**. Nasa `public\work\hero\` ang mga ito: isang `.mp4` at isang `.jpg` (poster) bawat salita.
+
+Para palitan ang isang clip, gumawa ng bago na:
+
+- **pahiga at malapad**, 720x240 (3:1),
+- **maikli**, mga 5 segundo, at maayos ang pag-ulit,
+- **walang tunog**,
+- **maliit ang file**, mas mababa sa mga 300 KB, at
+- **medyo madilim** ang kuha. Ang video ang nagiging kulay ng letra sa puting page, kaya kapag maliwanag ang footage, hindi na mababasa ang salita.
+
+Pinakamadali: i-save ito sa parehong pangalan (halimbawa `reels.mp4` at `reels.jpg`) para palitan ang luma. Kung ibang pangalan ang gamit mo, o gusto mong dagdagan o tanggalin ang video ng isang salita, baguhin ang `clips` sa loob ng `hero` sa `content\site.ts`. Ang salitang walang laman sa `clips` ay itim lang.
+
+Siguraduhing may karapatan kang gamitin ang video, at ilista ang pinanggalingan sa `BIBLE.md` (seksiyon 3). Kapag naka-"reduce motion" ang device, plain na itim ang mga salita.
+
 ---
 
 ## 4. I-set up ang contact form (Web3Forms)

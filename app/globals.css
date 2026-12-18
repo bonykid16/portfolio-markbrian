@@ -170,6 +170,44 @@ html {
   }
 }
 
+/* Footage inside the letters of some hero words: the video lies under a white box holding the word
+   in black, and screen blending keeps the white white while the black letters show the video (no
+   frame yet: solid black letters). Only where motion is allowed, on screen, without forced colours;
+   everywhere else the video is off and the word is ordinary ink text. The text padding stops glyph
+   edges falling outside the box, and the matching negative margin keeps the headline's size. */
+.hero-fill video {
+  display: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  @media screen and (forced-colors: none) {
+    .hero-fill {
+      display: inline-block;
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      vertical-align: top;
+      margin: 0 -0.04em -0.08em;
+    }
+    .hero-fill video {
+      display: block;
+      position: absolute;
+      top: 1px;
+      left: 1px;
+      width: calc(100% - 2px);
+      height: calc(100% - 2px);
+      object-fit: cover;
+    }
+    .hero-fill-text {
+      display: block;
+      position: relative;
+      padding: 0 0.04em 0.08em;
+      background: var(--color-paper);
+      color: #000;
+      mix-blend-mode: screen;
+    }
+  }
+}
+
 /* Green "online" dot: solid by default (which is what reduced motion gets); the ping ring below
    only runs when motion is allowed (without it the ring just sits under the dot, same colour).
    No glow: the ring is a second flat circle. */

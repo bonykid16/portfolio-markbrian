@@ -1,4 +1,7 @@
+import { existsSync } from "node:fs";
+import { join } from "node:path";
 import { render, screen } from "@testing-library/react";
+import { renderToStaticMarkup } from "react-dom/server";
 import { Hero } from "@/components/Hero";
 import { SITE } from "@/content/site";
 
@@ -66,4 +69,55 @@ test("has no timeline or device frame", () => {
   expect(screen.queryByTestId("timeline")).toBeNull();
   expect(screen.queryByRole("slider")).toBeNull();
   expect(container.querySelector(".device")).toBeNull();
+});
+
+const CLIPPED = ["Videos", "Reels", "Ads"];
+const wordsOf = (container: HTMLElement) => Array.from(container.querySelectorAll<HTMLElement>(".hero-word"));
+
+test("Videos, Reels and Ads carry muted looping footage inside their letters", () => {
+  const { container } = render(<Hero />);
+  for (const name of CLIPPED) {
+    const word = wordsOf(container).find((w) => w.textContent === name)!;
+    const fill = word.querySelector(":scope > .hero-fill")!;
+    expect(fill, name).not.toBeNull();
+    const video = fill.querySelector("video")!;
+    const file = `/work/hero/${name.toLowerCase()}`;
+    expect(video.muted, name).toBe(true);
+    for (const attr of ["autoplay", "loop", "playsinline", "disablepictureinpicture"]) {
+      expect(video.hasAttribute(attr), `${name} ${attr}`).toBe(true);
+    }
+    expect(video).toHaveAttribute("preload", "auto");
+    expect(video).toHaveAttribute("poster", `${file}.jpg`);
+    expect(video).toHaveAttribute("aria-hidden", "true");
+    expect(video).toHaveAttribute("tabindex", "-1");
+    const source = video.querySelector("source")!;
+    expect(source).toHaveAttribute("src", `${file}.mp4`);
+    expect(source).toHaveAttribute("type", "video/mp4");
+    expect(source).toHaveAttribute("media", "(prefers-reduced-motion: no-preference)");
+    expect(fill.querySelector(".hero-fill-text")).toHaveTextContent(name);
+  }
+});
+
+test("Websites and Posts stay plain text with no footage", () => {
+  const { container } = render(<Hero />);
+  for (const word of wordsOf(container).filter((w) => !CLIPPED.includes(w.textContent!))) {
+    expect(word.children, word.textContent!).toHaveLength(0);
+  }
+  expect(container.querySelectorAll("video")).toHaveLength(CLIPPED.length);
+});
+
+test("the server HTML already says muted, so autoplay is allowed on first load", () => {
+  const videos = renderToStaticMarkup(<Hero />).match(/<video[^>]*>/g) ?? [];
+  expect(videos).toHaveLength(CLIPPED.length);
+  for (const tag of videos) expect(tag).toMatch(/\smuted=""/);
+});
+
+test("every clip and poster named in the content exists in public/", () => {
+  const clips = Object.values(SITE.hero.clips);
+  expect(Object.keys(SITE.hero.clips)).toEqual(CLIPPED);
+  for (const clip of clips) {
+    for (const path of [clip!.src, clip!.poster]) {
+      expect(existsSync(join(process.cwd(), "public", path)), path).toBe(true);
+    }
+  }
 });
