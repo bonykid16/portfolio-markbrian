@@ -71,17 +71,19 @@ test("has no timeline or device frame", () => {
   expect(container.querySelector(".device")).toBeNull();
 });
 
-const CLIPPED = ["Videos", "Reels", "Ads"];
+const CLIPPED = ["Websites", "Videos", "Reels", "Posts", "Ads"];
+/** Websites and Posts borrow another word's clip until they have their own. */
+const FILE: Record<string, string> = { Websites: "reels", Videos: "videos", Reels: "reels", Posts: "videos", Ads: "ads" };
 const wordsOf = (container: HTMLElement) => Array.from(container.querySelectorAll<HTMLElement>(".hero-word"));
 
-test("Videos, Reels and Ads carry muted looping footage inside their letters", () => {
+test("each word carries muted looping footage inside its letters", () => {
   const { container } = render(<Hero />);
   for (const name of CLIPPED) {
     const word = wordsOf(container).find((w) => w.textContent === name)!;
     const fill = word.querySelector(":scope > .hero-fill")!;
     expect(fill, name).not.toBeNull();
     const video = fill.querySelector("video")!;
-    const file = `/work/hero/${name.toLowerCase()}`;
+    const file = `/work/hero/${FILE[name]}`;
     expect(video.muted, name).toBe(true);
     for (const attr of ["autoplay", "loop", "playsinline", "disablepictureinpicture"]) {
       expect(video.hasAttribute(attr), `${name} ${attr}`).toBe(true);
@@ -98,10 +100,10 @@ test("Videos, Reels and Ads carry muted looping footage inside their letters", (
   }
 });
 
-test("Websites and Posts stay plain text with no footage", () => {
+test("every rotating word has footage, and no video sits anywhere else", () => {
   const { container } = render(<Hero />);
-  for (const word of wordsOf(container).filter((w) => !CLIPPED.includes(w.textContent!))) {
-    expect(word.children, word.textContent!).toHaveLength(0);
+  for (const word of wordsOf(container)) {
+    expect(word.querySelector(":scope > .hero-fill video"), word.textContent!).not.toBeNull();
   }
   expect(container.querySelectorAll("video")).toHaveLength(CLIPPED.length);
 });

@@ -144,7 +144,7 @@ Mga larawan: JPG o WebP, hindi lalaki sa mga 1600px ang haba.
 
 ### Video sa loob ng mga letra ng headline
 
-Sa taas ng page, may tumutugtog na video sa loob ng mga salitang **"Videos"**, **"Reels"** at **"Ads"**. Nasa `public\work\hero\` ang mga ito: isang `.mp4` at isang `.jpg` (poster) bawat salita.
+Sa taas ng page, may tumutugtog na video sa loob ng limang umiikot na salita. Nasa `public\work\hero\` ang mga clip: isang `.mp4` at isang `.jpg` (poster) bawat isa. Sa ngayon, hiniram ng **"Websites"** ang clip ng Reels at ng **"Posts"** ang clip ng Videos.
 
 Para palitan ang isang clip, gumawa ng bago na:
 
