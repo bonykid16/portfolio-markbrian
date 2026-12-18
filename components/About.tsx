@@ -7,7 +7,7 @@ export function About() {
     <section
       id="about"
       aria-labelledby="about-heading"
-      className="mx-auto max-w-3xl scroll-mt-24 px-5 py-24 md:px-8 md:py-36"
+      className="mx-auto max-w-3xl scroll-mt-24 px-5 py-16 md:px-8 md:py-24"
     >
       <h2
         id="about-heading"

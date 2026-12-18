@@ -34,7 +34,7 @@ export function VideoEdits({ videos }: { videos: Project[] }) {
   const mosaic = videos.every((v, i) => orientationOf(v) === PATTERN[i % PATTERN.length]);
 
   return (
-    <div className="mt-24">
+    <div className="mt-16">
       <h3
         id="videos-heading"
         className="rise text-center text-2xl font-semibold leading-[1.2] tracking-[-0.02em]"

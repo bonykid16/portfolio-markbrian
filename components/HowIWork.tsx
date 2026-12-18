@@ -65,7 +65,7 @@ export function HowIWork() {
   }
 
   return (
-    <section id="process" aria-labelledby="process-heading" className="mx-auto max-w-5xl scroll-mt-24 px-5 py-24 text-center md:px-8 md:py-36">
+    <section id="process" aria-labelledby="process-heading" className="mx-auto max-w-5xl scroll-mt-24 px-5 py-16 text-center md:px-8 md:py-24">
       <h2
         id="process-heading"
         className="rise text-[clamp(2.25rem,5vw,3.75rem)] font-semibold leading-[1.05] tracking-[-0.04em]"

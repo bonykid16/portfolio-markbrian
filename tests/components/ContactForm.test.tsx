@@ -135,5 +135,11 @@ test("the contact section has no gradient and no track colors", () => {
   expect(html).not.toMatch(/(?:bg|text|border|ring|from|via|to)-(?:animation|video|social|web|playhead|bench|panel)\b/);
   expect(html).not.toMatch(/--color-/);
   expect(container.querySelector("section")).toHaveAttribute("id", "contact");
-  expect(container.querySelector("section")).toHaveClass("scroll-mt-24", "py-24", "md:py-36");
+  expect(container.querySelector("section")).toHaveClass("scroll-mt-24", "py-16", "md:py-24");
+});
+
+test("the email sits under the intro, not pushed to the bottom of the column", () => {
+  const { container } = render(<ContactForm />);
+  expect(container.innerHTML).not.toMatch(/md:mt-auto/);
+  expect(container.querySelector("section")).toHaveClass("md:items-center");
 });

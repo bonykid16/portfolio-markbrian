@@ -22,7 +22,7 @@ export function SelectedWork({ projects = PROJECTS }: { projects?: Project[] }) 
     <section
       id="selected-work"
       aria-labelledby="work-heading"
-      className="scroll-mt-24 px-5 py-24 md:px-8 md:py-36"
+      className="scroll-mt-24 px-5 py-16 md:px-8 md:py-24"
     >
       <div className="mx-auto max-w-6xl">
         <div className="rise">

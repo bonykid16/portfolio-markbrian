@@ -32,7 +32,7 @@ function FilledWord({ word, clip }: { word: string; clip: { src: string; poster:
 export function Hero() {
   const { headline, clips, sub, primaryCta, secondaryCta, status } = SITE.hero;
   return (
-    <section aria-labelledby="hero-heading" className="px-5 py-24 text-center md:px-8 md:py-36">
+    <section aria-labelledby="hero-heading" className="px-5 py-20 text-center md:px-8 md:py-28">
       <div className="mx-auto flex max-w-5xl flex-col items-center">
         <h1
           id="hero-heading"

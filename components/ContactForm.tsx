@@ -85,7 +85,7 @@ export function ContactForm({
     <section
       id="contact"
       aria-labelledby="contact-heading"
-      className="mx-auto grid max-w-5xl scroll-mt-24 items-stretch gap-12 px-5 py-24 md:grid-cols-[1.1fr_1fr] md:gap-14 md:px-8 md:py-36"
+      className="mx-auto grid max-w-5xl scroll-mt-24 gap-12 px-5 py-16 md:grid-cols-[1.1fr_1fr] md:items-center md:gap-14 md:px-8 md:py-24"
     >
       <div className="flex flex-col">
         <div className="rise">
@@ -100,7 +100,7 @@ export function ContactForm({
         </div>
 
         {(email || socials.length > 0) && (
-          <div className="rise mt-12 md:mt-auto md:pt-16">
+          <div className="rise mt-10">
             {email && <CopyEmail email={email} />}
             {socials.length > 0 && (
               <ul aria-label="Social links" className="mt-5 flex gap-3">
