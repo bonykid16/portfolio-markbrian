@@ -38,7 +38,7 @@ export const PROJECTS: Project[] = [
     year: "2026",
     description:
       "An independent city guide for Malolos, Bulacan, where the First Philippine Republic was inaugurated in 1899. A heritage editorial with a layered parallax hero, a then-and-now slider and a sepia OpenStreetMap map. Every photo is freely licensed and credited. Built with Next.js, TypeScript and Tailwind CSS.",
-    caseStudy: "https://github.com/bonykid16/discover-malolos/blob/master/docs/CASE-STUDY.md",
+    caseStudy: "/work/discover-malolos",
     media: {
       type: "site",
       screenshot: "/work/web/discover-malolos-phone.jpg",
