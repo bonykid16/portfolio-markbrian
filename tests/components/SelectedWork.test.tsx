@@ -1,6 +1,7 @@
 import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { SelectedWork } from "@/components/SelectedWork";
+import { PROJECTS } from "@/content/projects";
 import { SITE } from "@/content/site";
 import type { Project } from "@/content/types";
 
@@ -60,9 +61,11 @@ test("websites get one card each, in their own list", () => {
   expect(within(websites()).queryByText("Reel A")).toBeNull();
 });
 
-test("the site shows four websites", () => {
+test("the site shows every website in the project list", () => {
   render(<SelectedWork />);
-  expect(within(websites()).getAllByRole("listitem")).toHaveLength(4);
+  const sites = PROJECTS.filter((p) => p.track === "web" && p.media.type === "site");
+  expect(within(websites()).getAllByRole("listitem")).toHaveLength(sites.length);
+  expect(within(websites()).getByRole("heading", { level: 3, name: "Discover Malolos" })).toBeInTheDocument();
 });
 
 test("a website card shows its address, label, year, title and links", () => {

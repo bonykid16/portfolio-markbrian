@@ -32,6 +32,22 @@ export const PROJECTS: Project[] = [
     },
   },
   {
+    id: "discover-malolos",
+    title: "Discover Malolos",
+    track: "web",
+    year: "2026",
+    description:
+      "An independent city guide for Malolos, Bulacan, where the First Philippine Republic was inaugurated in 1899. A heritage editorial with a layered parallax hero, a then-and-now slider and a sepia OpenStreetMap map. Every photo is freely licensed and credited. Built with Next.js, TypeScript and Tailwind CSS.",
+    caseStudy: "https://github.com/bonykid16/discover-malolos/blob/master/docs/CASE-STUDY.md",
+    media: {
+      type: "site",
+      screenshot: "/work/web/discover-malolos-phone.jpg",
+      desktopScreenshot: "/work/web/discover-malolos-desktop.jpg",
+      // Replace "#" with the Vercel address once it is live; that adds the "Live website" link.
+      url: "#",
+    },
+  },
+  {
     id: "sample-website",
     title: "Sample website",
     track: "web",
