@@ -21,7 +21,7 @@ export function Services() {
 
   return (
     <section id="services" aria-labelledby="services-heading" className="mx-auto max-w-5xl scroll-mt-24 px-5 py-16 text-center md:px-8 md:py-24">
-      <h2 id="services-heading" className="rise text-[clamp(2.25rem,5vw,3.75rem)] font-semibold leading-[1.05] tracking-[-0.04em]">
+      <h2 id="services-heading" className="rise text-[clamp(min(2.25rem,11.5vw),5vw,3.75rem)] font-semibold leading-[1.05] tracking-[-0.04em]">
         {SITE.services.heading}
       </h2>
 
@@ -39,7 +39,7 @@ export function Services() {
             tabIndex={i === active ? 0 : -1}
             onClick={() => setActive(i)}
             onMouseEnter={() => setActive(i)}
-            className="border-b-2 border-transparent px-1 py-2 text-base font-medium text-muted motion-safe:transition-colors hover:text-ink aria-selected:border-accent aria-selected:text-ink"
+            className="min-h-11 border-b-2 border-transparent px-1 py-2 text-base font-medium text-muted motion-safe:transition-colors hover:text-ink aria-selected:border-accent aria-selected:text-ink"
           >
             {item.title}
           </button>

@@ -240,7 +240,7 @@ function Player({ video, onClose }: { video: Project; onClose: () => void }) {
         <button
           type="button"
           onClick={closeDialog}
-          className="absolute right-3 top-3 grid size-9 place-items-center rounded-full bg-ink/60 text-paper focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
+          className="absolute right-3 top-3 grid size-11 place-items-center rounded-full bg-ink/60 text-paper focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
         >
           <svg viewBox="0 0 12 12" className="size-3" aria-hidden="true">
             <path d="M2 2l8 8M10 2l-8 8" stroke="currentColor" strokeWidth="1.6" />

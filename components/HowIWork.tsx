@@ -22,6 +22,7 @@ export function HowIWork() {
   const [status, setStatus] = useState<Status>("idle");
   const run = useRef(0);
   const log = useRef<HTMLDivElement>(null);
+  const chat = useRef<HTMLDivElement>(null);
   const current = Math.max(0, Math.floor((count - 1) / 2));
 
   // A newer run (or leaving the page) cancels the one that is still waiting.
@@ -37,7 +38,12 @@ export function HowIWork() {
     log.current?.scrollTo?.({ top: log.current.scrollHeight });
   }, [count, typing]);
 
+  // On a phone the chat sits below the steps, so a tap would otherwise change something nobody sees.
+  // "nearest" leaves the page alone when the chat is already on screen.
+  const showChat = () => chat.current?.scrollIntoView?.({ block: "nearest" });
+
   function jumpTo(step: number) {
+    showChat();
     run.current++;
     setTyping(false);
     setStatus("idle");
@@ -45,6 +51,7 @@ export function HowIWork() {
   }
 
   async function play() {
+    showChat();
     const id = ++run.current;
     setStatus("playing");
     setTyping(false);
@@ -68,20 +75,20 @@ export function HowIWork() {
     <section id="process" aria-labelledby="process-heading" className="mx-auto max-w-5xl scroll-mt-24 px-5 py-16 text-center md:px-8 md:py-24">
       <h2
         id="process-heading"
-        className="rise text-[clamp(2.25rem,5vw,3.75rem)] font-semibold leading-[1.05] tracking-[-0.04em]"
+        className="rise text-[clamp(min(2.25rem,11.5vw),5vw,3.75rem)] font-semibold leading-[1.05] tracking-[-0.04em]"
       >
         {SITE.process.heading}
       </h2>
 
       <div className="rise">
-        <ol className="mt-12 flex flex-wrap justify-center gap-x-10 gap-y-8">
+        <ol className="mx-auto mt-12 grid max-w-3xl grid-cols-2 justify-center gap-x-4 gap-y-8 md:gap-x-10 lg:max-w-4xl lg:grid-cols-4">
           {steps.map((step, i) => (
-            <li key={step.title} className="flex w-44 flex-col items-center gap-2">
+            <li key={step.title} className="flex flex-col items-center gap-2">
               <button
                 type="button"
                 onClick={() => jumpTo(i)}
                 aria-current={i === current ? "step" : undefined}
-                className="border-b-2 border-transparent pb-1.5 text-[15px] font-medium text-muted motion-safe:transition-colors hover:text-ink aria-[current=step]:border-accent aria-[current=step]:text-ink"
+                className="min-h-11 border-b-2 border-transparent pb-1.5 text-[15px] font-medium text-muted motion-safe:transition-colors hover:text-ink aria-[current=step]:border-accent aria-[current=step]:text-ink"
               >
                 <span aria-hidden="true" className="mr-2 text-xs">
                   {i + 1}
@@ -97,14 +104,14 @@ export function HowIWork() {
           type="button"
           onClick={play}
           disabled={status === "playing"}
-          className="mt-10 h-11 rounded-full bg-ink px-6 text-sm font-medium text-paper motion-safe:transition-colors hover:bg-ink/85 disabled:opacity-60"
+          className="mt-10 min-h-11 rounded-full bg-ink px-6 text-sm font-medium text-paper motion-safe:transition-colors hover:bg-ink/85 disabled:opacity-60"
         >
           {status === "playing" ? "Playing…" : status === "done" ? "Replay conversation" : "Play conversation"}
         </button>
       </div>
 
       <div className="rise mx-auto mt-12 max-w-2xl text-left">
-        <div className="flex h-[30rem] flex-col overflow-hidden rounded-2xl border border-line bg-surface">
+        <div ref={chat} className="flex h-[30rem] scroll-mb-4 scroll-mt-24 flex-col overflow-hidden rounded-2xl border border-line bg-surface">
           <div
             role="group"
             aria-label={`Chat with ${SITE.name}`}

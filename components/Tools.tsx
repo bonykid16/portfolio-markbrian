@@ -8,7 +8,7 @@ export function Tools({ tools = SITE.about.tools }: { tools?: Tool[] }) {
     <section
       id="tools"
       aria-labelledby="tools-heading"
-      className="mx-auto max-w-6xl scroll-mt-24 px-5 py-12 md:px-8 md:py-16"
+      className="mx-auto max-w-5xl scroll-mt-24 px-5 py-12 md:px-8 md:py-16"
     >
       <div className="rise">
         <p

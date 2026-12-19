@@ -75,7 +75,7 @@ Rules:
 - Content width `max-w-5xl` (1024px) for text and cards; the Tools strip and work grid may use `max-w-6xl`.
 - **Centered by default**: section heading, intro line and primary buttons are centered. Long text blocks are centered as a narrow column, never left-aligned across a wide space.
 - Exceptions: the contact section (headline left, form right) and the two chat windows (left and right bubbles, as in a real chat).
-- Spacing scale in multiples of 8px. Section padding: `py-16` on phones, `py-24` from `md` up (hero `py-20` / `py-28`, the Tools strip `py-12` / `py-16`). The footer adds no top margin of its own. Heading to content: 48px. Intro line under a heading: 16px.
+- Spacing scale in multiples of 8px. Section padding: `py-16` on phones, `py-24` from `md` up (hero `py-20` / `py-28`, the Tools strip `py-12` / `py-16`). The footer adds no top margin of its own. Heading to content: 48px. Intro line under a heading: 16px. The header and every section share one 60rem column (About and the video mosaic are narrower, for reading). Things you tap are at least 44px tall on phones. On phones the website cards are a swipe row.
 - Sections are separated by one 1px `line` rule inside the content width. No boxes around sections.
 - Radius: 16px for cards and the chat windows, 12px for inputs, fully round for buttons, chips and bubbles' send button. Bubbles use 16px with one 4px corner.
 - Depth: borders only. No shadows.

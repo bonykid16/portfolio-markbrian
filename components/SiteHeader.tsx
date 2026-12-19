@@ -4,9 +4,9 @@ import { useEffect, useRef, useState } from "react";
 import { SITE } from "@/content/site";
 
 const linkClass =
-  "block rounded-full px-3 py-2 text-sm text-muted hover:text-accent focus-visible:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent";
+  "flex min-h-11 items-center rounded-full px-3 py-2 text-sm text-muted md:min-h-0 hover:text-accent focus-visible:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent";
 const contactClass =
-  "block rounded-full bg-ink px-4 py-2 text-sm font-medium text-paper hover:bg-ink/85 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2";
+  "flex min-h-11 items-center rounded-full bg-ink px-4 py-2 text-sm md:min-h-0 font-medium text-paper hover:bg-ink/85 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2";
 
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
@@ -26,10 +26,10 @@ export function SiteHeader() {
 
   return (
     <header id="top" className="sticky top-0 z-40 border-b border-line bg-paper">
-      <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between px-5 py-4 md:px-8">
+      <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between px-5 py-3 md:px-8 md:py-4">
         <a
           href="#top"
-          className="whitespace-nowrap rounded-full text-[15px] font-bold tracking-[-0.02em] hover:text-accent focus-visible:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+          className="inline-flex min-h-11 items-center whitespace-nowrap rounded-full text-[15px] md:min-h-0 font-bold tracking-[-0.02em] hover:text-accent focus-visible:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
         >
           {SITE.name}
         </a>
@@ -39,7 +39,7 @@ export function SiteHeader() {
           aria-expanded={open}
           aria-controls="site-menu"
           onClick={() => setOpen((value) => !value)}
-          className="rounded-full border border-line px-4 py-2 text-sm font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent md:hidden"
+          className="min-h-11 rounded-full border border-line px-4 py-2 text-sm font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent md:hidden"
         >
           Menu
         </button>

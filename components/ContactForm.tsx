@@ -85,13 +85,13 @@ export function ContactForm({
     <section
       id="contact"
       aria-labelledby="contact-heading"
-      className="mx-auto grid max-w-5xl scroll-mt-24 gap-12 px-5 py-16 md:grid-cols-[1.1fr_1fr] md:items-center md:gap-14 md:px-8 md:py-24"
+      className="mx-auto grid max-w-5xl scroll-mt-24 grid-cols-1 gap-12 px-5 py-16 md:grid-cols-[1.1fr_1fr] md:items-center md:gap-14 md:px-8 md:py-24"
     >
       <div className="flex flex-col">
         <div className="rise">
           <h2
             id="contact-heading"
-            className="text-[clamp(2.25rem,5vw,3.75rem)] font-semibold leading-[1.05] tracking-[-0.04em]"
+            className="text-[clamp(min(2.25rem,11.5vw),5vw,3.75rem)] font-semibold leading-[1.05] tracking-[-0.04em]"
           >
             <span className="block text-ink">{SITE.contact.heading[0]}</span>
             <span className="block text-muted">{SITE.contact.heading[1]}</span>
@@ -110,7 +110,7 @@ export function ContactForm({
                       href={s.href}
                       target="_blank"
                       rel="noreferrer"
-                      className="grid size-9 place-items-center rounded-full border border-line bg-paper text-ink motion-safe:transition-colors hover:bg-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
+                      className="grid size-11 place-items-center rounded-full border border-line bg-paper text-ink motion-safe:transition-colors hover:bg-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
                     >
                       <SocialIcon platform={s.platform} />
                       <span className="sr-only">{SOCIAL_LABEL[s.platform]}</span>
@@ -198,7 +198,7 @@ export function ContactForm({
               <button
                 type="submit"
                 disabled={status === "sending"}
-                className="flex h-11 items-center justify-center rounded-full bg-ink px-6 font-medium text-paper motion-safe:transition-colors hover:bg-ink/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-40"
+                className="flex min-h-11 items-center justify-center rounded-full bg-ink px-6 font-medium text-paper motion-safe:transition-colors hover:bg-ink/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-40"
               >
                 {status === "sending" ? SITE.contact.sending : SITE.contact.submit}
               </button>
@@ -247,17 +247,17 @@ function CopyEmail({ email }: { email: string }) {
   return (
     <div>
       <p className="text-sm text-muted">Prefer to write directly?</p>
-      <div className="mt-1 flex flex-wrap items-center gap-2">
+      <div className="mt-1 flex flex-wrap items-center gap-1">
         <a
           href={`mailto:${email}`}
-          className="break-all text-xl font-semibold tracking-[-0.02em] hover:text-accent focus-visible:text-accent md:text-2xl"
+          className="inline-flex min-h-11 min-w-0 items-center text-[clamp(1rem,5vw,1.25rem)] font-semibold tracking-[-0.02em] [overflow-wrap:anywhere] hover:text-accent focus-visible:text-accent lg:text-2xl"
         >
           {email}
         </a>
         <button
           type="button"
           onClick={copy}
-          className="grid size-8 place-items-center rounded-md text-ink motion-safe:transition-colors hover:bg-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+          className="grid size-11 place-items-center rounded-md text-ink motion-safe:transition-colors hover:bg-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
         >
           <svg viewBox="0 0 16 16" className="size-[18px]" aria-hidden="true">
             <rect x="5.5" y="5.5" width="8" height="8" rx="1.6" fill="none" stroke="currentColor" strokeWidth="1.4" />

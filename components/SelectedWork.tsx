@@ -10,7 +10,7 @@ type Site = Project & { media: Extract<Project["media"], { type: "site" }> };
 const isSite = (p: Project): p is Site => p.track === "web" && p.media.type === "site";
 
 const linkClass =
-  "rounded-sm text-sm font-medium text-ink underline underline-offset-4 hover:text-accent focus-visible:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2";
+  "inline-flex min-h-11 items-center rounded-sm text-sm font-medium text-ink underline underline-offset-4 hover:text-accent focus-visible:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2";
 
 /** The website and video projects again, below the hero: plain framed cards, centered. */
 export function SelectedWork({ projects = PROJECTS }: { projects?: Project[] }) {
@@ -24,11 +24,11 @@ export function SelectedWork({ projects = PROJECTS }: { projects?: Project[] }) 
       aria-labelledby="work-heading"
       className="scroll-mt-24 px-5 py-16 md:px-8 md:py-24"
     >
-      <div className="mx-auto max-w-6xl">
+      <div className="mx-auto max-w-[60rem]">
         <div className="rise">
           <h2
             id="work-heading"
-            className="text-center text-[clamp(2.25rem,5vw,3.75rem)] font-semibold leading-[1.05] tracking-[-0.04em]"
+            className="text-center text-[clamp(min(2.25rem,11.5vw),5vw,3.75rem)] font-semibold leading-[1.05] tracking-[-0.04em]"
           >
             {SITE.work.heading}
           </h2>
@@ -45,9 +45,13 @@ export function SelectedWork({ projects = PROJECTS }: { projects?: Project[] }) 
             >
               {SITE.work.websitesHeading}
             </h3>
-            <ul aria-labelledby="websites-heading" className="mt-8 grid gap-8 md:grid-cols-2">
+            {/* A swipe row on phones, so four cards do not become four screens of scrolling. */}
+            <ul
+              aria-labelledby="websites-heading"
+              className="-mx-5 mt-8 flex snap-x snap-mandatory scroll-px-5 gap-4 overflow-x-auto overflow-y-hidden px-5 pb-1 md:mx-0 md:grid md:grid-cols-2 md:gap-8 md:overflow-visible md:px-0 md:pb-0"
+            >
               {sites.map((site, i) => (
-                <li key={site.id} className={i % 2 ? "rise rise-late min-w-0" : "rise min-w-0"}>
+                <li key={site.id} className={`${i % 2 ? "rise rise-late" : "rise"} w-[85%] min-w-0 shrink-0 snap-start md:w-auto`}>
                   <SiteCard site={site} />
                 </li>
               ))}
@@ -92,7 +96,7 @@ function SiteCard({ site }: { site: Site }) {
           src={desktopScreenshot ?? screenshot}
           alt={`${site.title}, home page`}
           fill
-          sizes="(max-width: 768px) 100vw, 34rem"
+          sizes="(max-width: 768px) 85vw, 29rem"
           className="object-cover object-top"
         />
       </div>

@@ -11,7 +11,7 @@ export function About() {
     >
       <h2
         id="about-heading"
-        className="rise text-center text-[clamp(2.25rem,5vw,3.75rem)] font-semibold leading-[1.05] tracking-[-0.04em]"
+        className="rise text-center text-[clamp(min(2.25rem,11.5vw),5vw,3.75rem)] font-semibold leading-[1.05] tracking-[-0.04em]"
       >
         {about.heading}
       </h2>

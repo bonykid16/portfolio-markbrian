@@ -16,6 +16,9 @@
   --color-online: #22c55e;
 }
 
+/* Short screens, such as a phone held sideways. */
+@custom-variant short (@media (max-height: 500px));
+
 html {
   scroll-behavior: smooth;
 }
@@ -71,8 +74,15 @@ html {
 .tools-copy {
   display: flex;
   align-items: center;
-  gap: 5rem;
-  padding-right: 5rem;
+  gap: 2.5rem;
+  padding-right: 2.5rem;
+}
+@media (min-width: 768px) {
+  .tools-list,
+  .tools-copy {
+    gap: 5rem;
+    padding-right: 5rem;
+  }
 }
 .tools-copy {
   display: none;

@@ -154,7 +154,7 @@ export function AskMe() {
                 type="button"
                 disabled={typing}
                 onClick={() => ask(q)}
-                className="rounded-full border border-line bg-white px-4 py-2 text-[13.5px] font-medium motion-safe:transition-colors hover:bg-surface disabled:cursor-default disabled:opacity-40"
+                className="min-h-11 rounded-full border border-line bg-white px-4 py-2 text-[13.5px] font-medium motion-safe:transition-colors hover:bg-surface disabled:cursor-default disabled:opacity-40"
               >
                 {q.question}
               </button>
@@ -170,12 +170,12 @@ export function AskMe() {
             placeholder="Type your question"
             autoComplete="off"
             maxLength={200}
-            className="min-w-0 flex-1 rounded-xl border border-line bg-white px-4 py-2 text-base caret-accent placeholder:text-muted/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+            className="min-h-11 min-w-0 flex-1 rounded-xl border border-line bg-white px-3 py-2 text-base caret-accent placeholder:text-sm placeholder:text-muted/70 sm:px-4 sm:placeholder:text-base focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
           />
           <button
             type="submit"
             disabled={typing}
-            className="rounded-full bg-ink px-5 py-2 text-[14px] font-medium text-paper motion-safe:transition-colors hover:bg-ink/85 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 disabled:cursor-default disabled:opacity-40"
+            className="min-h-11 rounded-full bg-ink px-4 py-2 text-[14px] sm:px-5 font-medium text-paper motion-safe:transition-colors hover:bg-ink/85 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 disabled:cursor-default disabled:opacity-40"
           >
             Send
           </button>
