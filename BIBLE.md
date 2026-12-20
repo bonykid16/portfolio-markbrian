@@ -48,6 +48,7 @@ Rules:
 - No gradients, no tinted shadows, no coloured backgrounds, no dark mode in v2.
 - **One deliberate exception to black and white:** in the hero, footage plays inside the letters of all five rotating words (Websites: https://www.pexels.com/video/colorful-code-on-dark-background-34268861/ , Posts: https://www.pexels.com/video/close-up-on-man-scrolling-pictures-on-phone-10374917/ ). "for small businesses." stays solid ink. The clips are under the Pexels licence: [Videos](https://www.pexels.com/video/advanced-video-editing-timeline-close-up-34386509/), [Reels](https://www.pexels.com/video/stunning-aerial-timelapse-of-city-lights-at-night-33637800/), [Ads](https://www.pexels.com/video/mixture-of-liquid-ink-in-a-water-10223669/). With reduced motion, in print and with forced colours the words are static, plain ink.
 - Tool logos are shown in greyscale (`filter: grayscale(1)`), lightly faded, and go to full strength on hover. Work thumbnails keep their real colours.
+- **The cats (second deliberate exception):** small black cats with amber eyes (`#f5b32f`) and pink noses, drawn in code (`components/Cat.tsx`). Their colours belong to the drawings only, never to text, buttons or backgrounds.
 - Accent is never used for large areas or for buttons.
 - `online` is for those status dots only. The accent rule above is unchanged, and no other green appears anywhere.
 
@@ -124,6 +125,7 @@ Testimonials and a "Clients" strip are **not** in v2 until Mark has real ones.
 - Moving things: the soft rise, the hero's rotating word, the status dot's ping, the footage inside the rotating hero words, the Tools strip, the typing dots, popping bubbles in the chats, the tab content swapping with its looping sketches, and the video preview while you hover a mosaic tile. Everything else is still.
 - The rotating word is the page's one orchestrated moment on load. Five words (Websites, Videos, Reels, Posts, Ads) share one grid cell inside a masked line and take turns, 2.2s apart (11s loop). Odd words rise in from below and leave upward; even words drop in from above and leave downward, so the line never moves the same way twice in a row. Pure CSS, no JS and no timers. It pauses while the pointer is over it. The h1 keeps one full sentence for screen readers and the visual copy is `aria-hidden`.
 - With reduced motion the animation is off and only the first word, "Websites", shows.
+- The cats: one rests on top of a card in each section, never the same pose twice: asleep on "Send a message"; peeking over the first website card (only one cat under Selected work); lying on the services panel; sitting on the process chat; stretching on the About chat; back turned on the contact form. They stay put: no jumping, nothing tied to scrolling. They breathe, blink, look about and flick their tails. They are decoration: `aria-hidden`, never catch a click, not printed. With reduced motion they are still.
 - The hero's green status dot has a soft ping ring (a flat circle scaling out and fading, 1.8s loop). The ring only runs under `no-preference`; with reduced motion it is a plain solid green dot. The chat-header dots are solid and still.
 - Every animation is behind `prefers-reduced-motion: no-preference`.
 - Transitions are 150 to 200ms on colour and opacity only.
@@ -132,7 +134,7 @@ Testimonials and a "Clients" strip are **not** in v2 until Mark has real ones.
 
 - The work is the only colour on the page. Use real screenshots, videos and posters. Samples stay clearly marked until replaced.
 - Icons: simple 1.5px line icons in `ink`. No emoji. Social icons are greyscale line versions.
-- No stock photos, no illustrations, no background patterns.
+- No stock photos, no illustrations (the cats in section 9 are the one exception), no background patterns.
 
 ## 11. Quality floor
 
@@ -165,4 +167,4 @@ Removed: the timeline hero and its device frame, the four track colours, the spo
 
 ## 15. Never
 
-Gradient washes, coloured section backgrounds, shadows under every card, emoji icons, arrows in buttons, a single coloured word in a heading, labels above every heading, a fade-in on a whole section or any scroll effect besides the soft rise (section 9), three identical feature cards, left-aligned wide paragraphs.
+Gradient washes, coloured section backgrounds, shadows under every card, emoji icons, arrows in buttons, a single coloured word in a heading, labels above every heading, a fade-in on a whole section or any scroll effect besides the soft rise, three identical feature cards, left-aligned wide paragraphs.

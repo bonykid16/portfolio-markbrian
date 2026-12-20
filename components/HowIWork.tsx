@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { SITE } from "@/content/site";
+import { Cat } from "@/components/Cat";
 import { StatusDot } from "@/components/StatusDot";
 import type { ProcessStep } from "@/content/types";
 
@@ -110,7 +111,8 @@ export function HowIWork() {
         </button>
       </div>
 
-      <div className="rise mx-auto mt-12 max-w-2xl text-left">
+      <div className="rise relative mx-auto mt-12 max-w-2xl text-left">
+        <Cat pose="sit" className="left-[82%]" />
         <div ref={chat} className="flex h-[30rem] scroll-mb-4 scroll-mt-24 flex-col overflow-hidden rounded-2xl border border-line bg-surface">
           <div
             role="group"

@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState, type KeyboardEvent } from "react";
+import { Cat } from "@/components/Cat";
 import { SITE } from "@/content/site";
 
 /** Pick a service in the row; one panel below shows it with a small grey sketch. */
@@ -46,17 +47,20 @@ export function Services() {
         ))}
       </div>
 
-      <div role="tabpanel" id="service-panel" aria-labelledby={`service-tab-${current.track}`} className="rise mt-8 overflow-hidden rounded-2xl border border-line bg-surface p-6 md:p-10">
-        <div key={current.track} className="service-in">
-          <h3 className="text-2xl font-semibold">{current.title}</h3>
-          <p className="mx-auto mt-3 max-w-[60ch] leading-relaxed text-muted">{current.body}</p>
-        </div>
-        <div data-sketch aria-hidden="true" className="relative mx-auto mt-8 h-56 max-w-md overflow-hidden md:h-72">
-          {items.map((item, i) => (
-            <div key={item.track} className="sk-scene" data-on={i === active || undefined}>
-              <Sketch track={item.track} />
-            </div>
-          ))}
+      <div className="rise relative mt-8">
+        <Cat pose="lie" className="left-[80%]" />
+        <div role="tabpanel" id="service-panel" aria-labelledby={`service-tab-${current.track}`} className="overflow-hidden rounded-2xl border border-line bg-surface p-6 md:p-10">
+          <div key={current.track} className="service-in">
+            <h3 className="text-2xl font-semibold">{current.title}</h3>
+            <p className="mx-auto mt-3 max-w-[60ch] leading-relaxed text-muted">{current.body}</p>
+          </div>
+          <div data-sketch aria-hidden="true" className="relative mx-auto mt-8 h-56 max-w-md overflow-hidden md:h-72">
+            {items.map((item, i) => (
+              <div key={item.track} className="sk-scene" data-on={i === active || undefined}>
+                <Sketch track={item.track} />
+              </div>
+            ))}
+          </div>
         </div>
       </div>
     </section>

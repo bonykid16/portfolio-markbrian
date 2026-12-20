@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
+import { Cat } from "@/components/Cat";
 import { SocialIcon, SOCIAL_LABEL } from "@/components/SocialIcon";
 import { SITE } from "@/content/site";
 import type { SocialPlatform } from "@/content/types";
@@ -123,7 +124,8 @@ export function ContactForm({
         )}
       </div>
 
-      <div className="rise">
+      <div className="rise relative">
+        <Cat pose="back" className="left-[84%]" />
         <div className="rounded-2xl border border-line bg-surface p-6 md:p-8">
           <h3 className="text-2xl font-semibold tracking-[-0.02em] md:text-[1.75rem]">
             {SITE.contact.formHeading}
