@@ -220,7 +220,7 @@ describe("the cat", () => {
   const { outside, inside } = splitMotion(bare);
 
   it("moves only when motion is allowed, so reduced motion gets a still, sleeping cat", () => {
-    for (const name of ["cat-breath", "cat-z", "cat-blink", "cat-tail", "cat-look"]) {
+    for (const name of ["cat-breath", "cat-z", "cat-blink", "cat-tail", "cat-look", "cat-wave"]) {
       expect(inside, name).toContain(`@keyframes ${name}`);
       expect(outside, name).not.toContain(name);
     }

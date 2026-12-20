@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-export type Pose = "sleep" | "peek" | "lie" | "sit" | "stretch" | "back";
+export type Pose = "sleep" | "peek" | "lie" | "sit" | "stretch" | "wave";
 
 /** Size of the drawing on the page: one drawing unit is this many pixels. */
 const SIZE = 0.55;
@@ -179,21 +179,32 @@ const POSES: Record<Pose, { box: [number, number, number, number]; art: ReactNod
     ),
   },
 
-  // Turned away from us, tail hanging over the edge.
-  back: {
-    box: [-56, -96, 56, 44],
+  // Sitting up facing us, one paw raised to say hello.
+  wave: {
+    box: [-60, -100, 64, 46],
     art: (
       <>
-        <path className="cat-breath" d="M-24 0 C-36 -20 -22 -50 0 -50 C22 -50 36 -20 24 0 Z" fill={INK} />
-        <path d="M0 -42 C-2 -30 2 -18 0 -8" {...line} stroke={SHADE} strokeWidth="3.5" />
+        <Tail d="M14 -6 C34 -4 28 16 32 28 C36 40 48 36 45 28" />
+        <path d="M-19 0 C-27 -20 -12 -42 0 -42 C12 -42 27 -20 19 0 Z" fill={INK} />
+        <ellipse cy="-15" rx="8" ry="11" fill={SHADE} />
+        <circle cx="-11" cy="-3" r="7" fill={INK} />
         <g transform="translate(0 -56)">
-          <Whiskers x={20} y={6} />
-          <Ears w={25} top={-36} />
-          {/* The backs of the ears are plain. */}
-          <path d="M-22 -14 L-25 -28 L-11 -20 Z M22 -14 L25 -28 L11 -20 Z" fill={INK} />
-          <ellipse rx="28" ry="22" fill={INK} />
+          <Ears w={26} top={-40} />
+          <ellipse rx="30" ry="25" fill={INK} />
+          <Eyes x={13} y={-2} r={11.5} />
+          <ellipse cy="12" rx="3" ry="2" fill={PINK} />
+          <Whiskers x={19} y={12} />
         </g>
-        <Tail d="M2 -6 C4 10 -8 24 4 34 C16 40 24 30 18 24" width={9} />
+        {/* The arm turns about the shoulder, which is where this group's 0,0 is. */}
+        <g transform="translate(13 -22)">
+          <g className="cat-wave">
+            <path d="M0 0 Q22 0 28 -20" {...line} stroke="#ffffff" strokeOpacity="0.6" strokeWidth="13" />
+            <path d="M0 0 Q22 0 28 -20" {...line} stroke={INK} strokeWidth="11" />
+            <circle cx="29" cy="-24" r="9.5" fill={INK} stroke="#ffffff" strokeOpacity="0.6" />
+            <ellipse cx="29" cy="-22" rx="3.6" ry="3" fill={PINK} />
+            <path d="M23.5 -27 h0.1 M29 -29.5 h0.1 M34.5 -27 h0.1" {...line} stroke={PINK} strokeWidth="3.2" />
+          </g>
+        </g>
       </>
     ),
   },

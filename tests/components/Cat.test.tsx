@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import Home from "@/app/page";
 import { Cat, type Pose } from "@/components/Cat";
 
-const POSES: Pose[] = ["sleep", "peek", "lie", "sit", "stretch", "back"];
+const POSES: Pose[] = ["sleep", "peek", "lie", "sit", "stretch", "wave"];
 
 describe("Cat", () => {
   it("is decoration that never gets in the way", () => {
@@ -52,8 +52,8 @@ describe("the cats on the home page", () => {
     expect(lie.parentElement!.querySelector('[role="tabpanel"]')).not.toBeNull();
     expect(cat(container, "sit")!.closest("#process")).not.toBeNull();
     expect(cat(container, "stretch")!.closest("#about")).not.toBeNull();
-    expect(cat(container, "back")!.parentElement!.querySelector("form")).not.toBeNull();
-    for (const pose of ["lie", "sit", "stretch", "back"] as const) {
+    expect(cat(container, "wave")!.parentElement!.querySelector("form")).not.toBeNull();
+    for (const pose of ["lie", "sit", "stretch", "wave"] as const) {
       expect(cat(container, pose)!.parentElement, pose).toHaveClass("relative");
     }
   });

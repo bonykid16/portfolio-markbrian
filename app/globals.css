@@ -461,6 +461,9 @@ main > section + section::before {
   .cat-look {
     animation: cat-look 5.6s ease-in-out infinite;
   }
+  .cat-wave {
+    animation: cat-wave 3.6s ease-in-out infinite;
+  }
   @keyframes cat-breath { 50% { transform: scaleY(1.07); } }
   @keyframes cat-z {
     0% { opacity: 0; transform: translate(-6px, 6px); }
@@ -478,6 +481,12 @@ main > section + section::before {
   @keyframes cat-look {
     0%, 20%, 100% { transform: translateX(-4px); }
     45%, 70% { transform: translateX(4px); }
+  }
+  /* Two waves, then a rest. */
+  @keyframes cat-wave {
+    0%, 40%, 100% { transform: none; }
+    50%, 70% { transform: rotate(-16deg); }
+    60%, 80% { transform: rotate(14deg); }
   }
 }
 
