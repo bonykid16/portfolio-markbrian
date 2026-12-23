@@ -4,33 +4,11 @@
  * git history and README; keep them that way.
  */
 
-export type CaseImage = {
-  src: string;
-  alt: string;
-  width: number;
-  height: number;
-  caption?: string;
-};
-
-export type CaseChapter = {
-  id: string;
-  title: string;
-  /** When this stage happened, shown under the heading. */
-  when?: string;
-  paragraphs: string[];
-  /** Short points under the text. */
-  points?: string[];
-  /** One wide picture, or two shown side by side (before and after, or a pair). */
-  images?: CaseImage[];
-  /** Phone screenshots, shown in a row. */
-  phones?: CaseImage[];
-  /** Marks a chapter that is not finished yet. */
-  pending?: boolean;
-};
+import type { CaseStudyContent } from "./types";
 
 const dir = "/work/case/discover-malolos";
 
-export const CASE = {
+export const CASE: CaseStudyContent = {
   title: "Discover Malolos",
   summary:
     "An independent city guide for Malolos, Bulacan, the town where the First Philippine Republic was inaugurated in 1899. This is how it went from a written brief to a working site, step by step, with screenshots from each stage.",
@@ -46,7 +24,7 @@ export const CASE = {
     alt: "Discover Malolos home page: Barasoain Church under a blue sky with the line \"Come to Malolos for its history.\"",
     width: 1440,
     height: 900,
-  } satisfies CaseImage,
+  },
   chapters: [
     {
       id: "brief",
@@ -273,5 +251,5 @@ export const CASE = {
         "The next phases add the Supabase database, sign-in with editor and admin roles, an admin area where every button does real work, and site-wide search.",
       ],
     },
-  ] satisfies CaseChapter[],
+  ],
 };

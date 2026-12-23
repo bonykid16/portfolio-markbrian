@@ -48,6 +48,22 @@ export const PROJECTS: Project[] = [
     },
   },
   {
+    id: "faith-store",
+    title: "Faith store",
+    track: "web",
+    year: "2026",
+    description:
+      "An online kitchenware store with its own admin: guest checkout, GCash payments checked by staff, stock, orders and reports. Designed in Figma, with its database planned first, then built and tested. A test project, so it was not hosted. Built with Next.js, TypeScript, Tailwind CSS and Supabase.",
+    caseStudy: "/work/faith-store",
+    media: {
+      type: "site",
+      screenshot: "/work/web/faith-store-phone.jpg",
+      desktopScreenshot: "/work/web/faith-store-desktop.jpg",
+      url: "#",
+    },
+    testProject: true,
+  },
+  {
     id: "sample-website",
     title: "Sample website",
     track: "web",
@@ -113,14 +129,6 @@ export const PROJECTS: Project[] = [
     track: "web",
     description: "A page where clients pick a service and book a time slot.",
     media: { type: "site", screenshot: "/work/samples/web-3.svg", url: "#" },
-    sample: true,
-  },
-  {
-    id: "sample-shop",
-    title: "Sample shop page",
-    track: "web",
-    description: "A small online shop with products, prices and a Messenger order button.",
-    media: { type: "site", screenshot: "/work/samples/web-4.svg", url: "#" },
     sample: true,
   },
 ];

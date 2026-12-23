@@ -134,11 +134,13 @@ Testimonials and a "Clients" strip are **not** in v2 until Mark has real ones.
 
 - The work is the only colour on the page. Use real screenshots, videos and posters. Samples stay clearly marked until replaced.
 - Icons: simple 1.5px line icons in `ink`. No emoji. Social icons are greyscale line versions.
+- Case study pages (`/work/...`, `components/CaseStudy.tsx`) all share one layout: title, facts, cover, steps, then one chapter per step. Diagrams are black lines on white in Poppins. One that is too detailed to shrink keeps its size on phones and scrolls sideways inside its own frame; the page itself never does.
+- A finished website that was never put online has a "Test project" tag on its card and "Not hosted" in the browser bar.
 - No stock photos, no illustrations (the cats in section 9 are the one exception), no background patterns.
 
 ## 11. Quality floor
 
-- Works from 360px to 1440px with no sideways scroll.
+- Works from 360px to 1440px with no sideways scroll of the page.
 - Text contrast at least 4.5:1. Visible keyboard focus everywhere. All controls reachable by keyboard.
 - Chat logs use `role="log"`; tabs use `role="tablist"`; the dialog player returns focus to its trigger.
 - All animation respects reduced motion.

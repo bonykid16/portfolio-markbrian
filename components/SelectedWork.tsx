@@ -70,7 +70,7 @@ export function SelectedWork({ projects = PROJECTS }: { projects?: Project[] }) 
 function SiteCard({ site }: { site: Site }) {
   const { url, screenshot, desktopScreenshot } = site.media;
   const live = url !== "#";
-  const address = live ? url.replace(/^https?:\/\//, "").replace(/\/$/, "") : "your-business.com";
+  const address = live ? url.replace(/^https?:\/\//, "").replace(/\/$/, "") : site.testProject ? "Not hosted" : "your-business.com";
 
   return (
     <article className="flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-surface text-center">
@@ -106,9 +106,9 @@ function SiteCard({ site }: { site: Site }) {
       <div className="flex flex-1 flex-col items-center p-6">
         <div className="flex items-center justify-center gap-2 text-sm text-muted">
           <span className="font-medium">Website</span>
-          {site.sample && (
+          {(site.sample || site.testProject) && (
             <span className="rounded-full border border-line bg-paper px-2.5 py-0.5 text-xs font-medium text-ink">
-              Sample
+              {site.sample ? "Sample" : "Test project"}
             </span>
           )}
           {site.year && <span>{site.year}</span>}

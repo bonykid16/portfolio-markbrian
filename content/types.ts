@@ -29,6 +29,8 @@ export type Project = {
   media: ProjectMedia;
   /** Placeholder work. Shown with a "Sample" tag. */
   sample?: boolean;
+  /** A real website that was built as a test and never put online. The card says so. */
+  testProject?: boolean;
   /** Video edits and animated shorts only: the shape of the video. Portrait when left out. */
   orientation?: Orientation;
 };
@@ -62,4 +64,41 @@ export type AskQuestion = {
   card: { label: string; items: string[] };
   /** Words a visitor might type for this question. A keyword matches the start of a word. */
   keywords: string[];
+};
+
+export type CaseImage = {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+  caption?: string;
+  /** Too detailed to shrink, such as a diagram: on small screens it keeps its size and scrolls inside its frame. */
+  wide?: boolean;
+};
+
+export type CaseChapter = {
+  id: string;
+  title: string;
+  /** When this stage happened, shown under the heading. */
+  when?: string;
+  paragraphs: string[];
+  /** Short points under the text. */
+  points?: string[];
+  /** One wide picture, or two shown side by side (before and after, or a pair). */
+  images?: CaseImage[];
+  /** Phone screenshots, shown in a row. */
+  phones?: CaseImage[];
+  /** Marks a chapter that is not finished yet. */
+  pending?: boolean;
+};
+
+/** Everything on one case study page (components/CaseStudy.tsx). */
+export type CaseStudyContent = {
+  title: string;
+  summary: string;
+  facts: { label: string; value: string }[];
+  /** The public code. Left out when the code is private. */
+  code?: string;
+  cover: CaseImage;
+  chapters: CaseChapter[];
 };

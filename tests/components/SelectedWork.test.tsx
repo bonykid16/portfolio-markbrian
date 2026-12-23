@@ -171,3 +171,15 @@ test("clicking a video opens it in a player that closes again", async () => {
   expect(screen.queryByRole("dialog")).toBeNull();
   expect(screen.getByRole("button", { name: "Play Reel A" })).toHaveFocus();
 });
+
+test("a test project says so, and that it is not hosted", () => {
+  const testSite: Project = { ...sampleSite, id: "test-site", title: "Test store", sample: undefined, testProject: true, caseStudy: "/work/test" };
+  render(<SelectedWork projects={[testSite]} />);
+  const card = within(websites()).getByRole("listitem");
+  expect(within(card).getByText("Test project")).toBeInTheDocument();
+  expect(within(card).getByText("Not hosted")).toBeInTheDocument();
+  expect(within(card).queryByText("your-business.com")).toBeNull();
+  expect(within(card).queryByText("Sample")).toBeNull();
+  expect(within(card).getByRole("link", { name: /View case study/ })).toHaveAttribute("href", "/work/test");
+  expect(within(card).queryByRole("link", { name: /Live website/ })).toBeNull();
+});

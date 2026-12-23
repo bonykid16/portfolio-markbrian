@@ -102,6 +102,7 @@ Ang poster ay kapareho ng hugis ng video: mga 1600x900 kung pahiga, 900x1600 kun
   description: "Site na may schedule at mapa.",
   year: "2026", // opsyonal: lalabas sa card
   caseStudy: "https://halimbawa.com/kwento", // opsyonal: dagdag na link na "View case study"
+  testProject: true, // opsyonal: para sa site na tapos na pero hindi inilagay online ("Test project", "Not hosted"). Gawing "#" ang url.
   media: {
     type: "site",
     screenshot: "/work/web/clinic-phone.jpg", // screenshot ng site sa phone (patayo); ginagamit kung walang desktopScreenshot
@@ -112,6 +113,10 @@ Ang poster ay kapareho ng hugis ng video: mga 1600x900 kung pahiga, 900x1600 kun
 ```
 
 Mahalaga: sa `src`, `poster`, `srcs`, `screenshot` at `desktopScreenshot`, **huwag isama ang `public`** sa simula. Ang file na `public\work\web\clinic-phone.jpg` ay isusulat bilang `/work/web/clinic-phone.jpg`.
+
+### Case study (ang kuwento ng isang website)
+
+Ang mga salita at larawan ng case study ay nasa `content\case-faith-store.ts` at `content\case-discover-malolos.ts`. Iisa ang itsura ng lahat, galing sa `components\CaseStudy.tsx`. Para sa bago: kopyahin ang isang `case-....ts` at ang maliit na `page.tsx` sa `app\work\faith-store\`, palitan ang laman, ilagay ang mga larawan sa `public\work\case\pangalan-ng-site\`, at ilagay ang `caseStudy: "/work/pangalan-ng-site"` sa project.
 
 ### Mga tools
 
