@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { SandReveal } from "@/components/SandReveal";
 import { VideoEdits } from "@/components/VideoEdits";
 import { isVideoWork } from "@/lib/videoWork";
 import { PROJECTS } from "@/content/projects";
@@ -24,6 +25,7 @@ export function SelectedWork({ projects = PROJECTS }: { projects?: Project[] }) 
       aria-labelledby="work-heading"
       className="scroll-mt-24 px-5 py-16 md:px-8 md:py-24"
     >
+      <SandReveal />
       <div className="mx-auto max-w-[60rem]">
         <div className="rise">
           <h2

@@ -7,6 +7,24 @@ How to add a version: commit the work, write a section here (date, what changed,
 to know), then tag it, for example `git tag -a v2.2 -m "v2.2: short summary"` and `git push origin v2.2`.
 Only `git push origin v2` publishes the live site.
 
+## v2.2 (not tagged yet)
+
+Work in progress after `v2.1`. Tag it when it is committed.
+
+### Added
+- **Sand scroll in "Selected work"**: on a desktop with a mouse, each block (heading and intro, website cards,
+  video tiles) dissolves into drifting black grains below a line near the bottom of the screen and condenses back
+  as you scroll up past it. One fixed canvas, only `opacity` moves on the page blocks, links stay clickable.
+  (`components/SandReveal.tsx`, `lib/sandScroll.ts`, `lib/sandAvailable.ts`.) It replaces the soft rise in that
+  section only. Inspired by the "Particle Scroll" demo on canvasui.dev, written from scratch because that demo
+  needs an experimental browser feature (HTML-in-Canvas) that most visitors do not have.
+- Tests for the effect and a `BIBLE.md` entry (fourth exception).
+
+### Good to know
+- Not shown on phones, tablets or touch screens, with reduced motion, with saved data or in forced colours;
+  those visitors keep the soft rise.
+- The grains gather over each block's box. They are not the page's own pixels.
+
 ## v2.1 (2026-12-25)
 
 Tag `v2.1`, commit `a20bbae`.
