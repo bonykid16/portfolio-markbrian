@@ -18,7 +18,7 @@ type Node = { x: number; y: number; vy: number; char: string };
 type Beam = { x: number; y: number; length: number; speed: number; opacity: number };
 
 export type ParticleDriftOptions = {
-  /** Scales the number of letters (90) and streaks (25). */
+  /** Scales the number of letters (90) and streaks (4). */
   density?: number;
   /** Scales how fast both move. */
   speed?: number;
@@ -73,7 +73,7 @@ export function startParticleDrift(
       char: CHARS[Math.floor(Math.random() * CHARS.length)],
     }));
 
-    beams = Array.from({ length: count(25, 4) }).map(() => ({
+    beams = Array.from({ length: count(4, 2) }).map(() => ({
       x: Math.random() * width,
       y: Math.random() * height,
       length: Math.random() * 100 + 50,

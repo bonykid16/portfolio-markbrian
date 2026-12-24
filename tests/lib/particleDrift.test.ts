@@ -58,21 +58,21 @@ afterEach(() => {
   vi.restoreAllMocks();
 });
 
-test("draws 90 letters and 25 streaks every frame", () => {
+test("draws 90 letters and 4 streaks every frame", () => {
   const ctx = makeCtx();
   const drift = startParticleDrift(makeCanvas(ctx))!;
   step();
   expect(ctx.fillText).toHaveBeenCalledTimes(90);
-  expect(ctx.createLinearGradient).toHaveBeenCalledTimes(25);
+  expect(ctx.createLinearGradient).toHaveBeenCalledTimes(4);
   drift.stop();
 });
 
 test("density scales how many letters and streaks there are", () => {
   const ctx = makeCtx();
-  const drift = startParticleDrift(makeCanvas(ctx), { density: 0.5 })!;
+  const drift = startParticleDrift(makeCanvas(ctx), { density: 2 })!;
   step();
-  expect(ctx.fillText).toHaveBeenCalledTimes(45);
-  expect(ctx.createLinearGradient).toHaveBeenCalledTimes(13);
+  expect(ctx.fillText).toHaveBeenCalledTimes(180);
+  expect(ctx.createLinearGradient).toHaveBeenCalledTimes(8);
   drift.stop();
 });
 
