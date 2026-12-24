@@ -1,10 +1,12 @@
 import { SITE } from "@/content/site";
+import { FillLink } from "@/components/FillLink";
+import { SlideLabel } from "@/components/SlideLabel";
 import { StatusDot } from "@/components/StatusDot";
 
 const primaryClass =
-  "rounded-full bg-ink px-6 py-3 text-[15px] font-medium text-paper hover:bg-ink/85 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2";
+  "btn-slide rounded-full bg-ink px-6 py-3 text-[15px] font-medium text-paper focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2";
 const secondaryClass =
-  "rounded-full border border-line px-6 py-3 text-[15px] font-medium text-ink hover:border-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2";
+  "rounded-full border border-line px-6 py-3 text-[15px] font-medium text-ink motion-safe:transition-colors hover:border-ink hover:text-paper focus-visible:text-paper focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2";
 
 /** A word with muted footage showing through its letters (the blend is in globals.css). */
 function FilledWord({ word, clip }: { word: string; clip: { src: string; poster: string } }) {
@@ -57,11 +59,11 @@ export function Hero() {
         <p className="mt-6 max-w-[60ch] text-[17px] leading-[1.65] text-muted short:mt-3">{sub}</p>
         <div className="mt-10 flex flex-wrap items-center justify-center gap-3 short:mt-4">
           <a href="#selected-work" className={primaryClass}>
-            {primaryCta}
+            <SlideLabel>{primaryCta}</SlideLabel>
           </a>
-          <a href="#contact" className={secondaryClass}>
+          <FillLink href="#contact" className={secondaryClass}>
             {secondaryCta}
-          </a>
+          </FillLink>
         </div>
         <p className="mt-10 flex items-center gap-2 text-sm text-muted short:mt-4">
           <StatusDot ping />

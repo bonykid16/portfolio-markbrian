@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "./scanner.css";
+@import "./buttons.css";
 
 @theme inline {
   --font-sans: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;

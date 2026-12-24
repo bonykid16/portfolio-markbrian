@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { FillLink } from "@/components/FillLink";
 import { RiseOnScroll } from "@/components/RiseOnScroll";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SITE } from "@/content/site";
@@ -127,14 +128,14 @@ export function CaseStudy({ study }: { study: CaseStudyContent }) {
 
         {study.code && (
           <div className="mt-8 flex justify-center">
-            <a
+            <FillLink
               href={study.code}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex min-h-11 items-center rounded-full border border-ink px-6 text-sm font-medium hover:bg-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
+              className="inline-flex min-h-11 items-center rounded-full border border-ink px-6 text-sm font-medium motion-safe:transition-colors hover:text-paper focus-visible:text-paper focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
             >
               View the code on GitHub
-            </a>
+            </FillLink>
           </div>
         )}
 

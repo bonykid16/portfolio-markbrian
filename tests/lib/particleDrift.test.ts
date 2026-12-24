@@ -6,7 +6,6 @@ type Ctx = ReturnType<typeof makeCtx>;
 /** A 2D context that records what is drawn and which fill colour each letter was drawn with. */
 function makeCtx() {
   const fills: string[] = [];
-  const stops: unknown[][] = [];
   const ctx = {
     fillStyle: "",
     strokeStyle: "",
@@ -23,9 +22,9 @@ function makeCtx() {
     fillText: vi.fn(() => {
       fills.push(ctx.fillStyle);
     }),
-    createLinearGradient: vi.fn(() => ({ addColorStop: (...args: unknown[]) => stops.push(args) })),
+    createLinearGradient: vi.fn(),
   };
-  return Object.assign(ctx, { fills, stops });
+  return Object.assign(ctx, { fills });
 }
 
 function makeCanvas(ctx: Ctx | null, width = 800, height = 600) {
@@ -58,21 +57,21 @@ afterEach(() => {
   vi.restoreAllMocks();
 });
 
-test("draws 90 letters and 4 streaks every frame", () => {
+test("draws 90 letters and no rising streaks every frame", () => {
   const ctx = makeCtx();
   const drift = startParticleDrift(makeCanvas(ctx))!;
   step();
   expect(ctx.fillText).toHaveBeenCalledTimes(90);
-  expect(ctx.createLinearGradient).toHaveBeenCalledTimes(4);
+  expect(ctx.createLinearGradient).toHaveBeenCalledTimes(0);
   drift.stop();
 });
 
-test("density scales how many letters and streaks there are", () => {
+test("density scales how many letters there are", () => {
   const ctx = makeCtx();
   const drift = startParticleDrift(makeCanvas(ctx), { density: 2 })!;
   step();
   expect(ctx.fillText).toHaveBeenCalledTimes(180);
-  expect(ctx.createLinearGradient).toHaveBeenCalledTimes(8);
+  expect(ctx.createLinearGradient).toHaveBeenCalledTimes(0);
   drift.stop();
 });
 
@@ -89,13 +88,11 @@ test("the letters drift downward from one frame to the next", () => {
   drift.stop();
 });
 
-test("letters are soft ink on white; streaks and mouse links use the accent blue", () => {
+test("letters are soft ink on white", () => {
   const ctx = makeCtx();
   const drift = startParticleDrift(makeCanvas(ctx))!;
   step();
   expect(new Set(ctx.fills)).toEqual(new Set(["rgba(36, 48, 68, 0.55)"]));
-  expect(ctx.stops.filter(([at]) => at === 0).every(([, color]) => String(color).startsWith("rgba(37, 99, 235,"))).toBe(true);
-  expect(ctx.stops.filter(([at]) => at === 1).every(([, color]) => color === "transparent")).toBe(true);
   drift.stop();
 });
 

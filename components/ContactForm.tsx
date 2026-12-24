@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
+import { SlideLabel } from "@/components/SlideLabel";
 import { SocialIcon, SOCIAL_LABEL } from "@/components/SocialIcon";
 import { SITE } from "@/content/site";
 import type { SocialPlatform } from "@/content/types";
@@ -198,9 +199,9 @@ export function ContactForm({
               <button
                 type="submit"
                 disabled={status === "sending"}
-                className="flex min-h-11 items-center justify-center rounded-full bg-ink px-6 font-medium text-paper motion-safe:transition-colors hover:bg-ink/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-40"
+                className="btn-slide flex min-h-11 items-center justify-center rounded-full bg-ink px-6 font-medium text-paper focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-40"
               >
-                {status === "sending" ? SITE.contact.sending : SITE.contact.submit}
+                <SlideLabel>{status === "sending" ? SITE.contact.sending : SITE.contact.submit}</SlideLabel>
               </button>
               <p aria-live="polite" className="text-sm">
                 {status === "sent" && SITE.contact.success}

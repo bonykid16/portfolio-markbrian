@@ -1,12 +1,13 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { SlideLabel } from "@/components/SlideLabel";
 import { SITE } from "@/content/site";
 
 const linkClass =
   "flex min-h-11 items-center rounded-full px-3 py-2 text-sm text-muted md:min-h-0 hover:text-accent focus-visible:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent";
 const contactClass =
-  "flex min-h-11 items-center rounded-full bg-ink px-4 py-2 text-sm md:min-h-0 font-medium text-paper hover:bg-ink/85 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2";
+  "btn-slide flex min-h-11 items-center rounded-full bg-ink px-4 py-2 text-sm md:min-h-0 font-medium text-paper focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2";
 
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
@@ -56,7 +57,7 @@ export function SiteHeader() {
                   onClick={() => setOpen(false)}
                   className={item.label === "Contact" ? contactClass : linkClass}
                 >
-                  {item.label}
+                  {item.label === "Contact" ? <SlideLabel>{item.label}</SlideLabel> : item.label}
                 </a>
               </li>
             ))}

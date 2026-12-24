@@ -175,9 +175,9 @@ export function AskMe() {
           <button
             type="submit"
             disabled={typing}
-            className="min-h-11 rounded-full bg-ink px-4 py-2 text-[14px] sm:px-5 font-medium text-paper motion-safe:transition-colors hover:bg-ink/85 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 disabled:cursor-default disabled:opacity-40"
+            className="btn-key min-h-11 rounded-full text-[14px] font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 disabled:cursor-default disabled:opacity-40"
           >
-            Send
+            <span className="btn-key-face px-4 py-2 sm:px-5">Send</span>
           </button>
         </form>
       </div>

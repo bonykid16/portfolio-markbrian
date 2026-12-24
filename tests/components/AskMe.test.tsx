@@ -145,11 +145,12 @@ test("my bubbles are bordered white and the visitor's are ink", async () => {
   await act(() => vi.advanceTimersByTimeAsync(900));
 });
 
-test("the send button is ink", () => {
+test("the send button is a pressed key with an ink face", () => {
   render(<AskMe />);
   const send = screen.getByRole("button", { name: "Send" });
-  expect(send.className).toContain("bg-ink");
-  expect(send.className).toContain("text-paper");
+  expect(send).toHaveClass("btn-key", "rounded-full", "min-h-11");
+  // The face is ink with white text, set in buttons.css.
+  expect(send.querySelector(".btn-key-face")).toHaveTextContent("Send");
 });
 
 test("the header avatar is plain ink and the status dot is the green online dot", () => {

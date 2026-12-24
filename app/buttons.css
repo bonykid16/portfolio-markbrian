@@ -1,0 +1,93 @@
+/*
+ * Three small hover moves for buttons. All flat: no colour ramps, shadows or blur, and only transform-like
+ * properties move. The moves live inside no-preference; with reduced motion the buttons just change colour.
+ *
+ *   .btn-slide  The label rolls up and the same words come in from below (see SlideLabel).
+ *   .btn-fill   Ink grows from where the pointer came in (see FillLink, which sets --x and --y).
+ *   .btn-key    A ledge under a face that sinks on hover and more on press (the chat Send button).
+ */
+
+.btn-label {
+  position: relative;
+  display: block;
+  overflow: hidden;
+}
+.btn-label > span {
+  display: block;
+}
+/* The copy that rolls in. It is not in the page text: it comes from data-label and is read as nothing. */
+.btn-label::after {
+  content: attr(data-label);
+  content: attr(data-label) / "";
+  position: absolute;
+  left: 0;
+  top: 100%;
+  width: 100%;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.btn-fill {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.btn-fill::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: var(--x, 50%);
+  top: var(--y, 50%);
+  width: 250%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--color-ink);
+  translate: -50% -50%;
+  scale: 0;
+}
+.btn-fill:is(:hover, :focus-visible)::before {
+  scale: 1;
+}
+
+.btn-key {
+  display: flex;
+  padding-bottom: 3px;
+  background: var(--color-muted);
+}
+.btn-key-face {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  border-radius: inherit;
+  background: var(--color-ink);
+  color: var(--color-paper);
+}
+.btn-key:not(:disabled):hover .btn-key-face {
+  background: #262626;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .btn-label > span,
+  .btn-label::after {
+    transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .btn-slide:is(:hover, :focus-visible):not(:disabled) .btn-label > span,
+  .btn-slide:is(:hover, :focus-visible):not(:disabled) .btn-label::after {
+    transform: translateY(-100%);
+  }
+
+  .btn-fill::before {
+    transition: scale 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  .btn-key-face {
+    transition: translate 0.12s ease-out;
+  }
+  .btn-key:not(:disabled):hover .btn-key-face {
+    translate: 0 1px;
+  }
+  .btn-key:not(:disabled):active .btn-key-face {
+    translate: 0 3px;
+  }
+}

@@ -1,6 +1,7 @@
 /*
- * Particle Drift: letters that drift down a white page, linked by thin lines when they come close,
- * with blue streaks rising behind them. Letters near the pointer turn blue and link to it.
+ * Particle Drift: letters that drift down a white page, linked by thin lines when they come close.
+ * Letters near the pointer turn blue and link to it. (The source also has blue streaks rising behind
+ * the letters; this site leaves them out because they distracted from the page.)
  *
  * The drawing code (counts, speeds, link distances, characters) is ported unchanged from the
  * "Particle Drift" background in ThreeUI Community, https://github.com/MengTo/threeui
@@ -15,10 +16,9 @@ const BLUE = "37, 99, 235";
 const INK = "36, 48, 68";
 
 type Node = { x: number; y: number; vy: number; char: string };
-type Beam = { x: number; y: number; length: number; speed: number; opacity: number };
 
 export type ParticleDriftOptions = {
-  /** Scales the number of letters (90) and streaks (4). */
+  /** Scales the number of letters (90). */
   density?: number;
   /** Scales how fast both move. */
   speed?: number;
@@ -44,7 +44,6 @@ export function startParticleDrift(
   let width = 0;
   let height = 0;
   let nodes: Node[] = [];
-  let beams: Beam[] = [];
   const mouse = { x: -1000, y: -1000 };
 
   let frame = 0;
@@ -72,14 +71,6 @@ export function startParticleDrift(
       vy: Math.random() * 0.4 + 0.1,
       char: CHARS[Math.floor(Math.random() * CHARS.length)],
     }));
-
-    beams = Array.from({ length: count(4, 2) }).map(() => ({
-      x: Math.random() * width,
-      y: Math.random() * height,
-      length: Math.random() * 100 + 50,
-      speed: Math.random() * 6 + 3,
-      opacity: Math.random() * 0.5 + 0.3,
-    }));
   }
 
   function draw(time: number) {
@@ -98,25 +89,7 @@ export function startParticleDrift(
     const c = ctx!;
     c.clearRect(0, 0, width, height);
 
-    // 1. Upward streaks (fast)
-    beams.forEach((b) => {
-      b.y -= b.speed * speed * step;
-      if (b.y + b.length < 0) {
-        b.y = height + 100;
-        b.x = Math.random() * width;
-      }
-      const g = c.createLinearGradient(b.x, b.y, b.x, b.y + b.length);
-      g.addColorStop(0, `rgba(${BLUE}, ${b.opacity})`);
-      g.addColorStop(1, "transparent");
-      c.strokeStyle = g;
-      c.lineWidth = 1.5;
-      c.beginPath();
-      c.moveTo(b.x, b.y);
-      c.lineTo(b.x, b.y + b.length);
-      c.stroke();
-    });
-
-    // 2. Letters
+    // Letters
     c.font = "12px monospace";
     c.textAlign = "center";
     c.textBaseline = "middle";

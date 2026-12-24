@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { SITE } from "@/content/site";
+import { SlideLabel } from "@/components/SlideLabel";
 import { StatusDot } from "@/components/StatusDot";
 import type { ProcessStep } from "@/content/types";
 
@@ -104,9 +105,9 @@ export function HowIWork() {
           type="button"
           onClick={play}
           disabled={status === "playing"}
-          className="mt-10 min-h-11 rounded-full bg-ink px-6 text-sm font-medium text-paper motion-safe:transition-colors hover:bg-ink/85 disabled:opacity-60"
+          className="btn-slide mt-10 min-h-11 rounded-full bg-ink px-6 text-sm font-medium text-paper disabled:opacity-60"
         >
-          {status === "playing" ? "Playing…" : status === "done" ? "Replay conversation" : "Play conversation"}
+          <SlideLabel>{status === "playing" ? "Playing…" : status === "done" ? "Replay conversation" : "Play conversation"}</SlideLabel>
         </button>
       </div>
 
