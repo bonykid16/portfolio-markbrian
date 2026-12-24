@@ -7,9 +7,9 @@ How to add a version: commit the work, write a section here (date, what changed,
 to know), then tag it, for example `git tag -a v2.2 -m "v2.2: short summary"` and `git push origin v2.2`.
 Only `git push origin v2` publishes the live site.
 
-## v2.2 (not tagged yet)
+## v2.2 (2026-12-25)
 
-Work in progress after `v2.1`. Tag it when it is committed.
+Tag `v2.2`, commit `1566686`.
 
 ### Added
 - **Sand scroll in "Selected work"**: on a desktop with a mouse, each block (heading and intro, website cards,
