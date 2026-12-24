@@ -1,5 +1,4 @@
 import { SITE } from "@/content/site";
-import { Cat } from "@/components/Cat";
 import { StatusDot } from "@/components/StatusDot";
 
 const primaryClass =
@@ -56,16 +55,13 @@ export function Hero() {
           </span>
         </h1>
         <p className="mt-6 max-w-[60ch] text-[17px] leading-[1.65] text-muted short:mt-3">{sub}</p>
-        <div className="mt-10 flex flex-wrap items-center justify-center gap-x-3 gap-y-8 short:mt-8">
+        <div className="mt-10 flex flex-wrap items-center justify-center gap-3 short:mt-4">
           <a href="#selected-work" className={primaryClass}>
             {primaryCta}
           </a>
-          <span className="relative inline-flex">
-            <a href="#contact" className={secondaryClass}>
-              {secondaryCta}
-            </a>
-            <Cat pose="sleep" className="left-[74%]" />
-          </span>
+          <a href="#contact" className={secondaryClass}>
+            {secondaryCta}
+          </a>
         </div>
         <p className="mt-10 flex items-center gap-2 text-sm text-muted short:mt-4">
           <StatusDot ping />

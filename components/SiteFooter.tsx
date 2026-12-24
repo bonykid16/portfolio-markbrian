@@ -1,3 +1,4 @@
+import { BackgroundSwitch } from "@/components/BackgroundSwitch";
 import { FooterYear } from "@/components/FooterYear";
 import { SITE } from "@/content/site";
 
@@ -12,6 +13,7 @@ export function SiteFooter({ email = SITE.contact.email }: { email?: string }) {
           </a>
         )}
         <FooterYear />
+        <BackgroundSwitch />
       </div>
     </footer>
   );

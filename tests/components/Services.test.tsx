@@ -1,4 +1,5 @@
-import { render, screen } from "@testing-library/react";
+import { act, render, screen } from "@testing-library/react";
+import { vi } from "vitest";
 import userEvent from "@testing-library/user-event";
 import { Services } from "@/components/Services";
 
@@ -13,22 +14,55 @@ test("four services are tabs in track order", () => {
   ]);
 });
 
-test("tabs are centered above one panel", () => {
-  render(<Services />);
-  const tablist = screen.getByRole("tablist");
-  expect(tablist.className).toContain("justify-center");
-  expect(screen.getAllByRole("tabpanel")).toHaveLength(1);
+test("the tabs are the keys of one scanner, and the only panel is its screen", () => {
+  const { container } = render(<Services />);
+  const scanner = container.querySelector(".scn")!;
+  expect(scanner).not.toBeNull();
+  expect(scanner.contains(screen.getByRole("tablist"))).toBe(true);
+  const panels = screen.getAllByRole("tabpanel");
+  expect(panels).toHaveLength(1);
+  expect(panels[0]).toHaveClass("scn-screen");
 });
 
-test("the selected tab shows an accent underline", () => {
-  render(<Services />);
+test("only the selected key is selected, and the dial points at it", async () => {
+  const { container } = render(<Services />);
   const [first, second] = screen.getAllByRole("tab");
-  expect(first.className).toContain("border-accent");
-  expect(first.className).toContain("border-b-2");
-  expect(first.className).toContain("aria-selected:text-ink");
-  expect(second.className).toContain("border-transparent");
   expect(first).toHaveAttribute("aria-selected", "true");
   expect(second).toHaveAttribute("aria-selected", "false");
+  expect(first).toHaveAttribute("tabindex", "0");
+  expect(second).toHaveAttribute("tabindex", "-1");
+  const dial = container.querySelector(".scn-dial") as HTMLElement;
+  expect(dial.style.getPropertyValue("--scn-angle")).toBe("-60deg");
+  await userEvent.click(screen.getByRole("tab", { name: "Websites" }));
+  expect(dial.style.getPropertyValue("--scn-angle")).toBe("60deg");
+});
+
+test("the screws, dial, corners, scan line and readout are all decoration", () => {
+  const { container } = render(<Services />);
+  const decoration = container.querySelectorAll(".scn-screw, .scn-dial, .scn-corner, .scn-beam, .scn-hud");
+  expect(decoration.length).toBeGreaterThanOrEqual(10);
+  decoration.forEach((el) => expect(el).toHaveAttribute("aria-hidden", "true"));
+});
+
+test("the scan line pauses while the scanner is off screen and runs again when it is back", () => {
+  let report: (visible: boolean) => void = () => {};
+  vi.stubGlobal(
+    "IntersectionObserver",
+    class {
+      constructor(cb: (entries: { isIntersecting: boolean }[]) => void) {
+        report = (visible) => cb([{ isIntersecting: visible }]);
+      }
+      observe() {}
+      disconnect() {}
+    },
+  );
+  const { container } = render(<Services />);
+  const scanner = container.querySelector(".scn")!;
+  act(() => report(false));
+  expect(scanner).toHaveAttribute("data-live", "false");
+  act(() => report(true));
+  expect(scanner).toHaveAttribute("data-live", "true");
+  vi.unstubAllGlobals();
 });
 
 test("no element uses a track colour class", () => {

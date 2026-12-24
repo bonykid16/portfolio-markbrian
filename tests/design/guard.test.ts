@@ -21,7 +21,11 @@ function sources(dir: string, exts: string[]): { path: string; text: string }[] 
   return found;
 }
 
-const files = [...sources("components", [".tsx"]), ...sources("app", [".tsx", ".css"])];
+// app/scanner.css is the steel scanner: the one stylesheet allowed gradients and soft shadows. It has its own
+// rules in tests/design/scanner.test.ts.
+const files = [...sources("components", [".tsx"]), ...sources("app", [".tsx", ".css"])].filter(
+  (f) => f.path !== "app/scanner.css",
+);
 const css = files.find((f) => f.path === "app/globals.css")!.text;
 
 /** Lines that are the Tools edge fade: a mask-image, not a gradient background. */

@@ -1,5 +1,4 @@
 import Image from "next/image";
-import { Cat } from "@/components/Cat";
 import { VideoEdits } from "@/components/VideoEdits";
 import { isVideoWork } from "@/lib/videoWork";
 import { PROJECTS } from "@/content/projects";
@@ -49,12 +48,11 @@ export function SelectedWork({ projects = PROJECTS }: { projects?: Project[] }) 
             {/* A swipe row on phones, so four cards do not become four screens of scrolling. */}
             <ul
               aria-labelledby="websites-heading"
-              className="-mx-5 flex snap-x snap-mandatory scroll-px-5 gap-4 overflow-x-auto overflow-y-hidden px-5 pb-1 pt-10 md:mx-0 md:grid md:grid-cols-2 md:gap-8 md:overflow-visible md:mt-8 md:px-0 md:pb-0 md:pt-0"
+              className="-mx-5 mt-8 flex snap-x snap-mandatory scroll-px-5 gap-4 overflow-x-auto overflow-y-hidden px-5 pb-1 md:mx-0 md:grid md:grid-cols-2 md:gap-8 md:overflow-visible md:px-0 md:pb-0"
             >
               {sites.map((site, i) => (
-                <li key={site.id} className={`${i % 2 ? "rise rise-late" : "rise"} relative w-[85%] min-w-0 shrink-0 snap-start md:w-auto`}>
+                <li key={site.id} className={`${i % 2 ? "rise rise-late" : "rise"} w-[85%] min-w-0 shrink-0 snap-start md:w-auto`}>
                   <SiteCard site={site} />
-                  {i === 0 && <Cat pose="peek" className="left-[86%]" />}
                 </li>
               ))}
             </ul>

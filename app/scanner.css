@@ -1,0 +1,318 @@
+/*
+ * The scanner (What I make): a brushed-steel device with a dot-matrix screen, a dial and four keys.
+ * This is the one file where gradients and soft shadows are allowed (BIBLE sections 4 and 9). It uses
+ * no filters, blur, blend modes or images, and only moves transform, so it stays light on phones.
+ * Everything here is scoped to .scn classes. Motion is only inside no-preference.
+ */
+
+.scn {
+  position: relative;
+  margin-inline: auto;
+  max-width: 56rem;
+  padding: 1.75rem;
+  border: 1px solid #8f969e;
+  border-radius: 1.75rem;
+  background:
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.32) 0 1px, rgba(10, 10, 10, 0.03) 1px 2px, transparent 2px 4px),
+    linear-gradient(180deg, #f8f9fa 0%, #e3e6ea 46%, #cbd0d6 100%);
+  box-shadow:
+    inset 0 1px 0 #fff,
+    inset 0 -1px 0 rgba(10, 10, 10, 0.14),
+    0 2px 3px rgba(10, 10, 10, 0.1),
+    0 28px 40px -28px rgba(10, 10, 10, 0.38);
+}
+
+.scn-screw {
+  position: absolute;
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fff, #b9bec5 70%);
+  box-shadow: 0 0 0 1px #8f969e, 0 1px 0 #fff;
+}
+.scn-screw::after {
+  content: "";
+  position: absolute;
+  left: 12%;
+  right: 12%;
+  top: calc(50% - 0.5px);
+  height: 1px;
+  background: #6b727a;
+  transform: rotate(35deg);
+}
+.scn-screw[data-at="tl"] { top: 0.55rem; left: 0.55rem; }
+.scn-screw[data-at="tr"] { top: 0.55rem; right: 0.55rem; }
+.scn-screw[data-at="bl"] { bottom: 0.55rem; left: 0.55rem; }
+.scn-screw[data-at="br"] { bottom: 0.55rem; right: 0.55rem; }
+
+.scn-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 10.5rem;
+  grid-template-areas: "screen side";
+  gap: 1.25rem;
+}
+
+/* The recessed frame around the screen. */
+.scn-well {
+  grid-area: screen;
+  min-width: 0;
+  padding: 0.65rem;
+  border-radius: 1rem;
+  background: linear-gradient(180deg, #b4bac1, #e8ebee);
+  box-shadow: inset 0 2px 5px rgba(10, 10, 10, 0.38), inset 0 0 0 1px rgba(10, 10, 10, 0.2), 0 1px 0 #fff;
+}
+
+.scn-screen {
+  position: relative;
+  min-height: 22rem;
+  overflow: hidden;
+  contain: paint;
+  padding: 2.75rem 1.5rem 1.5rem;
+  border-radius: 0.65rem;
+  text-align: center;
+  background:
+    radial-gradient(circle, rgba(10, 10, 10, 0.17) 0 0.7px, transparent 1.1px) 0 0 / 12px 12px,
+    radial-gradient(120% 100% at 50% 40%, #fff 55%, #e9ecef 100%);
+  box-shadow: inset 0 0 26px rgba(10, 10, 10, 0.14), inset 0 0 0 1px rgba(10, 10, 10, 0.5);
+}
+/* The glass: a faint highlight in the top right, under the text. */
+.scn-screen::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(200deg, rgba(255, 255, 255, 0.75) 0, rgba(255, 255, 255, 0) 26%);
+}
+.scn-screen > * {
+  position: relative;
+  z-index: 1;
+}
+.scn-screen > .scn-beam {
+  z-index: 2;
+}
+.scn-screen > .scn-corner,
+.scn-screen > .scn-hud {
+  position: absolute;
+}
+
+.scn-corner {
+  width: 0.75rem;
+  height: 0.75rem;
+  border: 0 solid #0a0a0a;
+}
+.scn-corner[data-at="tl"] { top: 0.5rem; left: 0.5rem; border-width: 1.5px 0 0 1.5px; }
+.scn-corner[data-at="tr"] { top: 0.5rem; right: 0.5rem; border-width: 1.5px 1.5px 0 0; }
+.scn-corner[data-at="bl"] { bottom: 0.5rem; left: 0.5rem; border-width: 0 0 1.5px 1.5px; }
+.scn-corner[data-at="br"] { bottom: 0.5rem; right: 0.5rem; border-width: 0 1.5px 1.5px 0; }
+
+.scn-hud {
+  top: 0.9rem;
+  left: 1.75rem;
+  right: 1.75rem;
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.75rem;
+  line-height: 1;
+  color: #525252;
+}
+
+/* The scan line: a blue edge with a faint trail above it. Parked half way down without motion. */
+.scn-beam {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  transform: translateY(-62%);
+}
+.scn-beam::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3.5rem;
+  background: linear-gradient(to top, rgba(37, 99, 235, 0.14), rgba(37, 99, 235, 0));
+}
+.scn-beam::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1.5px;
+  background: #2563eb;
+  box-shadow: 0 0 10px 1px rgba(37, 99, 235, 0.5);
+}
+
+.scn-side {
+  grid-area: side;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+/* The dial: tick marks around a knurled knob that turns to each key. */
+.scn-dial {
+  position: relative;
+  width: 8.25rem;
+  aspect-ratio: 1;
+  flex: none;
+}
+.scn-ticks {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  stroke: #3a3f45;
+  stroke-linecap: round;
+}
+.scn-knob {
+  position: absolute;
+  inset: 1.1rem;
+  border-radius: 50%;
+  background: repeating-conic-gradient(#f1f3f5 0 5deg, #aeb4bb 5deg 10deg);
+  box-shadow: 0 0 0 1px #6b727a, inset 0 1px 1px #fff, 0 6px 10px -3px rgba(10, 10, 10, 0.45);
+  transform: rotate(var(--scn-angle, -60deg));
+}
+.scn-knob::before {
+  content: "";
+  position: absolute;
+  inset: 22%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fff, #cdd2d8 75%);
+  box-shadow: 0 0 0 1px #8f969e, inset 0 -2px 3px rgba(10, 10, 10, 0.15);
+}
+.scn-knob::after {
+  content: "";
+  position: absolute;
+  left: calc(50% - 1.25px);
+  top: 0.4rem;
+  width: 2.5px;
+  height: 28%;
+  border-radius: 2px;
+  background: #2563eb;
+}
+
+/* The four keys sit in a recessed tray. The selected key is pressed in, with a blue light. */
+.scn-keys {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  width: 100%;
+  padding: 0.5rem;
+  border-radius: 1rem;
+  background: linear-gradient(180deg, #b4bac1, #dfe3e7);
+  box-shadow: inset 0 2px 4px rgba(10, 10, 10, 0.3), 0 1px 0 #fff;
+}
+.scn-key {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0 0.75rem;
+  border: 1px solid #8f969e;
+  border-radius: 0.65rem;
+  background: linear-gradient(180deg, #fdfdfd, #dde0e4);
+  color: #0a0a0a;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.2;
+  text-align: left;
+  box-shadow: inset 0 1px 0 #fff, 0 2px 0 #aab0b7, 0 3px 4px rgba(10, 10, 10, 0.18);
+}
+.scn-key::before {
+  content: "";
+  flex: none;
+  width: 0.4rem;
+  height: 0.4rem;
+  border-radius: 50%;
+  background: #9aa1a9;
+}
+.scn-key:hover {
+  background: linear-gradient(180deg, #fff, #e8ebee);
+}
+.scn-key[aria-selected="true"] {
+  border-color: #0a0a0a;
+  background: linear-gradient(180deg, #26292d, #121315);
+  color: #fff;
+  transform: translateY(2px);
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.6), 0 0 0 0 transparent;
+}
+.scn-key[aria-selected="true"]::before {
+  background: #2563eb;
+  box-shadow: 0 0 6px 1px rgba(37, 99, 235, 0.7);
+}
+.scn-key:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .scn-beam {
+    animation: scn-sweep 4.6s ease-in-out infinite alternate;
+  }
+  @keyframes scn-sweep {
+    from { transform: translateY(-100%); }
+    to { transform: translateY(0); }
+  }
+  .scn-knob {
+    transition: transform 0.2s ease-out;
+  }
+  .scn-key {
+    transition: transform 0.12s ease-out;
+  }
+}
+
+/* Off screen: the scan line stops (set from Services). */
+.scn[data-live="false"] .scn-beam {
+  animation-play-state: paused;
+}
+
+@media (max-width: 767px) {
+  .scn {
+    padding: 1.1rem 0.9rem 0.9rem;
+    border-radius: 1.35rem;
+    box-shadow: inset 0 1px 0 #fff, 0 2px 3px rgba(10, 10, 10, 0.1);
+  }
+  .scn-main {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "screen" "side";
+    gap: 0.9rem;
+  }
+  .scn-well {
+    padding: 0.5rem;
+  }
+  .scn-screen {
+    min-height: 19rem;
+    padding: 2.5rem 1rem 1.25rem;
+  }
+  .scn-hud {
+    left: 1.25rem;
+    right: 1.25rem;
+  }
+  .scn-side {
+    display: grid;
+    grid-template-columns: 4rem minmax(0, 1fr);
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .scn-dial {
+    width: 4rem;
+  }
+  .scn-knob {
+    inset: 0.7rem;
+  }
+  .scn-knob::after {
+    top: 0.2rem;
+  }
+  .scn-keys {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.4rem;
+    padding: 0.4rem;
+  }
+  .scn-key {
+    padding: 0 0.6rem;
+    font-size: 0.8125rem;
+  }
+}

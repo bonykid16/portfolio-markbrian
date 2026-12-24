@@ -1,5 +1,4 @@
 import { AskMe } from "@/components/AskMe";
-import { Cat } from "@/components/Cat";
 import { SITE } from "@/content/site";
 
 export function About() {
@@ -24,8 +23,7 @@ export function About() {
         ))}
       </div>
 
-      <div className="rise relative mx-auto mt-12 max-w-2xl text-left">
-        <Cat pose="stretch" className="left-[80%]" />
+      <div className="rise mx-auto mt-12 max-w-2xl text-left">
         <AskMe />
       </div>
     </section>

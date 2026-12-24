@@ -214,15 +214,3 @@ describe("soft rise", () => {
     expect(rule(".rise-hidden:focus-within")).toMatch(/opacity:\s*1;\s*translate:\s*0 0;/);
   });
 });
-
-describe("the cat", () => {
-  const bare = css.replace(/\/\*[\s\S]*?\*\//g, "");
-  const { outside, inside } = splitMotion(bare);
-
-  it("moves only when motion is allowed, so reduced motion gets a still, sleeping cat", () => {
-    for (const name of ["cat-breath", "cat-z", "cat-blink", "cat-tail", "cat-look", "cat-wave"]) {
-      expect(inside, name).toContain(`@keyframes ${name}`);
-      expect(outside, name).not.toContain(name);
-    }
-  });
-});
