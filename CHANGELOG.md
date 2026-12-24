@@ -44,7 +44,7 @@ Tag `v2.1`, commit `a20bbae`.
 
 ## v2.0 (2026-12-24)
 
-Commit `31a9280` (not tagged). The full v2 rebuild, from `83b7cc8` (2026-12-17) to the Faith store case study.
+Tag `v2.0`, commit `31a9280`. The full v2 rebuild, from `83b7cc8` (2026-12-17) to the Faith store case study.
 
 - Black-and-white design with one blue accent, centered Poppins headline, sticky navigation with a phone menu
   (rules in `BIBLE.md`).
