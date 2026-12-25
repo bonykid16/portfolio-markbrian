@@ -7,7 +7,9 @@ How to add a version: commit the work, write a section here (date, what changed,
 to know), then tag it, for example `git tag -a v2.2 -m "v2.2: short summary"` and `git push origin v2.2`.
 Only `git push origin v2` publishes the live site.
 
-## Unreleased (after v2.2)
+## v2.3 (2026-12-25)
+
+Tag `v2.3`, commit `f7eead4`.
 
 ### Changed
 - The "Send a message" card has one soft, wide shadow (`0 16px 40px -12px`, `ink` at 12%) so the form lifts a
