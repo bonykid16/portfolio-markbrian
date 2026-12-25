@@ -45,12 +45,13 @@ Almost none. Every colour has one job.
 
 Rules:
 - The four track colours (yellow, purple, pink, teal) are **removed**. Services, chips and tabs are black, white and grey.
-- No gradients, no tinted shadows, no coloured backgrounds, no dark mode in v2.
+- No gradients, no tinted shadows, no coloured backgrounds, no dark mode in v2. (The one soft shadow is on the contact card, see section 3.)
 - **One deliberate exception to black and white:** in the hero, footage plays inside the letters of all five rotating words (Websites: https://www.pexels.com/video/colorful-code-on-dark-background-34268861/ , Posts: https://www.pexels.com/video/close-up-on-man-scrolling-pictures-on-phone-10374917/ ). "for small businesses." stays solid ink. The clips are under the Pexels licence: [Videos](https://www.pexels.com/video/advanced-video-editing-timeline-close-up-34386509/), [Reels](https://www.pexels.com/video/stunning-aerial-timelapse-of-city-lights-at-night-33637800/), [Ads](https://www.pexels.com/video/mixture-of-liquid-ink-in-a-water-10223669/). With reduced motion, in print and with forced colours the words are static, plain ink.
 - Tool logos are shown in greyscale (`filter: grayscale(1)`), lightly faded, and go to full strength on hover. Work thumbnails keep their real colours.
 - **The page background (second deliberate exception):** a faint field of drifting letters and thin grey-blue lines (blue only near the pointer), fixed behind the whole home page (`components/ParticleDrift.tsx`, drawn by `lib/particleDrift.ts`). It is drawn on a canvas, never as a CSS background, gradient or pattern, it stays under everything at 60% opacity, and the opaque cards and header cover it. Case study pages do not have it. The blue is the `accent` and the greys are soft ink; it is never used for buttons or text.
 - **The scanner (third deliberate exception):** "What I make" is a brushed-steel scanner: grey metal, a dot-matrix screen, a dial and four keys. It is the only place gradients and soft shadows are allowed, and only inside `app/scanner.css` (the guard tests skip that one file and `tests/design/scanner.test.ts` guards it instead). Inside the scanner there is still no blur, filter, blend mode or image, and the one colour is the accent blue (scan line, dial pointer, the lit dot on the pressed key).
 - **The sand scroll (fourth deliberate exception):** in "Selected work" on a desktop with a mouse, the blocks (the heading and intro, the website cards, the video tiles) dissolve into black grains below a line near the bottom of the screen and condense back as they scroll up past it. One fixed canvas (`components/SandReveal.tsx`, drawn by `lib/sandScroll.ts`) sits under the header and over the page, never catches a click, and moves only `opacity` on the blocks. It replaces the soft rise in that one section. It never runs on phones, tablets or touch screens, with reduced motion, with saved data or in forced colours; there the section keeps the soft rise. The idea is the "Particle Scroll" demo on canvasui.dev, written from scratch: that demo needs an experimental browser feature most visitors do not have.
+- **The contact card shadow (fifth deliberate exception):** the "Send a message" card in the contact section has one soft shadow: `shadow-[0_16px_40px_-12px_rgba(10,10,10,0.12)]`, wide, low and `ink` at 12%, never tinted. It makes the form the lifted thing in that section. It is the only shadow outside the scanner and the flat dots of the sketches; `tests/design/guard.test.ts` allows exactly this class, in `components/ContactForm.tsx` only.
 - Accent is never used for large areas or for buttons.
 - `online` is for those status dots only. The accent rule above is unchanged, and no other green appears anywhere.
 
@@ -81,7 +82,7 @@ Rules:
 - Spacing scale in multiples of 8px. Section padding: `py-16` on phones, `py-24` from `md` up (hero `py-20` / `py-28`, the Tools strip `py-12` / `py-16`). The footer adds no top margin of its own. Heading to content: 48px. Intro line under a heading: 16px. The header and every section share one 60rem column (About and the video mosaic are narrower, for reading). Things you tap are at least 44px tall on phones. On phones the website cards are a swipe row.
 - Sections are separated by one 1px `line` rule inside the content width. No boxes around sections.
 - Radius: 16px for cards and the chat windows, 12px for inputs, fully round for buttons, chips and bubbles' send button. Bubbles use 16px with one 4px corner.
-- Depth: borders only. No shadows.
+- Depth: borders only. No shadows, except the one soft shadow on the contact card (section 3).
 
 ## 5b. Navigation
 
@@ -111,7 +112,7 @@ Testimonials and a "Clients" strip are **not** in v2 until Mark has real ones.
 - **Link:** ink text with an underline; hover and focus use `accent`.
 - **Chip (chat suggestion):** fully round, 1px `line` border, white. Selected: ink background, white text. No coloured dots.
 - **Input:** 12px radius, 1px `line` border, white, 16px text. Focus: `accent` ring. Error: `error` border and a one-line message below.
-- **Card / chat window:** `surface` background, 1px `line` border, 16px radius, no shadow.
+- **Card / chat window:** `surface` background, 1px `line` border, 16px radius, no shadow. The "Send a message" card is the one exception: it also has a soft, wide shadow (`0 16px 40px -12px` in `ink` at 12%), so it lifts a little above the page.
 - **Chat bubble:** Mark: ink background, white text. Client or visitor: white, 1px `line` border. Time and "Seen" in 11px `muted`. File and video attachments are white cards with a `line` border; the progress bar on a video card is ink.
 - **Tabs:** a row of text buttons; the selected one is ink with a 2px `accent` underline; the others are `muted`. The one exception is the scanner keys in "What I make" (see section 6).
 

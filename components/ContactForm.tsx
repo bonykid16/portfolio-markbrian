@@ -125,7 +125,7 @@ export function ContactForm({
       </div>
 
       <div className="rise">
-        <div className="rounded-2xl border border-line bg-surface p-6 md:p-8">
+        <div className="rounded-2xl border border-line bg-surface p-6 shadow-[0_16px_40px_-12px_rgba(10,10,10,0.12)] md:p-8">
           <h3 className="text-2xl font-semibold tracking-[-0.02em] md:text-[1.75rem]">
             {SITE.contact.formHeading}
           </h3>

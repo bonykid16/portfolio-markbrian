@@ -29,6 +29,9 @@ const files = [...sources("components", [".tsx"]), ...sources("app", [".tsx", ".
 const css = files.find((f) => f.path === "app/globals.css")!.text;
 
 /** Lines that are the Tools edge fade: a mask-image, not a gradient background. */
+/** The one soft shadow, on the Send a message card. Wide, low, ink at 12%. */
+const CARD_SHADOW = "shadow-[0_16px_40px_-12px_rgba(10,10,10,0.12)]";
+
 const MASK_LINE = /^\s*(?:-webkit-)?mask-image\s*:.*$/gm;
 
 function offenders(pattern: RegExp, scope = files, strip?: RegExp): string[] {
@@ -71,7 +74,18 @@ describe("no old colour classes", () => {
 describe("no shadows", () => {
   it("uses no shadow utility class", () => {
     const tsx = files.filter((f) => f.path.endsWith(".tsx"));
-    expect(offenders(/(?<![\w-])(?:[a-z-]+:)*shadow(?:-[\w\[\]./-]+)?(?![\w-])/, tsx)).toEqual([]);
+    // The contact card's one soft shadow is the exception (BIBLE section 3), and only that exact class.
+    const stripped = tsx.map((f) =>
+      f.path === "components/ContactForm.tsx" ? { ...f, text: f.text.replace(CARD_SHADOW, "") } : f,
+    );
+    expect(offenders(/(?<![\w-])(?:[a-z-]+:)*shadow(?:-[\w\[\]./-]+)?(?![\w-])/, stripped)).toEqual([]);
+  });
+
+  it("allows the contact card shadow in exactly one place, on the Send a message card", () => {
+    const withIt = files.filter((f) => f.text.includes(CARD_SHADOW)).map((f) => f.path);
+    expect(withIt).toEqual(["components/ContactForm.tsx"]);
+    const form = files.find((f) => f.path === "components/ContactForm.tsx")!.text;
+    expect(form.split(CARD_SHADOW)).toHaveLength(2);
   });
 
   it("uses box-shadow only for flat dots inside .sk-* sketches", () => {

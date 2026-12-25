@@ -120,12 +120,14 @@ test("social links open the profiles", () => {
   );
 });
 
-test("the form card has no gradient block behind it", () => {
+test("the form card is flat with one soft shadow and no gradient block behind it", () => {
   const { container } = render(<ContactForm />);
   expect(container.querySelector(".contact-tilt")).toBeNull();
   const card = screen.getByRole("heading", { level: 3, name: "Send a message" }).parentElement!;
   expect(card).toHaveClass("bg-surface", "rounded-2xl", "border-line");
-  expect(card.className).not.toMatch(/shadow/);
+  // One soft, wide, low shadow lifts the card (BIBLE section 3); nothing else shadowy.
+  expect(card).toHaveClass("shadow-[0_16px_40px_-12px_rgba(10,10,10,0.12)]");
+  expect(card.className.match(/shadow/g)).toHaveLength(1);
 });
 
 test("the contact section has no gradient and no track colors", () => {
