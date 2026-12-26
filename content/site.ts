@@ -46,6 +46,8 @@ export const SITE = {
         track: "animation",
         title: "Animated reels",
         body: "A 15–30 second cartoon with your product or mascot, ready to post on TikTok and Reels.",
+        // The screen plays this clip instead of a sketch: a small silent copy of the Fresca Cola ad.
+        screen: { video: "/work/animation/fresca-cola-screen.mp4", poster: "/work/animation/fresca-cola-ad.jpg" },
       },
       {
         track: "video",
@@ -62,7 +64,7 @@ export const SITE = {
         title: "Websites",
         body: "A fast site that works on phones and shows customers your hours, menu, prices and location.",
       },
-    ] satisfies { track: TrackId; title: string; body: string }[],
+    ] satisfies { track: TrackId; title: string; body: string; screen?: { video: string; poster: string } }[],
   },
 
   process: {

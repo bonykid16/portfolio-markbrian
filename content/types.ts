@@ -10,6 +10,8 @@ export type ProjectMedia =
       screenshot: string;
       /** Desktop view, wide. Shown on the Selected work card; falls back to `screenshot`. */
       desktopScreenshot?: string;
+      /** A silent demo reel (16:9), with an optional tall (9:16) phone version shown in its corner. When set, the Selected work card is the reel and its links, with no text. */
+      reel?: Reel;
       url: string;
     };
 
@@ -66,6 +68,30 @@ export type AskQuestion = {
   keywords: string[];
 };
 
+/** A silent demo reel (16:9) with an optional tall (9:16) phone version shown in its corner. */
+export type Reel = {
+  src: string;
+  poster: string;
+  phone?: { src: string; poster: string };
+  /** Phone screenshots (780x1688). With them, a phone shows a swipe row (the phone reel, then these) instead of the PC reel. */
+  slides?: { src: string; alt: string }[];
+};
+
+/** The fixed facts every case study shows beside its demo reel. A row with no data is left out. */
+export type CaseSpec = {
+  objective: string;
+  role: string;
+  status: string;
+  stack: string[];
+  fonts?: { role: string; name: string }[];
+  /** The project's own palette. Shown as swatches with the name and hex written out. */
+  colors?: { name: string; hex: string }[];
+  /** The AI model it was made with. Only what the owner confirms. */
+  madeWith?: string;
+  /** Skills used to make it. Only what the owner confirms. */
+  skills?: string[];
+};
+
 export type CaseImage = {
   src: string;
   alt: string;
@@ -96,9 +122,11 @@ export type CaseChapter = {
 export type CaseStudyContent = {
   title: string;
   summary: string;
-  facts: { label: string; value: string }[];
+  /** The fixed facts, shown beside the demo reel. */
+  spec: CaseSpec;
+  /** The demo reel. When it is missing the page shows a "coming soon" placeholder. */
+  reel?: Reel;
   /** The public code. Left out when the code is private. */
   code?: string;
-  cover: CaseImage;
   chapters: CaseChapter[];
 };

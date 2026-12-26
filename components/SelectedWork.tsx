@@ -1,5 +1,7 @@
 import Image from "next/image";
-import { SandReveal } from "@/components/SandReveal";
+import { BrowserBar } from "@/components/BrowserBar";
+import { PhoneSlides } from "@/components/PhoneSlides";
+import { ReelFrames } from "@/components/ReelFrames";
 import { VideoEdits } from "@/components/VideoEdits";
 import { isVideoWork } from "@/lib/videoWork";
 import { PROJECTS } from "@/content/projects";
@@ -25,7 +27,6 @@ export function SelectedWork({ projects = PROJECTS }: { projects?: Project[] }) 
       aria-labelledby="work-heading"
       className="scroll-mt-24 px-5 py-16 md:px-8 md:py-24"
     >
-      <SandReveal />
       <div className="mx-auto max-w-[60rem]">
         <div className="rise">
           <h2
@@ -53,7 +54,7 @@ export function SelectedWork({ projects = PROJECTS }: { projects?: Project[] }) 
               className="-mx-5 mt-8 flex snap-x snap-mandatory scroll-px-5 gap-4 overflow-x-auto overflow-y-hidden px-5 pb-1 md:mx-0 md:grid md:grid-cols-2 md:gap-8 md:overflow-visible md:px-0 md:pb-0"
             >
               {sites.map((site, i) => (
-                <li key={site.id} className={`${i % 2 ? "rise rise-late" : "rise"} w-[85%] min-w-0 shrink-0 snap-start md:w-auto`}>
+                <li key={site.id} className={`${i % 2 ? "rise rise-late" : "rise"} min-w-0 shrink-0 snap-start md:w-auto ${site.media.reel?.slides ? "w-full" : "w-[85%]"}${site.media.reel ? " md:col-span-2" : ""}`}>
                   <SiteCard site={site} />
                 </li>
               ))}
@@ -67,31 +68,62 @@ export function SelectedWork({ projects = PROJECTS }: { projects?: Project[] }) 
   );
 }
 
+/** The card's links: the case study and the live site, when there are any. */
+function SiteLinks({ site, url, live, className }: { site: Site; url: string; live: boolean; className: string }) {
+  if (!site.caseStudy && !live) return null;
+  return (
+    <div className={className}>
+      {site.caseStudy && (
+        <a href={site.caseStudy} className={linkClass}>
+          View case study
+          <span className="sr-only">: {site.title}</span>
+        </a>
+      )}
+      {live && (
+        <a href={url} target="_blank" rel="noreferrer" className={linkClass}>
+          Live website
+          <span className="sr-only">: {site.title}</span>
+        </a>
+      )}
+    </div>
+  );
+}
+
 function SiteCard({ site }: { site: Site }) {
-  const { url, screenshot, desktopScreenshot } = site.media;
+  const { url, screenshot, desktopScreenshot, reel } = site.media;
   const live = url !== "#";
-  const address = live ? url.replace(/^https?:\/\//, "").replace(/\/$/, "") : site.testProject ? "Not hosted" : "your-business.com";
+  const address = live ? url.replace(/^https?:\/\//, "").replace(/\/$/, "") : site.sample ? "your-business.com" : "Not hosted";
+
+  // A site with a demo reel is the reel and its links, with no words: the title stays for screen readers.
+  if (reel) {
+    return (
+      <article className="flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-surface text-center">
+        <h3 className="sr-only">{site.title}</h3>
+        <BrowserBar address={address} />
+        {reel.phone && reel.slides ? (
+          <>
+            {/* Wide screens: the PC reel with the phone in its corner. Phones: a swipe row of the phone reel and screenshots. */}
+            <div className="hidden md:block">
+              <ReelFrames reel={reel} />
+            </div>
+            <PhoneSlides video={reel.phone} slides={reel.slides} />
+          </>
+        ) : (
+          <ReelFrames reel={reel} />
+        )}
+        <SiteLinks
+          site={site}
+          url={url}
+          live={live}
+          className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 border-t border-line px-4 py-2"
+        />
+      </article>
+    );
+  }
 
   return (
     <article className="flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-surface text-center">
-      <div
-        aria-hidden="true"
-        className="flex items-center border-b border-line bg-surface px-4 py-2.5"
-      >
-        <div className="flex gap-1.5">
-          <span className="size-2.5 rounded-full bg-line" />
-          <span className="size-2.5 rounded-full bg-line" />
-          <span className="size-2.5 rounded-full bg-line" />
-        </div>
-        <div className="mx-auto flex max-w-[70%] items-center gap-1.5 rounded-full border border-line bg-paper px-3 py-0.5 text-[11px] text-muted">
-          <svg viewBox="0 0 16 16" className="size-3 shrink-0">
-            <rect x="3.5" y="7" width="9" height="6.5" rx="1.5" fill="none" stroke="currentColor" strokeWidth="1.2" />
-            <path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2" fill="none" stroke="currentColor" strokeWidth="1.2" />
-          </svg>
-          <span className="truncate">{address}</span>
-        </div>
-        <div className="w-[2.6rem]" />
-      </div>
+      <BrowserBar address={address} />
 
       <div className="relative aspect-[39/20] overflow-hidden border-b border-line bg-paper">
         <Image
@@ -116,22 +148,7 @@ function SiteCard({ site }: { site: Site }) {
         <h3 className="mt-3 text-2xl font-semibold leading-[1.2] tracking-[-0.02em]">{site.title}</h3>
         <p className="mt-2 max-w-[60ch] text-sm leading-normal text-muted">{site.description}</p>
 
-        {(site.caseStudy || live) && (
-          <div className="mt-auto flex flex-wrap items-center justify-center gap-x-6 gap-y-2 pt-6">
-            {site.caseStudy && (
-              <a href={site.caseStudy} className={linkClass}>
-                View case study
-                <span className="sr-only">: {site.title}</span>
-              </a>
-            )}
-            {live && (
-              <a href={url} target="_blank" rel="noreferrer" className={linkClass}>
-                Live website
-                <span className="sr-only">: {site.title}</span>
-              </a>
-            )}
-          </div>
-        )}
+        <SiteLinks site={site} url={url} live={live} className="mt-auto flex flex-wrap items-center justify-center gap-x-6 gap-y-2 pt-6" />
       </div>
     </article>
   );

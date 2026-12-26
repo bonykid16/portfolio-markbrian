@@ -37,12 +37,24 @@ export const PROJECTS: Project[] = [
     track: "web",
     year: "2026",
     description:
-      "An independent city guide for Malolos, Bulacan, where the First Philippine Republic was inaugurated in 1899. A heritage editorial with a layered parallax hero, a then-and-now slider and a sepia OpenStreetMap map. Every photo is freely licensed and credited. Built with Next.js, TypeScript and Tailwind CSS.",
+      "An independent city guide for Malolos, Bulacan, where the First Philippine Republic was inaugurated in 1899. A 3D walk through the plaza of Barasoain Church, turnable 3D models of Casa Real and the cathedral, a book of old photographs and an OpenStreetMap map. Every photo is freely licensed and credited. Built with Next.js, TypeScript and Tailwind CSS.",
     caseStudy: "/work/discover-malolos",
     media: {
       type: "site",
       screenshot: "/work/web/discover-malolos-phone.jpg",
       desktopScreenshot: "/work/web/discover-malolos-desktop.jpg",
+      reel: {
+        src: "/work/web/discover-malolos-reel.mp4",
+        poster: "/work/web/discover-malolos-reel.jpg",
+        phone: { src: "/work/web/discover-malolos-reel-phone.mp4", poster: "/work/web/discover-malolos-reel-phone.jpg" },
+        slides: [
+          { src: "/work/case/discover-malolos/phone-hero.jpg", alt: "Home page on a phone: the headline Walk into Malolos above a 3D Barasoain Church" },
+          { src: "/work/case/discover-malolos/phone-home-bell-tower.jpg", alt: "The 3D bell tower on a phone, with the line Up among the bells" },
+          { src: "/work/case/discover-malolos/phone-home-nave.jpg", alt: "Inside Barasoain Church on a phone, with a photograph of the 1898 Malolos Congress" },
+          { src: "/work/case/discover-malolos/phone-page-casa-real-3d.jpg", alt: "A turnable 3D model of Casa Real on a phone" },
+          { src: "/work/case/discover-malolos/phone-page-map.jpg", alt: "The map of Malolos on a phone, with numbered pins for the heritage places" },
+        ],
+      },
       // Replace "#" with the Vercel address once it is live; that adds the "Live website" link.
       url: "#",
     },

@@ -140,8 +140,7 @@ test("unmounting stops the loop", () => {
 test("on the home page one canvas is fixed behind the whole page, not inside the hero", () => {
   media(); // the rise-on-scroll effect also reads the motion preference
   const { container } = render(<Home />);
-  // The only other canvas on the page is the sand scroll's, inside Selected work.
-  const canvases = Array.from(container.querySelectorAll("canvas")).filter((c) => !c.closest("#selected-work"));
+  const canvases = Array.from(container.querySelectorAll("canvas"));
   expect(canvases).toHaveLength(1);
   const canvas = canvases[0];
   expect(canvas).toHaveClass("fixed", "-z-10", "h-lvh");

@@ -457,3 +457,9 @@ main > section + section::before {
     }
   }
 }
+
+/* The three dots of the browser bar on the website cards are the Mac window colours (BIBLE section 4,
+   deliberate exception). They are decoration only; nothing else on the site uses these colours. */
+.bar-dot[data-dot="close"] { background-color: #ff5f57; }
+.bar-dot[data-dot="min"] { background-color: #febc2e; }
+.bar-dot[data-dot="zoom"] { background-color: #28c840; }

@@ -134,8 +134,8 @@ describe("RiseOnScroll", () => {
 
   it("is mounted once on the home page", () => {
     const { container } = render(<Home />);
-    // The scanner has its own observer (no options) that only pauses its scan line; the rise one has a margin.
-    expect(FakeObserver.all.filter((o) => o.options)).toHaveLength(1);
+    // The scanner and the demo reel have their own observers (they only pause a clip); the rise one has a margin.
+    expect(FakeObserver.all.filter((o) => o.options?.rootMargin)).toHaveLength(1);
     const blocks = container.querySelectorAll(".rise");
     expect(blocks.length).toBeGreaterThan(0);
     expect(container.querySelectorAll(".rise.rise-hidden")).toHaveLength(blocks.length);

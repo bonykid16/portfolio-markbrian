@@ -1,8 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
-import { FillLink } from "@/components/FillLink";
-import { RiseOnScroll } from "@/components/RiseOnScroll";
+import { ReelFrames } from "@/components/ReelFrames";
 import { SiteFooter } from "@/components/SiteFooter";
+import { SpecSheet } from "@/components/SpecSheet";
 import { SITE } from "@/content/site";
 import type { CaseChapter, CaseImage, CaseStudyContent } from "@/content/types";
 
@@ -41,15 +41,15 @@ function Chapter({ chapter }: { chapter: CaseChapter }) {
   const tall = images.length === 1 && images[0].height > images[0].width;
 
   return (
-    <section id={chapter.id} aria-labelledby={`${chapter.id}-title`} className="scroll-mt-20 border-t border-line py-16 md:py-24">
-      <div className="rise mx-auto max-w-[60ch] text-center">
-        <h2 id={`${chapter.id}-title`} className="text-[clamp(2rem,4.5vw,3rem)] font-semibold leading-[1.05] tracking-[-0.04em]">
+    <section id={chapter.id} aria-labelledby={`${chapter.id}-title`} className="scroll-mt-20 border-t border-line py-12 md:py-16">
+      <div className="mx-auto max-w-3xl text-center">
+        <h2 id={`${chapter.id}-title`} className="text-balance text-2xl font-semibold leading-tight tracking-[-0.03em] md:text-3xl">
           {chapter.title}
         </h2>
         {(chapter.when || chapter.pending) && (
           <p className="mt-4 text-sm text-muted">{chapter.pending ? "Coming soon" : chapter.when}</p>
         )}
-        <div className="mt-6 flex flex-col gap-4 text-[17px] leading-[1.65]">
+        <div className="mx-auto mt-3 flex max-w-[60ch] flex-col gap-4 text-[17px] leading-[1.65]">
           {chapter.paragraphs.map((p) => (
             <p key={p.slice(0, 32)}>{p}</p>
           ))}
@@ -68,12 +68,12 @@ function Chapter({ chapter }: { chapter: CaseChapter }) {
 
       {images.length > 0 && (
         <div
-          className={`mt-12 grid grid-cols-1 gap-8 ${tall ? "mx-auto max-w-md" : ""} ${
+          className={`mt-8 grid grid-cols-1 gap-8 ${tall ? "mx-auto max-w-md" : ""} ${
             images.length > 1 ? "md:grid-cols-2 md:items-start" : ""
           }`}
         >
-          {images.map((image, i) => (
-            <div key={image.src} className={`rise ${i % 2 ? "rise-late" : ""}`}>
+          {images.map((image) => (
+            <div key={image.src}>
               <Shot image={image} sizes={images.length > 1 ? "(max-width: 768px) 90vw, 30rem" : "(max-width: 768px) 90vw, 60rem"} />
             </div>
           ))}
@@ -81,9 +81,9 @@ function Chapter({ chapter }: { chapter: CaseChapter }) {
       )}
 
       {chapter.phones && (
-        <div className="mx-auto mt-12 grid max-w-lg grid-cols-2 gap-6">
-          {chapter.phones.map((image, i) => (
-            <div key={image.src} className={`rise ${i % 2 ? "rise-late" : ""}`}>
+        <div className="mx-auto mt-8 grid max-w-lg grid-cols-2 gap-6">
+          {chapter.phones.map((image) => (
+            <div key={image.src}>
               <Shot image={image} sizes="(max-width: 768px) 45vw, 15rem" />
             </div>
           ))}
@@ -117,31 +117,15 @@ export function CaseStudy({ study }: { study: CaseStudyContent }) {
           <p className="mt-6 text-[17px] leading-[1.65] text-muted">{study.summary}</p>
         </div>
 
-        <dl className="mx-auto mt-12 grid max-w-3xl gap-6 text-center sm:grid-cols-2">
-          {study.facts.map((fact) => (
-            <div key={fact.label}>
-              <dt className="text-sm text-muted">{fact.label}</dt>
-              <dd className="mt-1 text-[15px] font-medium leading-normal">{fact.value}</dd>
-            </div>
-          ))}
-        </dl>
-
-        {study.code && (
-          <div className="mt-8 flex justify-center">
-            <FillLink
-              href={study.code}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex min-h-11 items-center rounded-full border border-ink px-6 text-sm font-medium motion-safe:transition-colors hover:text-paper focus-visible:text-paper focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
-            >
-              View the code on GitHub
-            </FillLink>
+        {/* The same top for every case study: the demo reel beside the fixed spec sheet. */}
+        <div data-case-top className="mt-12 grid gap-10 md:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] md:items-start">
+          <div className="overflow-hidden rounded-2xl border border-line md:sticky md:top-24">
+            <ReelFrames reel={study.reel} />
           </div>
-        )}
-
-        <div className="mt-12 pb-16 md:pb-24">
-          <Shot image={study.cover} sizes="(max-width: 768px) 90vw, 60rem" priority />
+          <SpecSheet spec={study.spec} code={study.code} />
         </div>
+
+        <div className="pb-12 md:pb-16" />
 
         <nav aria-label="Steps" className="border-t border-line py-12">
           <ol className="mx-auto flex max-w-3xl flex-wrap justify-center gap-2">
@@ -164,7 +148,6 @@ export function CaseStudy({ study }: { study: CaseStudyContent }) {
       </main>
 
       <SiteFooter />
-      <RiseOnScroll />
     </>
   );
 }

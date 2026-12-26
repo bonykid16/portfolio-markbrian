@@ -183,3 +183,135 @@ test("a test project says so, and that it is not hosted", () => {
   expect(within(card).getByRole("link", { name: /View case study/ })).toHaveAttribute("href", "/work/test");
   expect(within(card).queryByRole("link", { name: /Live website/ })).toBeNull();
 });
+
+const reelSite: Project = {
+  id: "reel-site",
+  title: "Reel site",
+  track: "web",
+  description: "The long story of a site.",
+  year: "2026",
+  caseStudy: "/work/reel-site",
+  media: {
+    type: "site",
+    screenshot: "/s.png",
+    desktopScreenshot: "/s-desktop.png",
+    url: "https://reel.example.com/",
+    reel: { src: "/reel.mp4", poster: "/reel.jpg", phone: { src: "/phone.mp4", poster: "/phone.jpg" } },
+  },
+};
+
+test("a site with a demo reel shows only the reel, with no words on the card but its links", () => {
+  render(<SelectedWork projects={[reelSite, liveSite]} />);
+  const [card] = within(websites()).getAllByRole("listitem");
+  const video = card.querySelector("video")!;
+  expect(video.getAttribute("src")).toBe("/reel.mp4");
+  expect(video.getAttribute("poster")).toBe("/reel.jpg");
+  expect(video.muted).toBe(true);
+  expect(video).toHaveAttribute("loop");
+  expect(card.querySelector("img")).toBeNull();
+  // The title stays for screen readers; the description, tags and year are not on this card.
+  expect(within(card).getByRole("heading", { level: 3, name: "Reel site" })).toHaveClass("sr-only");
+  for (const text of ["The long story of a site.", "2026", "Website"]) {
+    expect(within(card).queryByText(text)).toBeNull();
+  }
+  // The links are still there, and they are visible.
+  const study = within(card).getByRole("link", { name: /View case study/ });
+  expect(study).toHaveAttribute("href", "/work/reel-site");
+  expect(study).not.toHaveClass("sr-only");
+  expect(within(card).getByRole("link", { name: /Live website/ })).toHaveAttribute("href", "https://reel.example.com/");
+});
+
+test("a reel card takes both columns, and the other cards keep one", () => {
+  render(<SelectedWork projects={[reelSite, liveSite]} />);
+  const [first, second] = within(websites()).getAllByRole("listitem");
+  expect(first).toHaveClass("md:col-span-2");
+  expect(second).not.toHaveClass("md:col-span-2");
+});
+
+test("the reel card has the same browser bar as the other cards, above the video", () => {
+  render(<SelectedWork projects={[reelSite, liveSite]} />);
+  const [card] = within(websites()).getAllByRole("listitem");
+  const bar = card.querySelector('[aria-hidden="true"].border-b.bg-surface')!;
+  expect(bar).not.toBeNull();
+  expect(bar).toHaveTextContent("reel.example.com");
+  expect(bar.querySelectorAll(".size-2\\.5.rounded-full")).toHaveLength(3);
+  expect(bar.compareDocumentPosition(card.querySelector("video")!) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+});
+
+test("the three dots of every browser bar are the close, minimise and zoom dots, in that order", () => {
+  const { container } = render(<SelectedWork projects={[reelSite, liveSite, sampleSite]} />);
+  const dotLists = [...container.querySelectorAll('[data-dot="close"]')].map((dot) => dot.parentElement!);
+  expect(dotLists).toHaveLength(3);
+  dotLists.forEach((dots) => {
+    expect([...dots.children].map((d) => d.getAttribute("data-dot"))).toEqual(["close", "min", "zoom"]);
+    [...dots.children].forEach((d) => expect(d).toHaveClass("bar-dot"));
+  });
+});
+
+test("a real project that is not online yet says Not hosted, never the sample address", () => {
+  const offline: Project = { ...sampleSite, id: "offline", title: "Offline site", sample: undefined, caseStudy: "/work/offline" };
+  render(<SelectedWork projects={[offline]} />);
+  const card = within(websites()).getByRole("listitem");
+  expect(within(card).getByText("Not hosted")).toBeInTheDocument();
+  expect(within(card).queryByText("your-business.com")).toBeNull();
+});
+
+test("a reel with a phone version shows it in the corner of the desktop reel, on wide screens only", () => {
+  render(<SelectedWork projects={[reelSite, liveSite]} />);
+  const [card] = within(websites()).getAllByRole("listitem");
+  const [desktop, phone] = card.querySelectorAll("video");
+  expect(desktop.getAttribute("src")).toBe("/reel.mp4");
+  expect(phone.getAttribute("src")).toBe("/phone.mp4");
+  expect(phone.getAttribute("poster")).toBe("/phone.jpg");
+  expect(phone.muted).toBe(true);
+  expect(phone).toHaveAttribute("loop");
+  expect(phone).toHaveAttribute("aria-hidden", "true");
+  // Both videos share one box, so the phone sits on top of the desktop reel; it is hidden below md.
+  const frame = phone.parentElement!;
+  expect(frame).toHaveClass("hidden", "md:block", "absolute");
+  expect(frame.parentElement).toBe(desktop.parentElement);
+  expect(frame.parentElement).toHaveClass("relative");
+  expect(frame.className).not.toMatch(/shadow|gradient/);
+});
+
+test("a reel without a phone version has no second video", () => {
+  const plain: Project = { ...reelSite, id: "plain", media: { ...(reelSite.media as { type: "site"; screenshot: string; url: string }), reel: { src: "/r.mp4", poster: "/r.jpg" } } };
+  render(<SelectedWork projects={[plain]} />);
+  expect(within(websites()).getByRole("listitem").querySelectorAll("video")).toHaveLength(1);
+});
+
+test("with phone slides, a phone swaps the desktop reel for a swipe row, and wide screens keep the desktop reel", () => {
+  const slidesSite: Project = {
+    ...reelSite,
+    id: "slides-site",
+    media: {
+      ...(reelSite.media as { type: "site"; screenshot: string; url: string }),
+      reel: {
+        src: "/reel.mp4",
+        poster: "/reel.jpg",
+        phone: { src: "/phone.mp4", poster: "/phone.jpg" },
+        slides: [
+          { src: "/s1.jpg", alt: "First slide on a phone" },
+          { src: "/s2.jpg", alt: "Second slide on a phone" },
+        ],
+      },
+    },
+  };
+  render(<SelectedWork projects={[slidesSite]} />);
+  const card = within(websites()).getByRole("listitem");
+  const row = within(card).getByRole("region", { name: /swipe/i });
+  expect(row.parentElement).toHaveClass("md:hidden");
+  // On a phone this card takes the whole row, so its slides are big enough to read.
+  expect(card).toHaveClass("w-full", "md:col-span-2");
+  expect(card).not.toHaveClass("w-[85%]");
+  const desktop = card.querySelector('video[src="/reel.mp4"]')!;
+  expect(desktop.closest(".hidden.md\\:block")).not.toBeNull();
+  expect(card.querySelector('video[src="/phone.mp4"]')).not.toBeNull();
+});
+
+test("without phone slides, the reel is shown the same on every screen", () => {
+  render(<SelectedWork projects={[reelSite]} />);
+  const card = within(websites()).getByRole("listitem");
+  expect(screen.queryByRole("region", { name: /swipe/i })).toBeNull();
+  expect(card.querySelector('video[src="/reel.mp4"]')!.closest(".hidden")).toBeNull();
+});

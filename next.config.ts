@@ -3,6 +3,11 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   /* config options here */
   cacheComponents: true,
+  images: {
+    // Pictures in public/ are sometimes replaced under the same name (new screenshots). The default keeps the
+    // old optimised copy for four hours; one minute lets the new picture through quickly.
+    minimumCacheTTL: 60,
+  },
   partialPrefetching: true,
   turbopack: {
     rules: {

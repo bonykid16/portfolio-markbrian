@@ -122,7 +122,11 @@ test("on phones the website cards are a swipe row, not a long stack", () => {
   render(<SelectedWork />);
   const list = screen.getByRole("list", { name: "Websites" });
   expect(list).toHaveClass("flex", "snap-x", "snap-mandatory", "overflow-x-auto", "md:grid", "md:grid-cols-2");
-  for (const li of list.children) expect(li).toHaveClass("shrink-0", "snap-start", "w-[85%]", "md:w-auto");
+  for (const li of list.children) {
+    expect(li).toHaveClass("min-w-0", "shrink-0", "snap-start", "md:w-auto");
+    // A card whose phone swipe row needs room takes the whole row; the others leave a peek of the next card.
+    expect(li.className).toMatch(/\bw-full\b|w-\[85%\]/);
+  }
 });
 
 test("the tool logos sit closer together on phones and keep their size", () => {

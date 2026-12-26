@@ -7,6 +7,75 @@ How to add a version: commit the work, write a section here (date, what changed,
 to know), then tag it, for example `git tag -a v2.2 -m "v2.2: short summary"` and `git push origin v2.2`.
 Only `git push origin v2` publishes the live site.
 
+## Unreleased (after v2.3)
+
+Not tagged yet.
+
+### Changed
+- **On phones, the Malolos card is a swipe row.** The card takes the whole row and shows the 9:16 phone reel
+  first, then five phone screenshots (home, bell tower, nave, Casa Real in 3D, map), snapping to the centre
+  with dots under it. Nothing slides by itself. Only the first slide loads at once; the rest load as they come
+  near. The PC reel with the phone in its corner stays for wide screens (768px and up). Checked for sideways
+  page scrolling at 320, 360, 375, 390, 414, 600, 767, 768 and 1024px: none. A swipe inside it does not carry on
+  into the row of cards (it stops at its ends; swipe from the bar or the link to move on).
+- **Replaced pictures show up within a minute.** `images.minimumCacheTTL` is 60 seconds (the default is four
+  hours), because new screenshots under the same file name kept showing the old picture.
+- **Discover Malolos now shows its new design.** The screenshots are replaced with the ones in
+  `D:\AI Website\Malolos website\demo\screenshots` (same file names for the direct replacements: the home hero,
+  credits, map, explore, food and phone hero, plus the card's desktop and phone screenshots). The 3D bell tower,
+  nave, Casa Real, cathedral and the book of old photographs are new files. The chapters that described the old
+  design are rewritten ("A 3D walk through the plaza", "3D landmarks and old photographs", "On phones"), as are
+  the captions, alt text and the project description. A test now checks that each jpg is the size its content
+  says, and that nothing mentions the old parallax, then-and-now or layered design. The old pictures that are
+  no longer used (sky and church layers, then-and-now, mosaic, people, culture, phone-next) are still in the folder.
+- **Chapter text no longer rises on scroll** in case studies, and chapter headings are smaller with balanced
+  wrapping, so a title is one line and a last word never drops alone to the next line.
+- **Case studies are shorter again.** The old static front-page picture under the reel is gone (the `cover`
+  field is removed), each study has five chapters at most (Discover Malolos 7 to 5, Faith store 9 to 5; the
+  concept, pages, database, checkout and safety chapters are cut, and the Malolos sections show two pictures),
+  and the spec sheet is compact: Role and Status, and Fonts and Made with, sit two to a line. The Malolos page
+  went from about 8,700px tall to about 5,200px. The old content is still in git history.
+- **Case studies are short and visual.** Timeline is gone from the spec sheet. Every chapter is now a heading,
+  one short sentence and its pictures; the brief, planning, motion, checks, deployment and "what's next" text
+  chapters are removed, along with the bullet lists and dates. Discover Malolos went from 12 chapters to 7 and
+  Faith store from 11 to 9. Tests enforce one sentence of at most 170 characters, no dates or bullets, and at
+  least one picture per chapter. The old long text is still in git history.
+- **One format for every case study.** The top of each case study page is now the demo reel (PC with the phone in
+  its corner) on the left, and a fixed spec sheet on the right: objective, role, timeline, status, fonts, colours
+  (swatches with name and hex), stack, made with and skills, plus the code link. On wide screens the reel stays in
+  view while the spec is read; on phones the reel comes first. A project with no reel shows a "Demo reel coming
+  soon" placeholder in both frames. The step-by-step story is unchanged and optional. Discover Malolos and Faith
+  store are migrated; Malolos says "Claude Opus 5.6" and its real palette, and its skills row is empty until Mark
+  lists them. Design and plan: `docs/superpowers/specs` and `docs/superpowers/plans`.
+- **The browser bar is back on the Malolos reel card**, above the video, and the three dots on every website
+  card are now the Mac window colours (red, yellow, green). It is the fifth deliberate exception in `BIBLE.md`.
+  The bar is one component now (`components/BrowserBar.tsx`) used by both kinds of card. The address on a real
+  project that is not online yet says "Not hosted" instead of the sample address "your-business.com".
+- **The Discover Malolos card in "Selected work" is its demo reel.** The card now takes both columns and shows
+  the 16:9 reel (29 seconds, silent, looping) with only the "View case study" link under it: no title, summary,
+  tags or year on screen (the title stays for screen readers). It plays while it is on screen and stays on its
+  poster with reduced motion or saved data. The file is a 4.5 MB 1280x720 copy of the 33 MB original in
+  `D:\AI Website\Malolos website\demo\reel`. A site gets this with `media.reel` in `content/projects.ts`;
+  sites without a reel keep the picture card.
+  On wide screens the tall 9:16 version (1.4 MB, 360x640) sits in the corner of the reel inside a small black
+  phone frame; on phones it is hidden, so only the desktop reel loads.
+- **The Animated reels key plays the Fresca Cola ad on the scanner's screen**, edge to edge, instead of the small
+  phone sketch. The title and description on that screen are hidden from the eye (kept for screen readers) and
+  the "Now showing" readout and corners turn white. It is a muted, looping 960x540 copy without sound
+  (`fresca-cola-screen.mp4`, 3.3 MB). It plays only while the scanner is on screen and that key is selected,
+  and stays on its poster with reduced motion or saved data. The other three keys are unchanged.
+- **The scanner in "What I make" is black metal and a small 3D model.** Brushed black aluminium with a thick
+  edge, black screws, a knurled black dial and dark keys; the screen stays paper-white so the text and sketches
+  keep their contrast. With a mouse on a screen 768px wide or more, it turns up to 5 degrees toward the pointer
+  (perspective, transform only) and the screen, dial and keys sit in front of the body so they shift as it turns.
+  Phones, touch screens and reduced motion get it flat. (`app/scanner.css`, `components/Services.tsx`.)
+
+### Removed
+- **The sand scroll in "Selected work".** That section is back to the soft rise everyone else gets. The files
+  `SandReveal.tsx`, `sandScroll.ts` and `sandAvailable.ts`, their tests and the fourth exception in `BIBLE.md`
+  are gone. It is still in version `v2.2` if it is ever wanted again (`git checkout v2.2`).
+- The contact card shadow is now the fourth deliberate exception in `BIBLE.md` (it was the fifth).
+
 ## v2.3 (2026-12-25)
 
 Tag `v2.3`, commit `f7eead4`.
