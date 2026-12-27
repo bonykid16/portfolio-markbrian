@@ -11,7 +11,29 @@ Only `git push origin v2` publishes the live site.
 
 Not tagged yet.
 
+### Added
+- **EarthBloom is in Selected work, with a case study.** A reel card like the Malolos one (39 seconds, silent;
+  5.3 MB for PC, 3.0 MB for phone) with a swipe row of the phone reel and five screenshots on phones, and a page at
+  `/work/earthbloom` with five chapters. It sits after Discover Malolos. The charity is fictional and the site is
+  not hosted; the page says both. `made with` and `skills` are left out until Mark confirms them. The pictures and
+  the full-quality reel come from `D:\AI Website\Earthbloom\portfolio`.
+
+### Fixed
+- **The home page is no longer wider than the phone.** The hidden screen reader words in the website cards escaped
+  the swipe row and stretched the page (390px to 478px, more with every card added). The row is now `relative`, so it
+  clips them. Check for this with `documentElement.scrollWidth` against `clientWidth`: on phones `innerWidth` grows too.
+
 ### Changed
+- **Faith store has a walkthrough reel (PC only for now).** The Selected work card is now a reel card like
+  Malolos and EarthBloom, and the case study shows the video instead of the "coming soon" placeholder. 50 seconds,
+  silent, 1280x720, 2.7 MB, from `D:\AI Website\Ecommerce\docs\showcase\faith-store-walkthrough.mp4`
+  (1920x1080, 17 MB, left untouched). There is no phone corner and no swipe row yet: when the phone version is
+  ready, add `phone` and `slides` to its `reel` in `content/projects.ts` and `content/case-faith-store.ts`.
+- **Discover Malolos has the new walkthrough reel.** The card and the case study now play the 78-second
+  walkthrough instead of the short reel: 1280x720 for PC (7.0 MB) and 540x960 for phone (5.0 MB), silent, taken from
+  the 1920x1080 and 1080x1920 originals in `D:\AI Website\Malolos website\demo\reel` (108 MB and 65 MB, which are
+  far too heavy for a web page and are left untouched). Same layout as EarthBloom. The old reel files are removed.
+  The reel size limit in the test is now 8 MB because the walkthrough is twice as long as the other reels.
 - **On phones, the Malolos card is a swipe row.** The card takes the whole row and shows the 9:16 phone reel
   first, then five phone screenshots (home, bell tower, nave, Casa Real in 3D, map), snapping to the centre
   with dots under it. Nothing slides by itself. Only the first slide loads at once; the rest load as they come

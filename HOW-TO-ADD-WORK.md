@@ -116,7 +116,7 @@ Mahalaga: sa `src`, `poster`, `srcs`, `screenshot` at `desktopScreenshot`, **huw
 
 ### Case study (ang kuwento ng isang website)
 
-Ang mga salita at larawan ng case study ay nasa `content\case-faith-store.ts` at `content\case-discover-malolos.ts`. Iisa ang itsura ng lahat, galing sa `components\CaseStudy.tsx`. Para sa bago: kopyahin ang isang `case-....ts` at ang maliit na `page.tsx` sa `app\work\faith-store\`, palitan ang laman, ilagay ang mga larawan sa `public\work\case\pangalan-ng-site\`, at ilagay ang `caseStudy: "/work/pangalan-ng-site"` sa project.
+Ang mga salita at larawan ng case study ay nasa `content\case-faith-store.ts`, `content\case-discover-malolos.ts` at `content\case-earthbloom.ts`. Iisa ang itsura ng lahat, galing sa `components\CaseStudy.tsx`. Para sa bago: kopyahin ang isang `case-....ts` at ang maliit na `page.tsx` sa `app\work\faith-store\`, palitan ang laman, ilagay ang mga larawan sa `public\work\case\pangalan-ng-site\`, at ilagay ang `caseStudy: "/work/pangalan-ng-site"` sa project.
 
 ### Mga tools
 

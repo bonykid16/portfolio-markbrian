@@ -31,9 +31,9 @@ export const CASE: CaseStudyContent = {
     madeWith: "Claude Opus 5.6",
   },
   reel: {
-    src: "/work/web/discover-malolos-reel.mp4",
-    poster: "/work/web/discover-malolos-reel.jpg",
-    phone: { src: "/work/web/discover-malolos-reel-phone.mp4", poster: "/work/web/discover-malolos-reel-phone.jpg" },
+    src: "/work/web/discover-malolos-walkthrough.mp4",
+    poster: "/work/web/discover-malolos-walkthrough.jpg",
+    phone: { src: "/work/web/discover-malolos-walkthrough-phone.mp4", poster: "/work/web/discover-malolos-walkthrough-phone.jpg" },
   },
   code: "https://github.com/bonykid16/discover-malolos",
   chapters: [

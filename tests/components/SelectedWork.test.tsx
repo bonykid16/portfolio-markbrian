@@ -315,3 +315,9 @@ test("without phone slides, the reel is shown the same on every screen", () => {
   expect(screen.queryByRole("region", { name: /swipe/i })).toBeNull();
   expect(card.querySelector('video[src="/reel.mp4"]')!.closest(".hidden")).toBeNull();
 });
+
+test("the swipe row holds its cards' hidden words, so they cannot make a phone page wider", () => {
+  // Screen reader text is absolutely placed. It is only clipped by a scrolling row that is positioned itself.
+  render(<SelectedWork projects={[liveSite, sampleSite]} />);
+  expect(websites()).toHaveClass("relative", "overflow-x-auto");
+});

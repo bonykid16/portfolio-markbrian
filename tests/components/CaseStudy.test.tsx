@@ -4,14 +4,17 @@ import type { ComponentType } from "react";
 import { render, screen } from "@testing-library/react";
 import { CaseStudy } from "@/components/CaseStudy";
 import MalolosPage from "@/app/work/discover-malolos/page";
+import EarthbloomPage from "@/app/work/earthbloom/page";
 import FaithPage from "@/app/work/faith-store/page";
 import { CASE } from "@/content/case-discover-malolos";
+import { EARTHBLOOM_CASE } from "@/content/case-earthbloom";
 import { FAITH_CASE } from "@/content/case-faith-store";
 import { PROJECTS } from "@/content/projects";
 import type { CaseChapter, CaseImage, CaseStudyContent } from "@/content/types";
 
 const STUDIES: [string, ComponentType, CaseStudyContent][] = [
   ["discover-malolos", MalolosPage, CASE],
+  ["earthbloom", EarthbloomPage, EARTHBLOOM_CASE],
   ["faith-store", FaithPage, FAITH_CASE],
 ];
 
@@ -153,8 +156,16 @@ test("Discover Malolos says it was made with Claude Opus 5.6, shows its real pal
 });
 
 test("a study with no reel shows its placeholder at the PC and phone frames", () => {
-  const { container } = render(<FaithPage />);
+  const { container } = render(<CaseStudy study={{ ...FAITH_CASE, reel: undefined }} />);
   expect(container.querySelector("[data-phone-placeholder]")).not.toBeNull();
+  expect(screen.getByText("Demo reel coming soon")).toBeInTheDocument();
+});
+
+test("a reel with only the PC video shows no phone frame and no phone placeholder yet", () => {
+  const { container } = render(<FaithPage />);
+  expect(container.querySelector("video")!.getAttribute("src")).toBe("/work/web/faith-store-walkthrough.mp4");
+  expect(container.querySelectorAll("video")).toHaveLength(1);
+  expect(container.querySelector("[data-phone-placeholder]")).toBeNull();
 });
 
 describe.each(STUDIES)("%s: short and visual", (_id, _Page, study) => {
@@ -263,6 +274,30 @@ describe("Discover Malolos describes the new design", () => {
       for (const image of [...(chapter.images ?? []), ...(chapter.phones ?? [])]) {
         expect(image.alt.length, image.src).toBeGreaterThan(25);
       }
+    }
+  });
+});
+
+describe("EarthBloom", () => {
+  test("says the charity is fictional and that the site is not hosted", () => {
+    expect(EARTHBLOOM_CASE.summary).toMatch(/fictional/);
+    expect(EARTHBLOOM_CASE.spec.status).toMatch(/not hosted/);
+    expect(PROJECTS.find((p) => p.id === "earthbloom")!.description).toMatch(/fictional/);
+  });
+
+  test("made with and skills stay out until the owner confirms them", () => {
+    expect(EARTHBLOOM_CASE.spec.madeWith).toBeUndefined();
+    expect(EARTHBLOOM_CASE.spec.skills).toBeUndefined();
+  });
+
+  test("its card has the same reel as its page, and phone slides that exist and are described", () => {
+    const { media } = PROJECTS.find((p) => p.id === "earthbloom")!;
+    if (media.type !== "site") throw new Error("not a website");
+    expect(media.reel).toMatchObject(EARTHBLOOM_CASE.reel!);
+    expect(media.reel!.slides).toHaveLength(5);
+    for (const slide of media.reel!.slides!) {
+      expect(jpegSize(join(process.cwd(), "public", slide.src)), slide.src).toEqual({ width: 780, height: 1688 });
+      expect(slide.alt.length, slide.src).toBeGreaterThan(25);
     }
   });
 });

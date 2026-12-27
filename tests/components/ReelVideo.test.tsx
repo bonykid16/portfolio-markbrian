@@ -97,7 +97,7 @@ test("the reel file and its poster exist and are small enough for a phone", asyn
   }
   expect(reels.length).toBeGreaterThan(0);
   for (const reel of reels) {
-    expect(statSync(join(process.cwd(), "public", reel.src)).size).toBeLessThan(6 * 1024 * 1024);
+    expect(statSync(join(process.cwd(), "public", reel.src)).size).toBeLessThan(8 * 1024 * 1024);
     expect(statSync(join(process.cwd(), "public", reel.poster)).size).toBeGreaterThan(1000);
   }
 });

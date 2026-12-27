@@ -51,7 +51,7 @@ export function SelectedWork({ projects = PROJECTS }: { projects?: Project[] }) 
             {/* A swipe row on phones, so four cards do not become four screens of scrolling. */}
             <ul
               aria-labelledby="websites-heading"
-              className="-mx-5 mt-8 flex snap-x snap-mandatory scroll-px-5 gap-4 overflow-x-auto overflow-y-hidden px-5 pb-1 md:mx-0 md:grid md:grid-cols-2 md:gap-8 md:overflow-visible md:px-0 md:pb-0"
+              className="relative -mx-5 mt-8 flex snap-x snap-mandatory scroll-px-5 gap-4 overflow-x-auto overflow-y-hidden px-5 pb-1 md:mx-0 md:grid md:grid-cols-2 md:gap-8 md:overflow-visible md:px-0 md:pb-0"
             >
               {sites.map((site, i) => (
                 <li key={site.id} className={`${i % 2 ? "rise rise-late" : "rise"} min-w-0 shrink-0 snap-start md:w-auto ${site.media.reel?.slides ? "w-full" : "w-[85%]"}${site.media.reel ? " md:col-span-2" : ""}`}>
