@@ -100,9 +100,9 @@ Ang poster ay kapareho ng hugis ng video: mga 1600x900 kung pahiga, 900x1600 kun
   title: "Barangay clinic website",
   track: "web",
   description: "Site na may schedule at mapa.",
-  year: "2026", // opsyonal: lalabas sa card
+  year: "2026", // opsyonal: hindi lumalabas sa website card
   caseStudy: "https://halimbawa.com/kwento", // opsyonal: dagdag na link na "View case study"
-  testProject: true, // opsyonal: para sa site na tapos na pero hindi inilagay online ("Test project", "Not hosted"). Gawing "#" ang url.
+  testProject: true, // opsyonal: para sa site na tapos na pero hindi inilagay online ("Not hosted" ang lalabas sa address). Gawing "#" ang url.
   media: {
     type: "site",
     screenshot: "/work/web/clinic-phone.jpg", // screenshot ng site sa phone (patayo); ginagamit kung walang desktopScreenshot
@@ -130,7 +130,7 @@ Puwedeng walang `logo` (pangalan lang ang lalabas).
 
 ### Ang mga sample
 
-Ang mga project na may `sample: true` ay placeholder lang. May tatak itong **"Sample"** sa card (sa website at sa video). Burahin mo ang mga ito habang dumarami ang tunay mong gawa. **Huwag i-publish ang site kung puro sample pa lang ang laman.**
+Ang mga project na may `sample: true` ay placeholder lang. Sa video, may tatak itong **"Sample"**. Sa website, ang pangalan sa tab ang tanging tatak, kaya dapat nagsisimula sa **"Sample"** ang `title`. Burahin mo ang mga ito habang dumarami ang tunay mong gawa. **Huwag i-publish ang site kung puro sample pa lang ang laman.**
 
 Kapag walang website at walang video na project, nawawala ang buong **Selected work** section.
 

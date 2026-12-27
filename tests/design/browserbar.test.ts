@@ -13,6 +13,16 @@ function files(dir: string, ext: RegExp): string[] {
   });
 }
 
+describe("the charcoal browser window (a deliberate exception)", () => {
+  it("is used only by the browser window on the website cards", () => {
+    expect(globals).toMatch(/--color-chrome: #1c1c1e;/);
+    const users = [...files("components", /\.tsx$/), ...files("app", /\.tsx$/)].filter((f) =>
+      /-chrome(-bar|-text)?\b/.test(readFileSync(join(root, f), "utf8")),
+    );
+    expect(users).toEqual([join("components", "BrowserBar.tsx")]);
+  });
+});
+
 describe("the window dots on the website cards (a deliberate exception)", () => {
   it("are the three Mac window colours, set in globals.css on .bar-dot", () => {
     expect(globals).toMatch(/\.bar-dot\[data-dot="close"\]\s*\{[^}]*#ff5f57/i);

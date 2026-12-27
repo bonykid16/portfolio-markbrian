@@ -68,12 +68,10 @@ test("the site shows every website in the project list", () => {
   expect(within(websites()).getByRole("heading", { level: 3, name: "Discover Malolos" })).toBeInTheDocument();
 });
 
-test("a website card shows its address, label, year, title and links", () => {
+test("a website shows its address, title and links", () => {
   render(<SelectedWork projects={[liveSite]} />);
   const card = within(websites()).getByRole("listitem");
   expect(within(card).getByText("bakery.example.com")).toBeInTheDocument();
-  expect(within(card).getByText("Website")).toBeInTheDocument();
-  expect(within(card).getByText("2026")).toBeInTheDocument();
   expect(within(card).getByRole("heading", { level: 3, name: "Bakery site" })).toBeInTheDocument();
   expect(within(card).getByAltText("Bakery site, home page").getAttribute("src")).toContain("s-desktop.png");
   expect(within(card).getByRole("link", { name: /View case study/ })).toHaveAttribute("href", "/work/bakery");
@@ -83,11 +81,17 @@ test("a website card shows its address, label, year, title and links", () => {
   );
 });
 
-test("a sample site is tagged and has no links", () => {
+test("a website is only its browser window: no card around it and no words under it", () => {
   render(<SelectedWork projects={[sampleSite]} />);
   const card = within(websites()).getByRole("listitem");
-  expect(within(card).getByText("Sample")).toBeInTheDocument();
+  expect(card.querySelector("article")!.className).not.toMatch(/border|bg-/);
+  expect(within(card).getByRole("heading", { level: 3, name: "Sample site" })).toHaveClass("sr-only");
+  for (const text of ["A menu page.", "Website", "Sample"]) expect(within(card).queryByText(text)).toBeNull();
   expect(within(card).queryByRole("link")).toBeNull();
+});
+
+test("every sample website says Sample in its name, because the name on the tab is its only label", () => {
+  for (const p of PROJECTS.filter((x) => x.sample && x.track === "web")) expect(p.title, p.id).toMatch(/^Sample /);
 });
 
 test("each website card has a decorative browser bar with three dots and the address", () => {
@@ -95,12 +99,13 @@ test("each website card has a decorative browser bar with three dots and the add
   const cards = within(websites()).getAllByRole("listitem");
   const expected = ["bakery.example.com", "your-business.com"];
   cards.forEach((card, i) => {
-    const bar = card.querySelector('[aria-hidden="true"].border-b.bg-surface');
-    expect(bar).not.toBeNull();
-    const dots = bar!.querySelectorAll(".size-2\\.5.rounded-full");
-    expect(dots).toHaveLength(3);
-    const pill = bar!.querySelector(".rounded-full.border.bg-paper");
-    expect(pill).toHaveTextContent(expected[i]);
+    const browser = card.querySelector("[data-browser-window]")!;
+    expect(browser).toHaveClass("bg-chrome");
+    const bar = browser.querySelector(':scope > [aria-hidden="true"]')!;
+    expect(bar.querySelectorAll("[data-dot]")).toHaveLength(3);
+    // The open tab carries the site's name, and the row under it the address.
+    expect(bar).toHaveTextContent(["Bakery site", "Sample site"][i]);
+    expect(bar).toHaveTextContent(expected[i]);
     expect(within(card).getAllByText(expected[i])).toHaveLength(1);
   });
 });
@@ -172,14 +177,12 @@ test("clicking a video opens it in a player that closes again", async () => {
   expect(screen.getByRole("button", { name: "Play Reel A" })).toHaveFocus();
 });
 
-test("a test project says so, and that it is not hosted", () => {
+test("a test project says it is not hosted, never the sample address", () => {
   const testSite: Project = { ...sampleSite, id: "test-site", title: "Test store", sample: undefined, testProject: true, caseStudy: "/work/test" };
   render(<SelectedWork projects={[testSite]} />);
   const card = within(websites()).getByRole("listitem");
-  expect(within(card).getByText("Test project")).toBeInTheDocument();
   expect(within(card).getByText("Not hosted")).toBeInTheDocument();
   expect(within(card).queryByText("your-business.com")).toBeNull();
-  expect(within(card).queryByText("Sample")).toBeNull();
   expect(within(card).getByRole("link", { name: /View case study/ })).toHaveAttribute("href", "/work/test");
   expect(within(card).queryByRole("link", { name: /Live website/ })).toBeNull();
 });
@@ -221,6 +224,17 @@ test("a site with a demo reel shows only the reel, with no words on the card but
   expect(within(card).getByRole("link", { name: /Live website/ })).toHaveAttribute("href", "https://reel.example.com/");
 });
 
+test("the case study button stands on its own under the browser window, not in a card around it", () => {
+  render(<SelectedWork projects={[reelSite]} />);
+  const card = within(websites()).getByRole("listitem");
+  const study = within(card).getByRole("link", { name: "View case study: Reel site" });
+  expect(study.closest("[data-browser-window]")).toBeNull();
+  expect(card.querySelector("article")!.className).not.toMatch(/border|bg-/);
+  // The site's primary button (ink), and the live site is the secondary one (outline).
+  expect(study).toHaveClass("btn-slide", "min-h-11", "rounded-full", "bg-ink", "text-paper");
+  expect(within(card).getByRole("link", { name: "Live website: Reel site" })).toHaveClass("btn-fill", "min-h-11", "rounded-full", "border-ink");
+});
+
 test("a reel card takes both columns, and the other cards keep one", () => {
   render(<SelectedWork projects={[reelSite, liveSite]} />);
   const [first, second] = within(websites()).getAllByRole("listitem");
@@ -231,10 +245,10 @@ test("a reel card takes both columns, and the other cards keep one", () => {
 test("the reel card has the same browser bar as the other cards, above the video", () => {
   render(<SelectedWork projects={[reelSite, liveSite]} />);
   const [card] = within(websites()).getAllByRole("listitem");
-  const bar = card.querySelector('[aria-hidden="true"].border-b.bg-surface')!;
+  const bar = card.querySelector('[data-browser-window] > [aria-hidden="true"]')!;
   expect(bar).not.toBeNull();
   expect(bar).toHaveTextContent("reel.example.com");
-  expect(bar.querySelectorAll(".size-2\\.5.rounded-full")).toHaveLength(3);
+  expect(bar.querySelectorAll("[data-dot]")).toHaveLength(3);
   expect(bar.compareDocumentPosition(card.querySelector("video")!) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
 });
 

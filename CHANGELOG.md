@@ -24,6 +24,12 @@ Not tagged yet.
   clips them. Check for this with `documentElement.scrollWidth` against `clientWidth`: on phones `innerWidth` grows too.
 
 ### Changed
+- **The websites sit in a charcoal browser window.** A dark window with the Mac dots, one tab with the site's name,
+  back, forward and reload, the address, and a thin charcoal edge around the site, in place of the light bar. On
+  phones the swipe row keeps a light background inside the window.
+- **"View case study" is a real button, on its own under the window.** The card around each website is gone,
+  and so are the label, title and description under the samples (the name is on the tab). The link is now the site's primary button (ink, the label rolls on hover) and "Live website" the secondary one. There is more
+  room between one website and the next (64px), so each button clearly belongs to the window above it.
 - **Faith store has a walkthrough reel (PC only for now).** The Selected work card is now a reel card like
   Malolos and EarthBloom, and the case study shows the video instead of the "coming soon" placeholder. 50 seconds,
   silent, 1280x720, 2.7 MB, from `D:\AI Website\Ecommerce\docs\showcase\faith-store-walkthrough.mp4`
