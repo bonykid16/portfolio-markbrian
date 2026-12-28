@@ -214,7 +214,7 @@ test("a study with no reel shows its placeholder at the PC and phone frames", ()
 });
 
 test("a reel with only the PC video shows no phone frame and no phone placeholder yet", () => {
-  const { container } = render(<FaithPage />);
+  const { container } = render(<CaseStudy study={{ ...FAITH_CASE, reel: { ...FAITH_CASE.reel!, phone: undefined } }} />);
   expect(container.querySelector("video")!.getAttribute("src")).toBe("/work/web/faith-store-walkthrough.mp4");
   expect(container.querySelectorAll("[data-case-top] video")).toHaveLength(1);
   expect(container.querySelector("[data-phone-placeholder]")).toBeNull();
@@ -418,14 +418,9 @@ describe("EarthBloom", () => {
     expect(EARTHBLOOM_CASE.spec.skills).toBeUndefined();
   });
 
-  test("its card has the same reel as its page, and phone slides that exist and are described", () => {
+  test("its card has the same reel as its page", () => {
     const { media } = PROJECTS.find((p) => p.id === "earthbloom")!;
     if (media.type !== "site") throw new Error("not a website");
     expect(media.reel).toMatchObject(EARTHBLOOM_CASE.reel!);
-    expect(media.reel!.slides).toHaveLength(5);
-    for (const slide of media.reel!.slides!) {
-      expect(jpegSize(join(process.cwd(), "public", slide.src)), slide.src).toEqual({ width: 780, height: 1688 });
-      expect(slide.alt.length, slide.src).toBeGreaterThan(25);
-    }
   });
 });

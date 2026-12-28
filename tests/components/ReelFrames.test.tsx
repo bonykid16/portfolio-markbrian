@@ -3,7 +3,7 @@ import { ReelFrames } from "@/components/ReelFrames";
 
 const reel = { src: "/r.mp4", poster: "/r.jpg", phone: { src: "/p.mp4", poster: "/p.jpg" } };
 
-test("with a reel, the PC video comes first and the phone sits in its corner, wide screens only", () => {
+test("on wide screens the PC video has the phone in its corner", () => {
   const { container } = render(<ReelFrames reel={reel} />);
   const [pc, phone] = container.querySelectorAll("video");
   expect(pc.getAttribute("src")).toBe("/r.mp4");
@@ -11,13 +11,23 @@ test("with a reel, the PC video comes first and the phone sits in its corner, wi
   const frame = phone.parentElement!;
   expect(frame).toHaveClass("absolute", "hidden", "md:block");
   expect(frame.parentElement).toBe(pc.parentElement);
-  expect(frame.parentElement).toHaveClass("relative");
+  expect(frame.parentElement).toHaveClass("relative", "hidden", "md:block");
   expect(screen.queryByText("Demo reel coming soon")).toBeNull();
 });
 
-test("a reel without a phone version has one video", () => {
+test("on phones the tall phone reel fills the width instead", () => {
+  const { container } = render(<ReelFrames reel={reel} />);
+  const videos = container.querySelectorAll("video");
+  expect(videos).toHaveLength(3);
+  expect(videos[2].getAttribute("src")).toBe("/p.mp4");
+  expect(videos[2]).toHaveClass("aspect-[9/16]", "w-full");
+  expect(videos[2].closest(".md\\:hidden")).not.toBeNull();
+});
+
+test("a reel without a phone version has one video, on every screen", () => {
   const { container } = render(<ReelFrames reel={{ src: "/r.mp4", poster: "/r.jpg" }} />);
   expect(container.querySelectorAll("video")).toHaveLength(1);
+  expect(container.querySelector("video")!.closest(".hidden")).toBeNull();
 });
 
 test("without a reel it shows a placeholder in the PC frame and in the phone frame, with no video", () => {

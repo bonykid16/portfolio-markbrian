@@ -88,13 +88,6 @@ test("the reel file and its poster exist and are small enough for a phone", asyn
   const reels = PROJECTS.flatMap((p) =>
     p.media.type === "site" && p.media.reel ? [p.media.reel, ...(p.media.reel.phone ? [p.media.reel.phone] : [])] : [],
   );
-  const slides = PROJECTS.flatMap((p) => (p.media.type === "site" ? (p.media.reel?.slides ?? []) : []));
-  for (const slide of slides) {
-    const size = statSync(join(process.cwd(), "public", slide.src)).size;
-    expect(size).toBeGreaterThan(1000);
-    expect(size).toBeLessThan(400 * 1024);
-    expect(slide.alt.length).toBeGreaterThan(20);
-  }
   expect(reels.length).toBeGreaterThan(0);
   for (const reel of reels) {
     expect(statSync(join(process.cwd(), "public", reel.src)).size).toBeLessThan(8 * 1024 * 1024);

@@ -47,13 +47,6 @@ export const PROJECTS: Project[] = [
         src: "/work/web/discover-malolos-walkthrough.mp4",
         poster: "/work/web/discover-malolos-walkthrough.jpg",
         phone: { src: "/work/web/discover-malolos-walkthrough-phone.mp4", poster: "/work/web/discover-malolos-walkthrough-phone.jpg" },
-        slides: [
-          { src: "/work/case/discover-malolos/phone-hero.jpg", alt: "Home page on a phone: the headline Walk into Malolos above a 3D Barasoain Church" },
-          { src: "/work/case/discover-malolos/phone-home-bell-tower.jpg", alt: "The 3D bell tower on a phone, with the line Up among the bells" },
-          { src: "/work/case/discover-malolos/phone-home-nave.jpg", alt: "Inside Barasoain Church on a phone, with a photograph of the 1898 Malolos Congress" },
-          { src: "/work/case/discover-malolos/phone-page-casa-real-3d.jpg", alt: "A turnable 3D model of Casa Real on a phone" },
-          { src: "/work/case/discover-malolos/phone-page-map.jpg", alt: "The map of Malolos on a phone, with numbered pins for the heritage places" },
-        ],
       },
       // Replace "#" with the Vercel address once it is live; that adds the "Live website" link.
       url: "#",
@@ -75,13 +68,6 @@ export const PROJECTS: Project[] = [
         src: "/work/web/earthbloom-reel.mp4",
         poster: "/work/web/earthbloom-reel.jpg",
         phone: { src: "/work/web/earthbloom-reel-phone.mp4", poster: "/work/web/earthbloom-reel-phone.jpg" },
-        slides: [
-          { src: "/work/case/earthbloom/phone-noon-the-forest.jpg", alt: "The opening on a phone: the headline This hill used to be a forest above an old tree with an owl" },
-          { src: "/work/case/earthbloom/phone-night-one-seed.jpg", alt: "Night on a phone: the old tree lets go of its winged seeds under the stars" },
-          { src: "/work/case/earthbloom/phone-dawn-people-plant.jpg", alt: "Dawn on a phone: a person in a straw hat digs on the bare hill" },
-          { src: "/work/case/earthbloom/phone-morning-the-owl-returns.jpg", alt: "Year thirty on a phone: the forest has grown back and the owl is on its branch" },
-          { src: "/work/case/earthbloom/phone-forest-in-numbers.jpg", alt: "The forest in numbers on a phone: trees, carbon and animal species above a drawing of thirty years" },
-        ],
       },
       url: "#",
     },
@@ -98,8 +84,11 @@ export const PROJECTS: Project[] = [
       type: "site",
       screenshot: "/work/web/faith-store-phone.jpg",
       desktopScreenshot: "/work/web/faith-store-desktop.jpg",
-      // PC reel only for now. When the phone version is ready, add `phone` and `slides` like Discover Malolos.
-      reel: { src: "/work/web/faith-store-walkthrough.mp4", poster: "/work/web/faith-store-walkthrough.jpg" },
+      reel: {
+        src: "/work/web/faith-store-walkthrough.mp4",
+        poster: "/work/web/faith-store-walkthrough.jpg",
+        phone: { src: "/work/web/faith-store-walkthrough-phone.mp4", poster: "/work/web/faith-store-walkthrough-phone.jpg" },
+      },
       url: "#",
     },
     testProject: true,

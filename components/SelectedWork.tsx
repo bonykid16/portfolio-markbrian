@@ -1,7 +1,6 @@
 import Image from "next/image";
 import { BrowserWindow } from "@/components/BrowserBar";
 import { FillLink } from "@/components/FillLink";
-import { PhoneSlides } from "@/components/PhoneSlides";
 import { ReelFrames } from "@/components/ReelFrames";
 import { SlideLabel } from "@/components/SlideLabel";
 import { VideoEdits } from "@/components/VideoEdits";
@@ -52,13 +51,12 @@ export function SelectedWork({ projects = PROJECTS }: { projects?: Project[] }) 
             >
               {SITE.work.websitesHeading}
             </h3>
-            {/* A swipe row on phones, so four cards do not become four screens of scrolling. */}
             <ul
               aria-labelledby="websites-heading"
-              className="relative -mx-5 mt-8 flex snap-x snap-mandatory scroll-px-5 gap-4 overflow-x-auto overflow-y-hidden px-5 pb-1 md:mx-0 md:grid md:grid-cols-2 md:gap-x-8 md:gap-y-16 md:overflow-visible md:px-0 md:pb-0"
+              className="mt-8 grid grid-cols-1 gap-y-14 md:grid-cols-2 md:gap-x-8 md:gap-y-16"
             >
               {sites.map((site, i) => (
-                <li key={site.id} className={`${i % 2 ? "rise rise-late" : "rise"} min-w-0 shrink-0 snap-start md:w-auto ${site.media.reel?.slides ? "w-full" : "w-[85%]"}${site.media.reel ? " md:col-span-2" : ""}`}>
+                <li key={site.id} className={`${i % 2 ? "rise rise-late" : "rise"} min-w-0${site.media.reel ? " md:col-span-2" : ""}`}>
                   <SiteCard site={site} />
                 </li>
               ))}
@@ -83,7 +81,9 @@ function SiteCard({ site }: { site: Site }) {
       {/* The name on the window's tab is decoration, so the heading is here for screen readers. */}
       <h3 className="sr-only">{site.title}</h3>
       <BrowserWindow title={site.title} address={address}>
-        {!reel ? (
+        {reel ? (
+          <ReelFrames reel={reel} />
+        ) : (
           <div className="relative aspect-[39/20] overflow-hidden bg-paper">
             <Image
               src={desktopScreenshot ?? screenshot}
@@ -93,18 +93,6 @@ function SiteCard({ site }: { site: Site }) {
               className="object-cover object-top"
             />
           </div>
-        ) : reel.phone && reel.slides ? (
-          <>
-            {/* Wide screens: the PC reel with the phone in its corner. Phones: a swipe row of the phone reel and screenshots. */}
-            <div className="hidden md:block">
-              <ReelFrames reel={reel} />
-            </div>
-            <div className="bg-surface md:hidden">
-              <PhoneSlides video={reel.phone} slides={reel.slides} />
-            </div>
-          </>
-        ) : (
-          <ReelFrames reel={reel} />
         )}
       </BrowserWindow>
 

@@ -118,15 +118,12 @@ test("a phone held sideways gets a tighter hero", () => {
   expect(container.querySelector("h1")!.className).toContain("short:text-[clamp(2rem,11vh,4rem)]");
 });
 
-test("on phones the website cards are a swipe row, not a long stack", () => {
+test("on phones the websites stack one under the other, and nothing in them scrolls sideways", () => {
   render(<SelectedWork />);
   const list = screen.getByRole("list", { name: "Websites" });
-  expect(list).toHaveClass("flex", "snap-x", "snap-mandatory", "overflow-x-auto", "md:grid", "md:grid-cols-2");
-  for (const li of list.children) {
-    expect(li).toHaveClass("min-w-0", "shrink-0", "snap-start", "md:w-auto");
-    // A card whose phone swipe row needs room takes the whole row; the others leave a peek of the next card.
-    expect(li.className).toMatch(/\bw-full\b|w-\[85%\]/);
-  }
+  expect(list).toHaveClass("grid", "grid-cols-1", "md:grid-cols-2");
+  expect(list.outerHTML).not.toMatch(/overflow-x-auto|snap-x|w-\[85%\]/);
+  for (const li of list.children) expect(li).toHaveClass("min-w-0");
 });
 
 test("the tool logos sit closer together on phones and keep their size", () => {

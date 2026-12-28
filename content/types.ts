@@ -70,13 +70,11 @@ export type AskQuestion = {
   keywords: string[];
 };
 
-/** A silent demo reel (16:9) with an optional tall (9:16) phone version shown in its corner. */
+/** A silent demo reel (16:9) and its tall (9:16) phone version: in its corner on wide screens, in its place on phones. */
 export type Reel = {
   src: string;
   poster: string;
   phone?: { src: string; poster: string };
-  /** Phone screenshots (780x1688). With them, a phone shows a swipe row (the phone reel, then these) instead of the PC reel. */
-  slides?: { src: string; alt: string }[];
 };
 
 /** The fixed facts every case study shows beside its demo reel. A row with no data is left out. */

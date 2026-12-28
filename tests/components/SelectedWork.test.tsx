@@ -294,44 +294,14 @@ test("a reel without a phone version has no second video", () => {
   expect(within(websites()).getByRole("listitem").querySelectorAll("video")).toHaveLength(1);
 });
 
-test("with phone slides, a phone swaps the desktop reel for a swipe row, and wide screens keep the desktop reel", () => {
-  const slidesSite: Project = {
-    ...reelSite,
-    id: "slides-site",
-    media: {
-      ...(reelSite.media as { type: "site"; screenshot: string; url: string }),
-      reel: {
-        src: "/reel.mp4",
-        poster: "/reel.jpg",
-        phone: { src: "/phone.mp4", poster: "/phone.jpg" },
-        slides: [
-          { src: "/s1.jpg", alt: "First slide on a phone" },
-          { src: "/s2.jpg", alt: "Second slide on a phone" },
-        ],
-      },
-    },
-  };
-  render(<SelectedWork projects={[slidesSite]} />);
-  const card = within(websites()).getByRole("listitem");
-  const row = within(card).getByRole("region", { name: /swipe/i });
-  expect(row.parentElement).toHaveClass("md:hidden");
-  // On a phone this card takes the whole row, so its slides are big enough to read.
-  expect(card).toHaveClass("w-full", "md:col-span-2");
-  expect(card).not.toHaveClass("w-[85%]");
-  const desktop = card.querySelector('video[src="/reel.mp4"]')!;
-  expect(desktop.closest(".hidden.md\\:block")).not.toBeNull();
-  expect(card.querySelector('video[src="/phone.mp4"]')).not.toBeNull();
-});
-
-test("without phone slides, the reel is shown the same on every screen", () => {
+test("on a phone the window plays the phone reel, and the PC reel is for wide screens", () => {
   render(<SelectedWork projects={[reelSite]} />);
   const card = within(websites()).getByRole("listitem");
-  expect(screen.queryByRole("region", { name: /swipe/i })).toBeNull();
-  expect(card.querySelector('video[src="/reel.mp4"]')!.closest(".hidden")).toBeNull();
+  const onPhones = [...card.querySelectorAll("video")].filter((v) => v.closest(".md\\:hidden"));
+  expect(onPhones.map((v) => v.getAttribute("src"))).toEqual(["/phone.mp4"]);
+  expect(card.querySelector('video[src="/reel.mp4"]')!.closest(".hidden.md\\:block")).not.toBeNull();
 });
 
-test("the swipe row holds its cards' hidden words, so they cannot make a phone page wider", () => {
-  // Screen reader text is absolutely placed. It is only clipped by a scrolling row that is positioned itself.
-  render(<SelectedWork projects={[liveSite, sampleSite]} />);
-  expect(websites()).toHaveClass("relative", "overflow-x-auto");
+test("every website reel has a phone version, so phones never get the small PC one", () => {
+  for (const p of PROJECTS) if (p.media.type === "site" && p.media.reel) expect(p.media.reel.phone, p.id).toBeDefined();
 });

@@ -31,6 +31,12 @@ Not tagged yet.
   clips them. Check for this with `documentElement.scrollWidth` against `clientWidth`: on phones `innerWidth` grows too.
 
 ### Changed
+- **On phones the websites stack one under the other and play the phone demo reel.** The sideways swipe row looked
+  like the page was too wide, so it is gone, and so is the swipe row of screenshots inside the window
+  (`PhoneSlides`; the screenshots stay in the case studies). Each window now plays the tall 9:16 reel at full width,
+  and the case studies do the same on phones. This replaces the swipe row entries below.
+- **Faith store has its phone reel.** 50 seconds, silent, 540x960, 2.4 MB, from
+  `D:\AI Website\Ecommerce\docs\showcase\faith-store-walkthrough-mobile.mp4` (16 MB, left untouched).
 - **The websites sit in a charcoal browser window.** A dark window with the Mac dots, one tab with the site's name,
   back, forward and reload, the address, and a thin charcoal edge around the site, in place of the light bar. On
   phones the swipe row keeps a light background inside the window.

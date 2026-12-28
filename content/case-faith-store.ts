@@ -30,8 +30,11 @@ export const FAITH_CASE: CaseStudyContent = {
     ],
     stack: ["Figma", "Next.js 16", "React 19", "TypeScript", "Tailwind CSS v4", "Supabase (PostgreSQL)"],
   },
-  // PC reel only for now; add `phone` when the phone version is ready.
-  reel: { src: "/work/web/faith-store-walkthrough.mp4", poster: "/work/web/faith-store-walkthrough.jpg" },
+  reel: {
+    src: "/work/web/faith-store-walkthrough.mp4",
+    poster: "/work/web/faith-store-walkthrough.jpg",
+    phone: { src: "/work/web/faith-store-walkthrough-phone.mp4", poster: "/work/web/faith-store-walkthrough-phone.jpg" },
+  },
   wall: {
     // No upright video yet, so visitors do not see this wall. Add it like this and the wall appears:
     // tall: { src: "/work/web/faith-store-ad.mp4", poster: "/work/web/faith-store-ad.jpg", title: "Faith store in 30 seconds" },

@@ -5,7 +5,8 @@ const phoneFrame =
   "absolute right-[3%] bottom-[6%] hidden w-[16%] overflow-hidden rounded-[1.1rem] border-[3px] border-ink bg-ink md:block";
 
 /**
- * The demo reel: the PC video with the phone version in its corner (wide screens only).
+ * The demo reel. Wide screens: the PC video with the phone version in its corner. Phones: the tall phone
+ * version, full width. A hidden video never loads or plays (see ReelVideo). With no phone version, the PC one shows on both.
  * Without a reel it shows a placeholder in the same two frames, so the page keeps its shape.
  */
 export function ReelFrames({ reel }: { reel?: Reel }) {
@@ -28,14 +29,16 @@ export function ReelFrames({ reel }: { reel?: Reel }) {
     );
   }
 
+  if (!reel.phone) return <ReelVideo src={reel.src} poster={reel.poster} />;
+
+  const phone = <ReelVideo src={reel.phone.src} poster={reel.phone.poster} className="aspect-[9/16] w-full" />;
   return (
-    <div className="relative">
-      <ReelVideo src={reel.src} poster={reel.poster} />
-      {reel.phone && (
-        <div className={phoneFrame}>
-          <ReelVideo src={reel.phone.src} poster={reel.phone.poster} className="aspect-[9/16] w-full" />
-        </div>
-      )}
-    </div>
+    <>
+      <div className="relative hidden md:block">
+        <ReelVideo src={reel.src} poster={reel.poster} />
+        <div className={phoneFrame}>{phone}</div>
+      </div>
+      <div className="md:hidden">{phone}</div>
+    </>
   );
 }
