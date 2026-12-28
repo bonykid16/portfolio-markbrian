@@ -33,7 +33,7 @@ export const CASE: CaseStudyContent = {
   reel: {
     src: "/work/web/discover-malolos-walkthrough.mp4",
     poster: "/work/web/discover-malolos-walkthrough.jpg",
-    phone: { src: "/work/web/discover-malolos-walkthrough-phone.mp4", poster: "/work/web/discover-malolos-walkthrough-phone.jpg" },
+    phone: { src: "/work/web/discover-malolos-walkthrough-phone.mp4", poster: "/work/web/discover-malolos-walkthrough-phone.jpg", small: "/work/web/discover-malolos-walkthrough-phone-small.mp4" },
   },
   code: "https://github.com/bonykid16/discover-malolos",
   wall: {

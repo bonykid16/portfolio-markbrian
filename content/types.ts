@@ -74,7 +74,8 @@ export type AskQuestion = {
 export type Reel = {
   src: string;
   poster: string;
-  phone?: { src: string; poster: string };
+  /** `small` is a light copy (360x640) for the corner, where the phone is about 150px wide. */
+  phone?: { src: string; poster: string; small: string };
 };
 
 /** The fixed facts every case study shows beside its demo reel. A row with no data is left out. */

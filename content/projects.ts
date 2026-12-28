@@ -46,7 +46,7 @@ export const PROJECTS: Project[] = [
       reel: {
         src: "/work/web/discover-malolos-walkthrough.mp4",
         poster: "/work/web/discover-malolos-walkthrough.jpg",
-        phone: { src: "/work/web/discover-malolos-walkthrough-phone.mp4", poster: "/work/web/discover-malolos-walkthrough-phone.jpg" },
+        phone: { src: "/work/web/discover-malolos-walkthrough-phone.mp4", poster: "/work/web/discover-malolos-walkthrough-phone.jpg", small: "/work/web/discover-malolos-walkthrough-phone-small.mp4" },
       },
       // Replace "#" with the Vercel address once it is live; that adds the "Live website" link.
       url: "#",
@@ -67,7 +67,7 @@ export const PROJECTS: Project[] = [
       reel: {
         src: "/work/web/earthbloom-reel.mp4",
         poster: "/work/web/earthbloom-reel.jpg",
-        phone: { src: "/work/web/earthbloom-reel-phone.mp4", poster: "/work/web/earthbloom-reel-phone.jpg" },
+        phone: { src: "/work/web/earthbloom-reel-phone.mp4", poster: "/work/web/earthbloom-reel-phone.jpg", small: "/work/web/earthbloom-reel-phone-small.mp4" },
       },
       url: "#",
     },
@@ -87,7 +87,7 @@ export const PROJECTS: Project[] = [
       reel: {
         src: "/work/web/faith-store-walkthrough.mp4",
         poster: "/work/web/faith-store-walkthrough.jpg",
-        phone: { src: "/work/web/faith-store-walkthrough-phone.mp4", poster: "/work/web/faith-store-walkthrough-phone.jpg" },
+        phone: { src: "/work/web/faith-store-walkthrough-phone.mp4", poster: "/work/web/faith-store-walkthrough-phone.jpg", small: "/work/web/faith-store-walkthrough-phone-small.mp4" },
       },
       url: "#",
     },

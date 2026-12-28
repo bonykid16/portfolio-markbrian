@@ -81,16 +81,33 @@ test("it stays on its poster with reduced motion or saved data", () => {
   expect(play).not.toHaveBeenCalled();
 });
 
-test("the reel file and its poster exist and are small enough for a phone", async () => {
-  const { statSync } = await import("node:fs");
+/** Width and height of an mp4, read from its video track header. */
+function mp4Size(file: Buffer) {
+  const at = file.indexOf("tkhd") + 4; // the version byte
+  const end = at + (file[at] === 1 ? 96 : 84);
+  return { width: file.readUInt32BE(end - 8) / 65536, height: file.readUInt32BE(end - 4) / 65536 };
+}
+
+test("the reels are sharp enough for their window and light enough to stream", async () => {
+  const { readFileSync, statSync } = await import("node:fs");
   const { join } = await import("node:path");
   const { PROJECTS } = await import("@/content/projects");
-  const reels = PROJECTS.flatMap((p) =>
-    p.media.type === "site" && p.media.reel ? [p.media.reel, ...(p.media.reel.phone ? [p.media.reel.phone] : [])] : [],
-  );
+  const at = (path: string) => join(process.cwd(), "public", path);
+  const reels = PROJECTS.flatMap((p) => (p.media.type === "site" && p.media.reel ? [p.media.reel] : []));
   expect(reels.length).toBeGreaterThan(0);
+  const check = (src: string, width: number, height: number, maxMB: number) => {
+    const file = readFileSync(at(src));
+    const size = mp4Size(file);
+    expect(size.width, src).toBeGreaterThanOrEqual(width);
+    expect(size.width / size.height, src).toBeCloseTo(width / height, 2);
+    expect(file.length, src).toBeLessThan(maxMB * 1024 * 1024);
+  };
   for (const reel of reels) {
-    expect(statSync(join(process.cwd(), "public", reel.src)).size).toBeLessThan(8 * 1024 * 1024);
-    expect(statSync(join(process.cwd(), "public", reel.poster)).size).toBeGreaterThan(1000);
+    check(reel.src, 1920, 1080, 45);
+    expect(statSync(at(reel.poster)).size).toBeGreaterThan(1000);
+    if (!reel.phone) continue;
+    check(reel.phone.src, 720, 1280, 35);
+    check(reel.phone.small, 360, 640, 8);
+    expect(statSync(at(reel.phone.poster)).size).toBeGreaterThan(1000);
   }
 });

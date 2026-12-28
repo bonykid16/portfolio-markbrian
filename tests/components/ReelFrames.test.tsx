@@ -1,13 +1,13 @@
 import { render, screen } from "@testing-library/react";
 import { ReelFrames } from "@/components/ReelFrames";
 
-const reel = { src: "/r.mp4", poster: "/r.jpg", phone: { src: "/p.mp4", poster: "/p.jpg" } };
+const reel = { src: "/r.mp4", poster: "/r.jpg", phone: { src: "/p.mp4", poster: "/p.jpg", small: "/p-small.mp4" } };
 
-test("on wide screens the PC video has the phone in its corner", () => {
+test("on wide screens the PC video has the light copy of the phone reel in its corner", () => {
   const { container } = render(<ReelFrames reel={reel} />);
   const [pc, phone] = container.querySelectorAll("video");
   expect(pc.getAttribute("src")).toBe("/r.mp4");
-  expect(phone.getAttribute("src")).toBe("/p.mp4");
+  expect(phone.getAttribute("src")).toBe("/p-small.mp4");
   const frame = phone.parentElement!;
   expect(frame).toHaveClass("absolute", "hidden", "md:block");
   expect(frame.parentElement).toBe(pc.parentElement);

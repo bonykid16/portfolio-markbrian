@@ -33,7 +33,7 @@ export const FAITH_CASE: CaseStudyContent = {
   reel: {
     src: "/work/web/faith-store-walkthrough.mp4",
     poster: "/work/web/faith-store-walkthrough.jpg",
-    phone: { src: "/work/web/faith-store-walkthrough-phone.mp4", poster: "/work/web/faith-store-walkthrough-phone.jpg" },
+    phone: { src: "/work/web/faith-store-walkthrough-phone.mp4", poster: "/work/web/faith-store-walkthrough-phone.jpg", small: "/work/web/faith-store-walkthrough-phone-small.mp4" },
   },
   wall: {
     // No upright video yet, so visitors do not see this wall. Add it like this and the wall appears:

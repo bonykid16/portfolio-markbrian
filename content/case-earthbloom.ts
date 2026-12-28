@@ -35,7 +35,7 @@ export const EARTHBLOOM_CASE: CaseStudyContent = {
   reel: {
     src: "/work/web/earthbloom-reel.mp4",
     poster: "/work/web/earthbloom-reel.jpg",
-    phone: { src: "/work/web/earthbloom-reel-phone.mp4", poster: "/work/web/earthbloom-reel-phone.jpg" },
+    phone: { src: "/work/web/earthbloom-reel-phone.mp4", poster: "/work/web/earthbloom-reel-phone.jpg", small: "/work/web/earthbloom-reel-phone-small.mp4" },
   },
   wall: {
     // The phone reel for now. Swap in the advertisement when it is ready (upright, 9:16).

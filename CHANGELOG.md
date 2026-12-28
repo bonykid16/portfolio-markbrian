@@ -31,6 +31,11 @@ Not tagged yet.
   clips them. Check for this with `documentElement.scrollWidth` against `clientWidth`: on phones `innerWidth` grows too.
 
 ### Changed
+- **The demo reels are sharp and smooth.** The first copies were squeezed to 720p, 30 frames and under 1.2 Mbps, so
+  they looked soft, broke into blocks when the page scrolled and stuttered. New copies from the originals: 1920x1080
+  for PC, 1080x1920 for phones (EarthBloom's is 720x1280, the size of its original), and 60 frames a second where the
+  original has 60. EarthBloom's originals are 30. The corner of the PC reel has its own light copy
+  (`...-phone-small.mp4`, 360x640), so two heavy videos never play at once. A test checks the size of every reel.
 - **On phones the websites stack one under the other and play the phone demo reel.** The sideways swipe row looked
   like the page was too wide, so it is gone, and so is the swipe row of screenshots inside the window
   (`PhoneSlides`; the screenshots stay in the case studies). Each window now plays the tall 9:16 reel at full width,

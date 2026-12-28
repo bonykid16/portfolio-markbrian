@@ -199,7 +199,7 @@ const reelSite: Project = {
     screenshot: "/s.png",
     desktopScreenshot: "/s-desktop.png",
     url: "https://reel.example.com/",
-    reel: { src: "/reel.mp4", poster: "/reel.jpg", phone: { src: "/phone.mp4", poster: "/phone.jpg" } },
+    reel: { src: "/reel.mp4", poster: "/reel.jpg", phone: { src: "/phone.mp4", poster: "/phone.jpg", small: "/phone-small.mp4" } },
   },
 };
 
@@ -275,7 +275,7 @@ test("a reel with a phone version shows it in the corner of the desktop reel, on
   const [card] = within(websites()).getAllByRole("listitem");
   const [desktop, phone] = card.querySelectorAll("video");
   expect(desktop.getAttribute("src")).toBe("/reel.mp4");
-  expect(phone.getAttribute("src")).toBe("/phone.mp4");
+  expect(phone.getAttribute("src")).toBe("/phone-small.mp4");
   expect(phone.getAttribute("poster")).toBe("/phone.jpg");
   expect(phone.muted).toBe(true);
   expect(phone).toHaveAttribute("loop");
