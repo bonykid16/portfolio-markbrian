@@ -1,7 +1,8 @@
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import type { ComponentType } from "react";
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen, within } from "@testing-library/react";
+import { vi } from "vitest";
 import { CaseStudy } from "@/components/CaseStudy";
 import MalolosPage from "@/app/work/discover-malolos/page";
 import EarthbloomPage from "@/app/work/earthbloom/page";
@@ -10,7 +11,14 @@ import { CASE } from "@/content/case-discover-malolos";
 import { EARTHBLOOM_CASE } from "@/content/case-earthbloom";
 import { FAITH_CASE } from "@/content/case-faith-store";
 import { PROJECTS } from "@/content/projects";
-import type { CaseChapter, CaseImage, CaseStudyContent } from "@/content/types";
+import type { CaseGroup, CaseImage, CaseStudyContent } from "@/content/types";
+import { CHECK_STATUSES, PHASES, SECURITY_CHECKS, SEO_CHECKS } from "@/lib/caseTemplate";
+
+// next/font only works inside a Next.js build.
+vi.mock("next/font/google", () => {
+  const font = () => ({ variable: "font-variable", className: "font-class" });
+  return { Playfair_Display: font, Inter: font, Newsreader: font, Hanken_Grotesk: font, Lora: font, Lato: font };
+});
 
 const STUDIES: [string, ComponentType, CaseStudyContent][] = [
   ["discover-malolos", MalolosPage, CASE],
@@ -18,26 +26,71 @@ const STUDIES: [string, ComponentType, CaseStudyContent][] = [
   ["faith-store", FaithPage, FAITH_CASE],
 ];
 
-const imagesOf = (study: CaseStudyContent): CaseImage[] => [
-  ...study.chapters.flatMap((c: CaseChapter) => [...(c.images ?? []), ...(c.phones ?? [])]),
+const groupsOf = ({ phases: p }: CaseStudyContent): CaseGroup[] => [
+  ...(p.requirements.groups ?? []),
+  ...p.design.groups,
+  ...p.build.groups,
+  p.test.onPhones,
 ];
+const wallPictures = ({ wall }: CaseStudyContent): CaseImage[] =>
+  wall ? [...wall.pictures, ...("poster" in wall.wide ? [] : [wall.wide])] : [];
+const imagesOf = (study: CaseStudyContent): CaseImage[] => [...groupsOf(study).flatMap((g) => g.images), ...wallPictures(study)];
 
 describe.each(STUDIES)("%s", (id, Page, study) => {
-  test("has one h1 and a heading for every chapter", () => {
+  test("has one h1 and the same seven phases, in order, numbered", () => {
     const { container } = render(<Page />);
     expect(container.querySelectorAll("h1")).toHaveLength(1);
-    for (const chapter of study.chapters) {
-      expect(screen.getByRole("heading", { level: 2, name: chapter.title })).toBeInTheDocument();
+    const phases = [...container.querySelectorAll("section[data-phase]")];
+    expect(phases.map((s) => s.id)).toEqual(["plan", "requirements", "design", "build", "test", "launch", "maintain"]);
+    expect(phases.map((s) => s.querySelector("h2")!.textContent)).toEqual(PHASES.map((p, i) => `${i + 1}. ${p.name}`));
+  });
+
+  test("every phase is linked from the header, and lands below it", () => {
+    const { container } = render(<Page />);
+    const nav = screen.getByRole("navigation", { name: "Phases" });
+    expect(nav.closest("header")).not.toBeNull();
+    expect(within(nav).getAllByRole("link").map((a) => a.getAttribute("href"))).toEqual(PHASES.map((p) => `#${p.id}`));
+    for (const hash of [...PHASES.map((p) => p.id), "security", "seo"]) {
+      expect(container.querySelector(`#${hash}`), hash).toHaveClass("scroll-mt-32");
     }
   });
 
-  test("every chapter is in the step list and links to its section", () => {
-    render(<Page />);
-    const steps = screen.getByRole("navigation", { name: "Steps" });
-    for (const chapter of study.chapters) {
-      expect(steps.querySelector(`a[href="#${chapter.id}"]`)).not.toBeNull();
-      expect(document.getElementById(chapter.id)).not.toBeNull();
+  test("the same facts show in every phase", () => {
+    const { container } = render(<Page />);
+    const facts = (phase: string) => [...container.querySelectorAll(`#${phase} dt`)].map((dt) => dt.textContent);
+    expect(facts("plan")).toEqual(["Problem", "Built for", "Left out on purpose"]);
+    expect(facts("requirements")).toEqual(["Must do", "Rules", "Limits"]);
+    expect(facts("build")).toEqual(["Pages", "Data", "The hard part"]);
+    expect(facts("test")).toEqual(["Automated tests", "Accessibility", "Phones"]);
+    expect(facts("launch")).toEqual(["Hosting", "Code", "Before launch"]);
+    expect(facts("maintain")).toEqual(["Version control", "Backups", "Next"]);
+  });
+
+  test("the same six security and six SEO checks, each with its status written out and a note", () => {
+    const { container } = render(<Page />);
+    for (const [hash, names, checks] of [
+      ["security", SECURITY_CHECKS, study.phases.test.security],
+      ["seo", SEO_CHECKS, study.phases.launch.seo],
+    ] as const) {
+      const rows = [...container.querySelectorAll(`#${hash} [data-check]`)];
+      expect(rows).toHaveLength(6);
+      Object.entries(names).forEach(([key, name], i) => {
+        const check = (checks as Record<string, { status: string; note: string }>)[key];
+        expect(CHECK_STATUSES).toContain(check.status);
+        expect(rows[i]).toHaveTextContent(name);
+        expect(within(rows[i] as HTMLElement).getByText(check.status)).toBeInTheDocument();
+        expect(rows[i]).toHaveTextContent(check.note);
+      });
     }
+  });
+
+  test("the design phase shows each font and colour large, with its name", () => {
+    const { container } = render(<Page />);
+    const design = container.querySelector("#design") as HTMLElement;
+    for (const font of study.spec.fonts!) expect(design).toHaveTextContent(`${font.role}: ${font.name}`);
+    expect(within(design).getAllByText(study.phases.design.sample)).toHaveLength(study.spec.fonts!.length);
+    expect(design.querySelectorAll("[data-swatch]")).toHaveLength(study.spec.colors!.length);
+    for (const c of study.spec.colors!) expect(design).toHaveTextContent(`${c.name}${c.hex}`);
   });
 
   test("every screenshot has alt text and a file behind it", () => {
@@ -46,6 +99,7 @@ describe.each(STUDIES)("%s", (id, Page, study) => {
       // A picture has alt text; the reel placeholder is not a picture file, so it has an aria-label instead.
       expect(img.getAttribute("alt") ?? img.getAttribute("aria-label")).toBeTruthy();
     }
+    expect(imagesOf(study).length).toBeGreaterThan(0);
     for (const image of imagesOf(study)) {
       expect(existsSync(join(process.cwd(), "public", image.src)), image.src).toBe(true);
     }
@@ -69,13 +123,6 @@ test("the code button shows only when the code is public", () => {
   expect(screen.queryByRole("link", { name: /GitHub/ })).toBeNull();
 });
 
-test("Faith store tells the path in order, without the history", () => {
-  const ids = FAITH_CASE.chapters.map((c) => c.id);
-  const path = ["design", "payments", "admin", "phones"];
-  expect(ids.filter((id) => path.includes(id))).toEqual(path);
-  expect(ids).not.toContain("brief");
-});
-
 test("Faith store says it is a test project that was not hosted", () => {
   render(<FaithPage />);
   expect(screen.getByText("Status").nextElementSibling).toHaveTextContent(/Test project.*not hosted/);
@@ -85,14 +132,19 @@ test("Faith store says it is a test project that was not hosted", () => {
 test("a wide diagram can be scrolled inside its own frame, also with the keyboard", () => {
   const study: CaseStudyContent = {
     ...FAITH_CASE,
-    chapters: [
-      {
-        id: "architecture",
-        title: "Architecture",
-        paragraphs: ["Too detailed to shrink."],
-        images: [{ src: "/work/case/faith-store/erd.png", alt: "A wide diagram", width: 2392, height: 1696, wide: true }],
+    phases: {
+      ...FAITH_CASE.phases,
+      requirements: {
+        ...FAITH_CASE.phases.requirements,
+        groups: [
+          {
+            title: "Architecture",
+            text: "Too detailed to shrink.",
+            images: [{ src: "/work/case/faith-store/erd.png", alt: "A wide diagram", width: 2392, height: 1696, wide: true }],
+          },
+        ],
       },
-    ],
+    },
   };
   render(<CaseStudy study={study} />);
   const frame = screen.getByRole("region", { name: /diagram/i });
@@ -110,12 +162,12 @@ describe.each(STUDIES)("%s: the shared format", (_id, Page, study) => {
     expect(reel.querySelector("video, [role='img'][aria-label*='coming soon']")).not.toBeNull();
     expect(spec.querySelector("dl")).not.toBeNull();
     // The reel stays in view on wide screens while the spec sheet is read.
-    expect(reel).toHaveClass("md:sticky");
+    expect(reel).toHaveClass("md:sticky", "md:top-36");
   });
 
   test("every spec row has its words, and the objective comes first", () => {
     render(<Page />);
-    const labels = [...document.querySelectorAll("dt")].map((dt) => dt.textContent);
+    const labels = [...document.querySelectorAll("[data-case-top] dt")].map((dt) => dt.textContent);
     expect(labels.slice(0, 3)).toEqual(["Objective", "Role", "Status"]);
     expect(labels).not.toContain("Timeline");
     expect(labels).toContain("Stack");
@@ -164,57 +216,141 @@ test("a study with no reel shows its placeholder at the PC and phone frames", ()
 test("a reel with only the PC video shows no phone frame and no phone placeholder yet", () => {
   const { container } = render(<FaithPage />);
   expect(container.querySelector("video")!.getAttribute("src")).toBe("/work/web/faith-store-walkthrough.mp4");
-  expect(container.querySelectorAll("video")).toHaveLength(1);
+  expect(container.querySelectorAll("[data-case-top] video")).toHaveLength(1);
   expect(container.querySelector("[data-phone-placeholder]")).toBeNull();
 });
 
+/** Every sentence of the phases, with where it is. */
+function textsOf(value: unknown, path = ""): [string, string][] {
+  if (typeof value === "string") return [[path, value]];
+  if (!value || typeof value !== "object") return [];
+  return Object.entries(value).flatMap(([key, v]) => textsOf(v, `${path}.${key}`));
+}
+
 describe.each(STUDIES)("%s: short and visual", (_id, _Page, study) => {
-  // _Page is used below for the render.
-  test("no chapter is more than one short sentence of text, and none lists bullet points or dates", () => {
-    for (const chapter of study.chapters) {
-      expect(chapter.paragraphs, chapter.id).toHaveLength(1);
-      expect(chapter.paragraphs[0].length, chapter.id).toBeLessThanOrEqual(170);
-      expect(chapter.points, chapter.id).toBeUndefined();
-      expect(chapter.when, chapter.id).toBeUndefined();
+  test("no text is longer than one or two short sentences, and none is empty", () => {
+    for (const [path, text] of textsOf(study.phases)) {
+      expect(text.trim().length, path).toBeGreaterThan(0);
+      expect(text.length, path).toBeLessThanOrEqual(170);
     }
   });
 
-  test("there are five chapters at most, and no loose cover picture: the reel is the front page", () => {
-    expect(study.chapters.length).toBeLessThanOrEqual(5);
-    expect("cover" in study).toBe(false);
-    const { container } = render(<_Page />);
-    const pictures = container.querySelectorAll("main img");
-    expect(pictures.length).toBeGreaterThan(0);
-    for (const picture of pictures) expect(picture.closest("section[id]"), picture.getAttribute("src")!).not.toBeNull();
-  });
-
-  test("every chapter shows at least one picture", () => {
-    for (const chapter of study.chapters) {
-      expect((chapter.images?.length ?? 0) + (chapter.phones?.length ?? 0), chapter.id).toBeGreaterThan(0);
+  test("every picture group has a short title and at least one picture", () => {
+    for (const group of groupsOf(study)) {
+      expect(group.title.length, group.title).toBeLessThanOrEqual(36);
+      expect(group.images.length, group.title).toBeGreaterThan(0);
     }
   });
 
-  test("the page has no timeline and no summary longer than two sentences", () => {
-    expect(study.summary.split(/(?<=[.!?])\s/).length).toBeLessThanOrEqual(2);
-    expect(JSON.stringify(study.spec)).not.toMatch(/timeline/i);
+  test("no picture is shown twice", () => {
+    // By what is in the file: the same picture can be saved under two names.
+    const seen = new Map<string, string>();
+    for (const { src } of imagesOf(study)) {
+      const bytes = readFileSync(join(process.cwd(), "public", src)).toString("base64");
+      expect(seen.get(bytes), src).toBeUndefined();
+      seen.set(bytes, src);
+    }
   });
 });
 
-describe.each(STUDIES)("%s: nothing moves, and headings stay on one line", (_id, Page, study) => {
-  test("no chapter text or picture rises on scroll", () => {
-    const { container } = render(<Page />);
-    expect(container.querySelectorAll(".rise, .rise-late, .rise-hidden")).toHaveLength(0);
+describe("see it in action", () => {
+  test("it sits after the facts and before the first phase, and is not a numbered phase", () => {
+    const { container } = render(<MalolosPage />);
+    const wall = screen.getByRole("region", { name: "See it in action" });
+    expect(container.querySelector("[data-case-top]")!.compareDocumentPosition(wall)).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
+    expect(wall.compareDocumentPosition(container.querySelector("#plan")!)).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
+    expect(wall).not.toHaveAttribute("data-phase");
+    expect(wall.querySelectorAll("[data-pin]")).toHaveLength(5);
   });
 
-  test("chapter headings are modest in size, so a title fits on one line", () => {
-    render(<Page />);
-    for (const chapter of study.chapters) {
-      const heading = screen.getByRole("heading", { level: 2, name: chapter.title });
-      expect(heading.className, chapter.id).not.toMatch(/clamp/);
-      expect(heading, chapter.id).toHaveClass("text-2xl", "md:text-3xl", "text-balance");
-      expect(chapter.title.length, chapter.id).toBeLessThanOrEqual(36);
+  test("without a tall video visitors see no wall and no empty box", () => {
+    expect(FAITH_CASE.wall!.tall).toBeUndefined();
+    render(<FaithPage />);
+    expect(screen.queryByText("See it in action")).toBeNull();
+    expect(screen.queryByText("Your demo reel")).toBeNull();
+  });
+
+  test("while developing, the empty slot shows with the size of the video it needs", () => {
+    vi.stubEnv("NODE_ENV", "development");
+    try {
+      render(<FaithPage />);
+      expect(screen.getByText("Your demo reel")).toBeInTheDocument();
+      expect(screen.getByText("Tall video, 9:16")).toBeInTheDocument();
+    } finally {
+      vi.unstubAllEnvs();
     }
   });
+
+  test("a study with no wall at all shows none, also while developing", () => {
+    vi.stubEnv("NODE_ENV", "development");
+    try {
+      render(<CaseStudy study={{ ...FAITH_CASE, wall: undefined }} />);
+      expect(screen.queryByText("See it in action")).toBeNull();
+    } finally {
+      vi.unstubAllEnvs();
+    }
+  });
+
+  test("the video is silent on the wall; pressing it opens the player with controls, and closing gives focus back", () => {
+    render(<MalolosPage />);
+    const tile = screen.getByRole("button", { name: `Play ${CASE.wall!.tall!.title}` });
+    expect(tile.querySelector("video")!.muted).toBe(true);
+    fireEvent.click(tile);
+    const player = screen.getByRole("dialog", { name: CASE.wall!.tall!.title });
+    const video = player.querySelector("video")!;
+    expect(video).toHaveAttribute("controls");
+    expect(video.getAttribute("src")).toBe(CASE.wall!.tall!.src);
+    // Escape, the backdrop and the Close button all end in the dialog's own close event.
+    fireEvent(player, new Event("close"));
+    expect(screen.queryByRole("dialog")).toBeNull();
+    expect(tile).toHaveFocus();
+  });
+
+  test("a second, wide video takes the place of the picture", () => {
+    const wide = { src: CASE.reel!.src, poster: CASE.reel!.poster, title: "Wide demo" };
+    render(<CaseStudy study={{ ...CASE, wall: { ...CASE.wall!, wide } }} />);
+    expect(screen.getByRole("button", { name: "Play Wide demo" })).toBeInTheDocument();
+    expect(document.querySelectorAll("[data-pin]")).toHaveLength(5);
+  });
+
+  test("the videos on the wall exist", () => {
+    for (const [, , study] of STUDIES) {
+      const clips = [study.wall?.tall, study.wall && "poster" in study.wall.wide ? study.wall.wide : undefined];
+      for (const file of clips.flatMap((c) => (c ? [c.src, c.poster] : []))) {
+        expect(existsSync(join(process.cwd(), "public", file)), file).toBe(true);
+      }
+    }
+  });
+});
+
+describe("Lighthouse scores", () => {
+  const scores = { performance: 91, accessibility: 100, bestPractices: 96, seo: 0, measured: "Measured for a test." };
+  const withScores = (value?: typeof scores): CaseStudyContent => ({
+    ...CASE,
+    phases: { ...CASE.phases, launch: { ...CASE.phases.launch, scores: value } },
+  });
+
+  test("they show with how they were measured, a zero included", () => {
+    render(<CaseStudy study={withScores(scores)} />);
+    const list = screen.getByRole("list", { name: "Google Lighthouse scores" });
+    expect(within(list).getAllByRole("listitem").map((li) => li.textContent)).toEqual([
+      "91Performance",
+      "100Accessibility",
+      "96Best practices",
+      "0SEO",
+    ]);
+    expect(screen.getByText("Measured for a test.")).toBeInTheDocument();
+  });
+
+  test("they are left out until they are measured", () => {
+    render(<CaseStudy study={withScores(undefined)} />);
+    expect(screen.queryByRole("list", { name: "Google Lighthouse scores" })).toBeNull();
+  });
+});
+
+test("the header takes two rows, so it lets go of the screen on a phone held sideways", () => {
+  const { container } = render(<MalolosPage />);
+  expect(container.querySelector("header")).toHaveClass("sticky", "short:static");
 });
 
 /** Width and height of a JPEG, read from its header. */
@@ -243,12 +379,8 @@ test("every jpg in a case study is the size its content says, so nothing is stre
 });
 
 describe("Discover Malolos describes the new design", () => {
-  const ids = CASE.chapters.map((c) => c.id);
-  const allText = JSON.stringify(CASE.chapters) + CASE.summary + CASE.spec.objective;
-
-  test("the chapters are the rebuild, the sources, the 3D walk, the 3D landmarks and book, and phones", () => {
-    expect(ids).toEqual(["first-build", "content", "walk", "landmarks", "phones"]);
-  });
+  const allText = JSON.stringify([CASE.phases, CASE.wall]) + CASE.summary + CASE.spec.objective;
+  const files = (images: CaseImage[]) => images.map((i) => i.src.split("/").pop());
 
   test("nothing describes the old design", () => {
     expect(allText).not.toMatch(/parallax|then and now|then-and-now|layer|sky|cut out|photo that comes forward|slideshow|filmstrip/i);
@@ -257,24 +389,20 @@ describe("Discover Malolos describes the new design", () => {
     expect(project.description).toMatch(/3D/);
   });
 
-  test("the walk shows the 3D bell tower and the nave, and the landmarks show Casa Real, the cathedral and the book", () => {
-    const srcs = (id: string) => (CASE.chapters.find((c) => c.id === id)!.images ?? []).map((i) => i.src.split("/").pop());
-    expect(srcs("walk")).toEqual(["home-bell-tower.jpg", "home-nave.jpg"]);
-    expect(srcs("landmarks")).toEqual(["page-casa-real-3d.jpg", "page-cathedral-3d.jpg", "page-book-closed.jpg", "page-book-open.jpg"]);
-    expect(srcs("first-build")[1]).toBe("home-hero.jpg");
+  test("the 3D walk and the landmarks are under Build, the first hero and the new one under Design", () => {
+    expect(CASE.phases.build.groups.map((g) => files(g.images))).toEqual([
+      ["home-bell-tower.jpg", "home-nave.jpg"],
+      ["page-casa-real-3d.jpg", "page-cathedral-3d.jpg", "page-book-closed.jpg", "page-book-open.jpg"],
+    ]);
+    expect(CASE.phases.design.groups.map((g) => files(g.images))).toEqual([["02-first-hero.jpg", "home-hero.jpg"]]);
   });
 
   test("the phone pictures are the new home and the new 3D walk, not the old comparison", () => {
-    const phones = (CASE.chapters.find((c) => c.id === "phones")!.phones ?? []).map((i) => i.src.split("/").pop());
-    expect(phones).toEqual(["phone-hero.jpg", "phone-home-bell-tower.jpg"]);
+    expect(files(CASE.phases.test.onPhones.images)).toEqual(["phone-hero.jpg", "phone-home-bell-tower.jpg"]);
   });
 
-  test("every caption and alt text names what is in the picture", () => {
-    for (const chapter of CASE.chapters) {
-      for (const image of [...(chapter.images ?? []), ...(chapter.phones ?? [])]) {
-        expect(image.alt.length, image.src).toBeGreaterThan(25);
-      }
-    }
+  test("every alt text names what is in the picture", () => {
+    for (const image of imagesOf(CASE)) expect(image.alt.length, image.src).toBeGreaterThan(25);
   });
 });
 

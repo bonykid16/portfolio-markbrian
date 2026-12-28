@@ -12,6 +12,13 @@ Only `git push origin v2` publishes the live site.
 Not tagged yet.
 
 ### Added
+- **Every case study follows the software development life cycle.** One template for all three websites: the reel and
+  the facts as before, then seven phases (Plan, Requirements, Design, Build, Test and security, Launch and SEO,
+  Maintain). Each has the same rows, with six security checks and six SEO checks that say Done, Part done, Next or Not
+  needed, and the Google Lighthouse scores of each site. The fonts and colours also show large in the Design phase. All
+  29 pictures of the old chapters are kept, in the phase they belong to. The names are in `lib/caseTemplate.ts`.
+- **"See it in action", a Pinterest-style wall with room for a video advertisement.** Malolos and EarthBloom show
+  their phone reels there for now. Faith store has no upright video on the site yet, so visitors do not see its wall.
 - **EarthBloom is in Selected work, with a case study.** A reel card like the Malolos one (39 seconds, silent;
   5.3 MB for PC, 3.0 MB for phone) with a swipe row of the phone reel and five screenshots on phones, and a page at
   `/work/earthbloom` with five chapters. It sits after Discover Malolos. The charity is fictional and the site is

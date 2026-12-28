@@ -116,7 +116,34 @@ Mahalaga: sa `src`, `poster`, `srcs`, `screenshot` at `desktopScreenshot`, **huw
 
 ### Case study (ang kuwento ng isang website)
 
-Ang mga salita at larawan ng case study ay nasa `content\case-faith-store.ts`, `content\case-discover-malolos.ts` at `content\case-earthbloom.ts`. Iisa ang itsura ng lahat, galing sa `components\CaseStudy.tsx`. Para sa bago: kopyahin ang isang `case-....ts` at ang maliit na `page.tsx` sa `app\work\faith-store\`, palitan ang laman, ilagay ang mga larawan sa `public\work\case\pangalan-ng-site\`, at ilagay ang `caseStudy: "/work/pangalan-ng-site"` sa project.
+Ang mga salita at larawan ng case study ay nasa `content\case-faith-store.ts`, `content\case-discover-malolos.ts` at `content\case-earthbloom.ts`. Iisa ang itsura ng lahat, galing sa `components\CaseStudy.tsx`. Pare-pareho ang pitong bahagi (Plan, Requirements, Design, Build, Test and security, Launch and SEO, Maintain) at ang mga check sa security at SEO.
+
+Para sa bagong case study:
+
+1. Kopyahin ang isang `case-....ts` at palitan ang laman. Huwag magbura ng bahagi: kapag may kulang, magrereklamo ang TypeScript at hindi matutuloy ang build.
+2. Kopyahin ang maliit na `page.tsx` sa `app\work\faith-store\` at palitan ang dalawang font (una ang sa headings, ikalawa ang sa text).
+3. Ilagay ang mga larawan sa `public\work\case\pangalan-ng-site\`. Isulat ang tamang `width` at `height` ng bawat isa.
+4. Ilagay ang `caseStudy: "/work/pangalan-ng-site"` sa project sa `content\projects.ts`.
+
+Isang maikling pangungusap lang bawat text, hanggang 170 na letra.
+
+**Security at SEO.** Sa bawat check, pumili ng isa: `"Done"`, `"Part done"`, `"Next"` o `"Not needed"`. Kung hindi pa tapos, `"Next"` ang ilagay. Ang `scores` ay galing sa Google Lighthouse. Kung hindi pa nasusukat, tanggalin ang `scores` at hindi ito lalabas.
+
+**Video ad o demo reel ("See it in action").** Dito mo ilalagay ang advertisement mo:
+
+1. Gumawa ng patayong video (**9:16**, halimbawa 720x1280), **MP4**, mas maliit sa **8 MB**, at isang JPG na poster na pareho ang hugis. Puwedeng may tunog: tahimik ito sa page at tutunog kapag pinindot.
+2. Ilagay ang dalawa sa `public\work\web\`.
+3. Sa `case-....ts`, sa loob ng `wall`, isulat o palitan ang `tall`:
+
+```ts
+tall: {
+  src: "/work/web/faith-store-ad.mp4",
+  poster: "/work/web/faith-store-ad.jpg",
+  title: "Faith store in 30 seconds",
+},
+```
+
+May ikalawang video ka na pahiga (**16:9**)? Ilagay ito sa `wide` sa parehong paraan, kapalit ng larawan. Kapag walang `tall`, hindi makikita ng mga bisita ang buong section. Makikita mo lang ang bakanteng lugar kapag naka-`npm run dev`.
 
 ### Mga tools
 

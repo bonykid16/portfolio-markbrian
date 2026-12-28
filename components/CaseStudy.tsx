@@ -1,104 +1,32 @@
-import Image from "next/image";
 import Link from "next/link";
+import { CasePhases } from "@/components/CasePhases";
+import { PhaseNav } from "@/components/PhaseNav";
 import { ReelFrames } from "@/components/ReelFrames";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SpecSheet } from "@/components/SpecSheet";
+import { VideoWall } from "@/components/VideoWall";
 import { SITE } from "@/content/site";
-import type { CaseChapter, CaseImage, CaseStudyContent } from "@/content/types";
+import type { CaseStudyContent } from "@/content/types";
 
 const linkClass =
   "inline-flex min-h-11 items-center rounded-full text-sm text-muted underline-offset-4 hover:text-accent hover:underline focus-visible:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent";
 
-function Shot({ image, sizes, priority }: { image: CaseImage; sizes: string; priority?: boolean }) {
+/**
+ * The page of one project: the reel and the facts, the video wall, then the seven phases of the software development
+ * life cycle. The words and pictures come from content/case-*.ts; the names of the phases from lib/caseTemplate.ts.
+ */
+export function CaseStudy({
+  study,
+  fonts = "",
+}: {
+  study: CaseStudyContent;
+  /** Classes from next/font that set --font-case-headings and --font-case-text, for the type samples. */
+  fonts?: string;
+}) {
   return (
-    <figure className="flex min-w-0 flex-col gap-3">
-      <div
-        className={`rounded-2xl border border-line ${
-          image.wide
-            ? "overflow-x-auto bg-paper focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
-            : "overflow-hidden bg-surface"
-        }`}
-        {...(image.wide && { role: "region", "aria-label": "Diagram, scrolls sideways on small screens", tabIndex: 0 })}
-      >
-        <Image
-          src={image.src}
-          alt={image.alt}
-          width={image.width}
-          height={image.height}
-          sizes={image.wide ? "60rem" : sizes}
-          preload={priority}
-          className={`h-auto ${image.wide ? "w-[56rem] max-w-none md:w-full" : "w-full"}`}
-        />
-      </div>
-      {image.caption && <figcaption className="text-center text-sm leading-normal text-muted">{image.caption}</figcaption>}
-    </figure>
-  );
-}
-
-function Chapter({ chapter }: { chapter: CaseChapter }) {
-  const images = chapter.images ?? [];
-  // A tall single image (the mock-up) stays narrow so it does not run for screens.
-  const tall = images.length === 1 && images[0].height > images[0].width;
-
-  return (
-    <section id={chapter.id} aria-labelledby={`${chapter.id}-title`} className="scroll-mt-20 border-t border-line py-12 md:py-16">
-      <div className="mx-auto max-w-3xl text-center">
-        <h2 id={`${chapter.id}-title`} className="text-balance text-2xl font-semibold leading-tight tracking-[-0.03em] md:text-3xl">
-          {chapter.title}
-        </h2>
-        {(chapter.when || chapter.pending) && (
-          <p className="mt-4 text-sm text-muted">{chapter.pending ? "Coming soon" : chapter.when}</p>
-        )}
-        <div className="mx-auto mt-3 flex max-w-[60ch] flex-col gap-4 text-[17px] leading-[1.65]">
-          {chapter.paragraphs.map((p) => (
-            <p key={p.slice(0, 32)}>{p}</p>
-          ))}
-        </div>
-        {chapter.points && (
-          <ul className="mt-6 flex flex-col gap-2 text-left text-[15px] leading-normal text-muted">
-            {chapter.points.map((point) => (
-              <li key={point} className="flex gap-3">
-                <span aria-hidden="true" className="mt-[0.6em] size-1.5 shrink-0 rounded-full bg-ink" />
-                <span>{point}</span>
-              </li>
-            ))}
-          </ul>
-        )}
-      </div>
-
-      {images.length > 0 && (
-        <div
-          className={`mt-8 grid grid-cols-1 gap-8 ${tall ? "mx-auto max-w-md" : ""} ${
-            images.length > 1 ? "md:grid-cols-2 md:items-start" : ""
-          }`}
-        >
-          {images.map((image) => (
-            <div key={image.src}>
-              <Shot image={image} sizes={images.length > 1 ? "(max-width: 768px) 90vw, 30rem" : "(max-width: 768px) 90vw, 60rem"} />
-            </div>
-          ))}
-        </div>
-      )}
-
-      {chapter.phones && (
-        <div className="mx-auto mt-8 grid max-w-lg grid-cols-2 gap-6">
-          {chapter.phones.map((image) => (
-            <div key={image.src}>
-              <Shot image={image} sizes="(max-width: 768px) 45vw, 15rem" />
-            </div>
-          ))}
-        </div>
-      )}
-    </section>
-  );
-}
-
-/** The page of one project, step by step. The words and pictures come from content/case-*.ts. */
-export function CaseStudy({ study }: { study: CaseStudyContent }) {
-  return (
-    <>
-      <header className="sticky top-0 z-40 border-b border-line bg-paper">
-        <div className="mx-auto flex max-w-5xl items-center justify-between px-5 py-3 md:px-8 md:py-4">
+    <div className={fonts}>
+      <header className="sticky top-0 z-40 border-b border-line bg-paper short:static">
+        <div className="mx-auto flex max-w-5xl items-center justify-between px-5 py-2 md:px-8">
           <Link
             href="/"
             className="inline-flex min-h-11 items-center rounded-full text-[15px] font-bold tracking-[-0.02em] hover:text-accent focus-visible:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent md:min-h-0"
@@ -109,6 +37,7 @@ export function CaseStudy({ study }: { study: CaseStudyContent }) {
             All work
           </Link>
         </div>
+        <PhaseNav />
       </header>
 
       <main className="mx-auto max-w-5xl px-5 md:px-8">
@@ -119,35 +48,19 @@ export function CaseStudy({ study }: { study: CaseStudyContent }) {
 
         {/* The same top for every case study: the demo reel beside the fixed spec sheet. */}
         <div data-case-top className="mt-12 grid gap-10 md:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] md:items-start">
-          <div className="overflow-hidden rounded-2xl border border-line md:sticky md:top-24">
+          <div className="overflow-hidden rounded-2xl border border-line md:sticky md:top-36">
             <ReelFrames reel={study.reel} />
           </div>
           <SpecSheet spec={study.spec} code={study.code} />
         </div>
 
-        <div className="pb-12 md:pb-16" />
+        <div className="pb-16 md:pb-24" />
 
-        <nav aria-label="Steps" className="border-t border-line py-12">
-          <ol className="mx-auto flex max-w-3xl flex-wrap justify-center gap-2">
-            {study.chapters.map((chapter, i) => (
-              <li key={chapter.id}>
-                <a
-                  href={`#${chapter.id}`}
-                  className="inline-flex min-h-11 items-center rounded-full border border-line px-4 text-sm text-muted hover:border-ink hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
-                >
-                  {i + 1}. {chapter.title}
-                </a>
-              </li>
-            ))}
-          </ol>
-        </nav>
-
-        {study.chapters.map((chapter) => (
-          <Chapter key={chapter.id} chapter={chapter} />
-        ))}
+        <VideoWall wall={study.wall} />
+        <CasePhases phases={study.phases} spec={study.spec} />
       </main>
 
       <SiteFooter />
-    </>
+    </div>
   );
 }

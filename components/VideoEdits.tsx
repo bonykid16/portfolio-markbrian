@@ -1,7 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
+import { VideoPlayer } from "@/components/VideoPlayer";
 import { SITE } from "@/content/site";
 import type { Orientation, Project } from "@/content/types";
 
@@ -178,76 +179,32 @@ function Tile({
 }
 
 function Player({ video, onClose }: { video: Project; onClose: () => void }) {
-  const ref = useRef<HTMLDialogElement>(null);
-
-  // Open as a modal so focus stays inside and the page behind is inert. No close() on cleanup:
-  // React's dev double-run would fire "close" and shut the player straight away.
-  useEffect(() => {
-    const dialog = ref.current;
-    if (!dialog || dialog.open) return;
-    if (typeof dialog.showModal === "function") dialog.showModal();
-    else dialog.setAttribute("open", "");
-  }, []);
-
-  // Close through the dialog itself so the browser lifts the modal first, then fires "close".
-  function closeDialog() {
-    const dialog = ref.current;
-    if (dialog && typeof dialog.close === "function") dialog.close();
-    else onClose();
-  }
-
   const { media } = video;
   const wide = orientationOf(video) === "landscape";
   return (
-    // Escape, the Close button and the backdrop all end in the native "close" event, which is the
-    // one place focus goes back to the card (the page is no longer inert by then).
-    <dialog
-      ref={ref}
-      aria-label={video.title}
-      onClose={onClose}
-      onClick={(e) => e.target === e.currentTarget && closeDialog()}
-      className="m-auto max-h-none max-w-none bg-transparent p-4 backdrop:bg-ink/90 md:p-8"
-    >
-      <div
-        className={`relative overflow-hidden rounded-2xl bg-ink ${
-          wide
-            ? "aspect-video w-[min(960px,calc(100vw-2rem),calc((100dvh-4rem)*1.7778))]"
-            : "aspect-[9/16] w-[min(400px,calc(100vw-2rem),calc((100dvh-4rem)*0.5625))]"
-        }`}
-      >
-        {media.type === "video" && (
-          <video
-            src={media.src}
-            poster={media.poster}
-            controls
-            autoPlay
-            playsInline
-            className="h-full w-full object-contain"
-          />
-        )}
-        {media.type === "youtube" && (
-          <iframe
-            src={`https://www.youtube-nocookie.com/embed/${media.id}?autoplay=1`}
-            title={video.title}
-            allow="autoplay; encrypted-media; picture-in-picture"
-            allowFullScreen
-            className="h-full w-full"
-          />
-        )}
-        {media.type === "images" && (
-          <Image src={media.srcs[0]} alt={video.title} fill sizes={wide ? "960px" : "400px"} className="object-contain" />
-        )}
-        <button
-          type="button"
-          onClick={closeDialog}
-          className="absolute right-3 top-3 grid size-11 place-items-center rounded-full bg-ink/60 text-paper focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
-        >
-          <svg viewBox="0 0 12 12" className="size-3" aria-hidden="true">
-            <path d="M2 2l8 8M10 2l-8 8" stroke="currentColor" strokeWidth="1.6" />
-          </svg>
-          <span className="sr-only">Close</span>
-        </button>
-      </div>
-    </dialog>
+    <VideoPlayer title={video.title} wide={wide} onClose={onClose}>
+      {media.type === "video" && (
+        <video
+          src={media.src}
+          poster={media.poster}
+          controls
+          autoPlay
+          playsInline
+          className="h-full w-full object-contain"
+        />
+      )}
+      {media.type === "youtube" && (
+        <iframe
+          src={`https://www.youtube-nocookie.com/embed/${media.id}?autoplay=1`}
+          title={video.title}
+          allow="autoplay; encrypted-media; picture-in-picture"
+          allowFullScreen
+          className="h-full w-full"
+        />
+      )}
+      {media.type === "images" && (
+        <Image src={media.srcs[0]} alt={video.title} fill sizes={wide ? "960px" : "400px"} className="object-contain" />
+      )}
+    </VideoPlayer>
   );
 }
