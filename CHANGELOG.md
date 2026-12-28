@@ -31,6 +31,11 @@ Not tagged yet.
   clips them. Check for this with `documentElement.scrollWidth` against `clientWidth`: on phones `innerWidth` grows too.
 
 ### Changed
+- **Video edits are big and play by themselves.** The small mosaic was mostly grey samples that played nothing. Now the
+  wide video takes the whole row and the tall ones sit side by side, each playing silently while it is on screen (on
+  phones too), with "Play with sound" on it and its length underneath. The shorts have their sound back: the copies on
+  the site had none. "This is Malolos" (20 seconds, from `discover-malolos-hype-16x9.mp4`) takes the place of the two
+  samples. Hover previews are gone; a video no longer needs a mouse to move.
 - **The demo reels are sharp and smooth.** The first copies were squeezed to 720p, 30 frames and under 1.2 Mbps, so
   they looked soft, broke into blocks when the page scrolled and stuttered. New copies from the originals: 1920x1080
   for PC, 1080x1920 for phones (EarthBloom's is 720x1280, the size of its original), and 60 frames a second where the

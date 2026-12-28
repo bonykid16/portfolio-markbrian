@@ -10,19 +10,20 @@ import type { Project } from "./types";
  */
 export const PROJECTS: Project[] = [
   {
-    id: "sample-promo",
-    title: "Sample promo edit",
+    id: "malolos-promo",
+    title: "This is Malolos",
     track: "video",
-    description: "A 30-second promo cut from raw phone footage.",
-    media: { type: "images", srcs: ["/work/samples/video-1.svg"] },
-    sample: true,
     orientation: "landscape",
+    length: "0:20",
+    description: "A fast promo for the Discover Malolos website.",
+    media: { type: "video", src: "/work/video/malolos-promo.mp4", poster: "/work/video/malolos-promo.jpg" },
   },
   {
     id: "wiper-story",
     title: "The wiper patent",
     track: "animation",
     orientation: "portrait",
+    length: "1:22",
     description:
       "An animated history short about the woman who patented the windshield wiper before cars caught on.",
     media: {
@@ -121,6 +122,7 @@ export const PROJECTS: Project[] = [
     title: "The tomato pill craze",
     track: "animation",
     orientation: "portrait",
+    length: "1:07",
     description: "An animated history short about the 1800s tomato cure sold as medicine.",
     media: {
       type: "video",
@@ -135,15 +137,6 @@ export const PROJECTS: Project[] = [
     description: "A poster for a school event, sized for Facebook and print.",
     media: { type: "images", srcs: ["/work/samples/social-2.svg"] },
     sample: true,
-  },
-  {
-    id: "sample-highlights",
-    title: "Sample event highlights",
-    track: "video",
-    description: "A one-minute highlights video with captions and music.",
-    media: { type: "images", srcs: ["/work/samples/video-2.svg"] },
-    sample: true,
-    orientation: "landscape",
   },
   {
     id: "sample-menu",

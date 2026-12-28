@@ -54,6 +54,7 @@ Buksan ang `content\projects.ts`. Bawat `{ ... }` ay isang project. Ang pagkakas
   track: "animation",                    // animation | video  (ang dalawang ito ang lumalabas sa Video edits)
   client: "Kape ni Juan",                // puwedeng tanggalin
   orientation: "portrait",               // portrait = patayo (9:16), landscape = pahiga (16:9)
+  length: "0:15",                        // haba ng video
   description: "15-second cartoon para sa opening ng café.",
   media: {
     type: "video",
@@ -82,15 +83,19 @@ Kapag pinindot ang card, magbubukas ang player na may controls. Pindutin ang Clo
 },
 ```
 
-### Ayos ng Video edits (mosaic)
+### Ayos ng Video edits
 
 Ilagay ang `orientation` sa bawat video. Kapag wala, itinuturing itong `portrait` (patayo). Dapat tugma ito sa totoong hugis ng video, kung hindi ay mapuputol ang gilid.
 
-Para buo ang mosaic, sundin ang ayos na ito sa listahan: **pahiga, patayo, patayo, pahiga** (`landscape`, `portrait`, `portrait`, `landscape`). Kapag lampas sa apat, inuulit ang parehong ayos. Kung iba ang pagkakasunod-sunod, gagana pa rin ang page pero pantay-pantay na column na lang at hindi na magkakapantay ang taas ng mga tile.
+- **Pahiga** (`landscape`): sakop ang buong lapad, at laging nauuna sa listahan.
+- **Patayo** (`portrait`): dalawa bawat hanay. Kapag may natirang isa, nasa gitna ito.
+- Sa phone, isa-isa ang lahat pababa.
 
-Ang poster ay kapareho ng hugis ng video: mga 1600x900 kung pahiga, 900x1600 kung patayo.
+Isulat ang haba sa `length`, halimbawa `length: "0:45",`. Lalabas ito sa tabi ng pamagat.
 
-**Hover preview:** kapag itinapat ang mouse sa tile (o na-focus gamit ang keyboard), tutugtog ang video nang walang tunog. **MP4** na nasa site lang (`type: "video"`) ang may ganito. Ang YouTube at larawan ay poster lang. Wala ring preview sa phone o kapag naka-"reduce motion" ang device.
+Kusang tumutugtog ang **MP4** nang walang tunog kapag natapat sa screen. Kapag pinindot, bubukas ang player na **may tunog**, kaya siguraduhing may tunog ang file. Ang YouTube ay poster lang hanggang pindutin. Kapag naka-"reduce motion" o Data Saver ang device, poster lang ang makikita.
+
+Ang video at poster ay dapat magkapareho ng hugis: 1920x1080 kung pahiga, 1080x1920 kung patayo. Panatilihing mas maliit sa **35 MB** ang bawat video.
 
 **Website:**
 

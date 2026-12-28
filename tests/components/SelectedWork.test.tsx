@@ -169,12 +169,12 @@ test("video edits and animated shorts get tiles with a title, and samples are ba
 
 test("clicking a video opens it in a player that closes again", async () => {
   render(<SelectedWork projects={[reel]} />);
-  await userEvent.click(screen.getByRole("button", { name: "Play Reel A" }));
+  await userEvent.click(screen.getByRole("button", { name: "Play with sound: Reel A" }));
   const player = screen.getByRole("dialog", { name: "Reel A" });
   expect(player.querySelector("video")?.getAttribute("src")).toBe("/a.mp4");
   await userEvent.click(within(player).getByRole("button", { name: "Close" }));
   expect(screen.queryByRole("dialog")).toBeNull();
-  expect(screen.getByRole("button", { name: "Play Reel A" })).toHaveFocus();
+  expect(screen.getByRole("button", { name: "Play with sound: Reel A" })).toHaveFocus();
 });
 
 test("a test project says it is not hosted, never the sample address", () => {

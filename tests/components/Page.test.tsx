@@ -98,12 +98,14 @@ test("rise sits on blocks only: never a whole section, never nested, not the her
 
 test("each work card rises, the second of a pair a little later", () => {
   const { container } = render(<Home />);
-  for (const id of ["websites-heading", "videos-heading"]) {
+  // The first video is wide and has its own row, so there the pair is the second and the third.
+  const isLate = { "websites-heading": (i: number) => i % 2 === 1, "videos-heading": (i: number) => i === 2 };
+  for (const id of ["websites-heading", "videos-heading"] as const) {
     const cards = Array.from(container.querySelectorAll(`ul[aria-labelledby="${id}"] > li`));
     expect(cards.length).toBeGreaterThan(1);
     cards.forEach((card, i) => {
       expect(card.classList.contains("rise"), `${id} card ${i + 1}`).toBe(true);
-      expect(card.classList.contains("rise-late"), `${id} card ${i + 1}`).toBe(i % 2 === 1);
+      expect(card.classList.contains("rise-late"), `${id} card ${i + 1}`).toBe(isLate[id](i));
     });
   }
 });

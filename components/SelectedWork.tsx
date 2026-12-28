@@ -18,7 +18,7 @@ const buttonClass =
 const primaryClass = `btn-slide ${buttonClass} bg-ink text-paper`;
 const secondaryClass = `${buttonClass} border border-ink bg-paper text-ink motion-safe:transition-colors hover:text-paper focus-visible:text-paper`;
 
-/** The website and video projects again, below the hero: browser windows, then the video mosaic. */
+/** The website and video projects again, below the hero: browser windows, then the big videos. */
 export function SelectedWork({ projects = PROJECTS }: { projects?: Project[] }) {
   const sites = projects.filter(isSite);
   const videos = projects.filter(isVideoWork);

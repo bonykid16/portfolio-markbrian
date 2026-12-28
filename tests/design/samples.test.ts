@@ -10,8 +10,8 @@ const greyFiles = files.filter((name) => !WEB_SAMPLE.test(name));
 const webFiles = files.filter((name) => WEB_SAMPLE.test(name));
 
 describe("sample placeholder images", () => {
-  it("has all twelve samples", () => {
-    expect(files.length).toBeGreaterThanOrEqual(12);
+  it("has all ten samples (the video edits show only real work)", () => {
+    expect(files.length).toBeGreaterThanOrEqual(10);
   });
 
   it("still has the website samples", () => {

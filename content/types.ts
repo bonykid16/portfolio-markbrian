@@ -37,6 +37,8 @@ export type Project = {
   testProject?: boolean;
   /** Video edits and animated shorts only: the shape of the video. Portrait when left out. */
   orientation?: Orientation;
+  /** Video edits and animated shorts only: how long it runs, e.g. "1:23". */
+  length?: string;
 };
 
 export type SocialPlatform = "facebook" | "instagram" | "tiktok" | "youtube" | "linkedin";

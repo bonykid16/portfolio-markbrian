@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { act, fireEvent, render, screen } from "@testing-library/react";
+import { fireEvent, render, screen, within } from "@testing-library/react";
 import { vi } from "vitest";
 import { VideoEdits } from "@/components/VideoEdits";
 import { PROJECTS } from "@/content/projects";
@@ -43,7 +43,7 @@ afterEach(() => {
 /** Open the player and record whether the card gets focus while the dialog is still open (inert page). */
 function openPlayer() {
   render(<VideoEdits videos={[reel]} />);
-  const card = screen.getByRole("button", { name: "Play Reel A" });
+  const card = screen.getByRole("button", { name: "Play with sound: Reel A" });
   const focusWhileOpen: boolean[] = [];
   const realFocus = card.focus.bind(card);
   card.focus = (options?: FocusOptions) => {
@@ -108,109 +108,107 @@ const tall = (id: string, extra: Partial<Project> = {}): Project => ({
   ...extra,
 });
 
-const PATTERN = [wide("a", { sample: true }), tall("b"), tall("c"), wide("d")];
+const photo = (id: string): Project => wide(id, { sample: true });
+const clip = (id: string): Project => wide(id, { media: { type: "video", src: `/${id}.mp4`, poster: `/${id}.jpg` } });
 
-function mosaic(videos: Project[] = PATTERN) {
+function gallery(videos: Project[]) {
   const { container } = render(<VideoEdits videos={videos} />);
-  const grid = screen.getByRole("list", { name: "Video edits" });
-  const items = Array.from(grid.children) as HTMLElement[];
-  const media = items.map((li) => li.querySelector("img")!.parentElement as HTMLElement);
-  return { container, grid, items, media };
+  const list = screen.getByRole("list", { name: "Video edits" });
+  return { container, list, items: Array.from(list.children) as HTMLElement[] };
 }
 
-const classes = (el: Element) => el.className.split(/\s+/);
+describe("the big videos", () => {
+  test("a wide video takes the whole row; two tall ones sit side by side, meeting in the middle", () => {
+    const { list, items } = gallery([clip("a"), tall("b"), tall("c")]);
+    expect(list).toHaveClass("grid", "grid-cols-1", "md:grid-cols-2");
+    expect(items[0]).toHaveClass("md:col-span-2");
+    expect(items[1]).toHaveClass("md:justify-self-end");
+    expect(items[2]).toHaveClass("md:justify-self-start");
+    expect(items[1]).not.toHaveClass("md:col-span-2");
+  });
 
-describe("frameless mosaic", () => {
-  test("has no phone bezel or notch: each tile is one plain bordered box", () => {
-    const { container, media } = mosaic();
-    expect(container.innerHTML).not.toMatch(/rounded-\[1\.75rem\]|rounded-\[1\.25rem\]/);
-    expect(container.querySelector(".w-12.h-1")).toBeNull();
-    for (const box of media) {
-      expect(classes(box)).toEqual(
-        expect.arrayContaining(["rounded-xl", "overflow-hidden", "border", "border-line", "bg-surface"]),
-      );
+  test("wide videos come first, so no row is left half empty", () => {
+    const { items } = gallery([tall("b"), clip("a"), tall("c")]);
+    expect(items.map((li) => li.querySelector("video")!.getAttribute("src"))).toEqual(["/a.mp4", "/b.mp4", "/c.mp4"]);
+  });
+
+  test("a tall video with no partner sits in the middle", () => {
+    const { items } = gallery([tall("b"), tall("c"), tall("d")]);
+    expect(items[2]).toHaveClass("md:col-span-2", "md:justify-self-center");
+  });
+
+  test("each video keeps its own shape, and one without an orientation is tall", () => {
+    const { items } = gallery([clip("a"), tall("b", { orientation: undefined })]);
+    expect(items[0].querySelector("video")).toHaveClass("aspect-video");
+    expect(items[1].querySelector("video")).toHaveClass("aspect-[9/16]");
+  });
+
+  test("the title, length and description are under the video, outside the button", () => {
+    const { items } = gallery([tall("b", { length: "1:23" })]);
+    const button = within(items[0]).getByRole("button");
+    for (const text of ["Tall b", "1:23", "A cartoon."]) {
+      const el = within(items[0]).getByText(text);
+      expect(button.contains(el)).toBe(false);
+      expect(button.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     }
   });
 
-  test("the media box keeps the video's own shape and the poster fills it", () => {
-    const { media } = mosaic();
-    expect(media.map((box) => classes(box).includes("aspect-video"))).toEqual([true, false, false, true]);
-    expect(media.map((box) => classes(box).includes("aspect-[9/16]"))).toEqual([false, true, true, false]);
-    for (const box of media) expect(classes(box.querySelector("img")!)).toContain("object-cover");
+  test("the button says it plays with sound, in words a visitor can see", () => {
+    const { items } = gallery([tall("b")]);
+    const button = within(items[0]).getByRole("button", { name: "Play with sound: Tall b" });
+    expect(within(button).getByText("Play with sound").parentElement).toHaveClass("min-h-11");
   });
 
-  test("an entry without an orientation is treated as portrait", () => {
-    const { media } = mosaic([tall("x", { orientation: undefined })]);
-    expect(classes(media[0])).toContain("aspect-[9/16]");
-  });
-
-  test("wide, tall, tall, wide makes one three-column grid from md and two columns below", () => {
-    const { container, grid, items } = mosaic();
-    expect(container.querySelectorAll("ul")).toHaveLength(1);
-    expect(classes(grid)).toEqual(
-      expect.arrayContaining(["grid", "grid-cols-2", "gap-3", "md:grid-cols-[81fr_175fr_81fr]"]),
-    );
-    expect(items.map((li) => classes(li).includes("col-span-2"))).toEqual([true, false, false, true]);
-  });
-
-  test("the pattern repeats past four, and a partial last group still counts", () => {
-    const { grid } = mosaic([...PATTERN, wide("e"), tall("f")]);
-    expect(classes(grid)).toContain("md:grid-cols-[81fr_175fr_81fr]");
-  });
-
-  test("entries out of the pattern fall back to equal columns so no tile is stretched", () => {
-    const { grid, items } = mosaic([tall("a"), tall("b"), wide("c")]);
-    expect(classes(grid)).toContain("md:grid-cols-4");
-    expect(classes(grid)).toContain("items-start");
-    expect(classes(grid)).not.toContain("md:grid-cols-[81fr_175fr_81fr]");
-    expect(items.map((li) => classes(li).includes("col-span-2"))).toEqual([false, false, true]);
-  });
-
-  test("the title and Sample badge sit below the box; the play button sits in its middle", () => {
-    const { items, media } = mosaic();
-    const title = screen.getByText("Wide a");
-    const badge = screen.getByText("Sample");
-    expect(items[0].contains(badge)).toBe(true);
-    for (const label of [title, badge]) {
-      expect(media[0].contains(label)).toBe(false);
-      expect(media[0].compareDocumentPosition(label) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
-    }
-    for (const box of media) {
-      const disc = box.querySelector("svg")!.closest(".rounded-full") as HTMLElement;
-      expect(disc.parentElement!.className).toContain("place-items-center");
-    }
-  });
-
-  test("one rise per tile, the second of each row a little later", () => {
-    const { grid, items } = mosaic();
-    expect(items.every((li) => li.classList.contains("rise"))).toBe(true);
-    expect(grid.querySelector(".rise .rise")).toBeNull();
-    expect(items.map((li) => classes(li).includes("rise-late"))).toEqual([false, true, false, true]);
+  test("a picture in place of a video promises no sound and shows its Sample badge", () => {
+    const { items } = gallery([photo("a")]);
+    expect(items[0].querySelector("video")).toBeNull();
+    expect(within(items[0]).getByRole("button", { name: "Open Wide a" })).toBeInTheDocument();
+    expect(within(items[0]).queryByText("Play with sound")).toBeNull();
+    expect(within(items[0]).getByText("Sample")).toBeInTheDocument();
   });
 
   test("no shadow and no gradient in the section", () => {
-    const { container } = mosaic();
-    expect(container.innerHTML).not.toMatch(/shadow|gradient/);
+    expect(gallery([clip("a"), tall("b")]).container.innerHTML).not.toMatch(/shadow|gradient/);
   });
 
-  test("a wide video opens in a wide player", () => {
-    mosaic();
-    fireEvent.click(screen.getByRole("button", { name: "Play Wide a" }));
-    const box = document.querySelector("dialog")!.firstElementChild!;
-    expect(classes(box)).toContain("aspect-video");
-    expect(classes(box)).not.toContain("aspect-[9/16]");
+  test("a wide video opens in a wide player, with controls and sound", () => {
+    gallery([clip("a")]);
+    fireEvent.click(screen.getByRole("button", { name: "Play with sound: Wide a" }));
+    const dialog = document.querySelector("dialog")!;
+    expect(dialog.firstElementChild).toHaveClass("aspect-video");
+    const video = dialog.querySelector("video")!;
+    expect(video).toHaveAttribute("controls");
+    expect(video.muted).toBe(false);
   });
 });
 
-describe("hover preview", () => {
-  let play: ReturnType<typeof vi.fn>;
-  let pause: ReturnType<typeof vi.fn>;
+describe("silent playback on the page", () => {
+  const play = vi.fn(() => Promise.resolve());
+  const pause = vi.fn();
+  let watchers: { el?: Element; report: (visible: boolean) => void }[];
 
   beforeEach(() => {
-    play = vi.fn(() => Promise.resolve());
-    pause = vi.fn();
+    watchers = [];
+    play.mockClear();
+    pause.mockClear();
     vi.spyOn(HTMLMediaElement.prototype, "play").mockImplementation(play as () => Promise<void>);
     vi.spyOn(HTMLMediaElement.prototype, "pause").mockImplementation(pause as () => void);
+    vi.spyOn(HTMLMediaElement.prototype, "paused", "get").mockReturnValue(false);
+    vi.stubGlobal("matchMedia", (query: string) => ({ media: query, matches: query.includes("no-preference") }));
+    vi.stubGlobal(
+      "IntersectionObserver",
+      class {
+        me: (typeof watchers)[number];
+        constructor(callback: (entries: { isIntersecting: boolean }[]) => void) {
+          this.me = { report: (visible) => callback([{ isIntersecting: visible }]) };
+          watchers.push(this.me);
+        }
+        observe(el: Element) {
+          this.me.el = el;
+        }
+        disconnect() {}
+      },
+    );
   });
 
   afterEach(() => {
@@ -218,121 +216,53 @@ describe("hover preview", () => {
     vi.unstubAllGlobals();
   });
 
-  function setup({ hover = true, reduced = false } = {}) {
-    vi.stubGlobal("matchMedia", (query: string) => ({
-      media: query,
-      matches: query.includes("hover") ? hover : query.includes("reduce") ? reduced : false,
-    }));
-    render(<VideoEdits videos={[tall("b"), wide("a")]} />);
-    const card = screen.getByRole("button", { name: "Play Tall b" });
-    return { card, video: card.querySelector("video") as HTMLVideoElement };
-  }
-  const hoverOn = (el: Element) => act(() => void fireEvent.pointerEnter(el));
-  const hoverOff = (el: Element) => act(() => void fireEvent.pointerLeave(el));
-
-  test("nothing downloads or plays before hover", () => {
-    const { video } = setup();
-    expect(video).toHaveAttribute("src", "/b.mp4");
+  test("a video plays muted and looped by itself when it is on screen, on phones too", () => {
+    const { items } = gallery([tall("b")]);
+    const video = items[0].querySelector("video")!;
     expect(video).toHaveAttribute("preload", "none");
-    expect(video.autoplay).toBe(false);
-    expect(video).toHaveClass("opacity-0");
     expect(play).not.toHaveBeenCalled();
-  });
-
-  test("plays muted, looped and inline over the poster, then returns to the poster", () => {
-    const { card, video } = setup();
-    hoverOn(card);
+    watchers.find((w) => w.el === video)!.report(true);
     expect(play).toHaveBeenCalledTimes(1);
     expect(video.muted).toBe(true);
     expect(video.loop).toBe(true);
-    expect(video).toHaveAttribute("playsinline");
-    expect(video).toHaveClass("opacity-100");
-    hoverOff(card);
-    expect(pause).toHaveBeenCalled();
-    expect(video).toHaveClass("opacity-0");
   });
 
-  test("keyboard focus on the tile previews too, and blur stops it", () => {
-    const { card, video } = setup();
-    card.matches = () => true;
-    act(() => card.focus());
+  test("while the player is open the videos on the page are paused, and none starts", () => {
+    const { items } = gallery([tall("b")]);
+    const video = items[0].querySelector("video")!;
+    watchers.find((w) => w.el === video)!.report(true);
+    play.mockClear();
+    fireEvent.click(within(items[0]).getByRole("button"));
+    expect(pause.mock.contexts).toContain(video);
+    expect(play).not.toHaveBeenCalled();
+    fireEvent.click(screen.getByRole("button", { name: "Close" }));
+    const again = watchers.filter((w) => w.el === video);
+    expect(again.length).toBeGreaterThan(1);
+    again.at(-1)!.report(true);
     expect(play).toHaveBeenCalledTimes(1);
-    act(() => card.blur());
-    expect(pause).toHaveBeenCalled();
-    expect(video).toHaveClass("opacity-0");
-  });
-
-  test("focus that is not from the keyboard does not preview", () => {
-    const { card } = setup();
-    card.matches = () => false;
-    act(() => card.focus());
-    expect(play).not.toHaveBeenCalled();
-  });
-
-  test.each([
-    ["on a touch screen", { hover: false }],
-    ["with reduced motion", { reduced: true }],
-  ])("never plays %s", (_, options) => {
-    const { card } = setup(options);
-    card.matches = () => true;
-    hoverOn(card);
-    act(() => card.focus());
-    expect(play).not.toHaveBeenCalled();
-  });
-
-  test("a refused play() is swallowed", async () => {
-    const refused = Promise.reject(new Error("NotAllowedError"));
-    const caught = vi.spyOn(refused, "catch");
-    play.mockReturnValue(refused);
-    const { card } = setup();
-    hoverOn(card);
-    expect(caught).toHaveBeenCalled();
-    await act(async () => {});
-  });
-
-  test("opening the player stops the preview", () => {
-    const { card, video } = setup();
-    hoverOn(card);
-    pause.mockClear();
-    act(() => void fireEvent.click(card));
-    expect(pause).toHaveBeenCalled();
-    expect(video).toHaveClass("opacity-0");
-    expect(document.querySelector("dialog video")).not.toBeNull();
-  });
-
-  test("a tile without a video file keeps its poster", () => {
-    setup();
-    const still = screen.getByRole("button", { name: "Play Wide a" });
-    expect(still.querySelector("video")).toBeNull();
-    hoverOn(still);
-    expect(play).not.toHaveBeenCalled();
   });
 });
 
 describe("the video entries in content", () => {
   const entries = PROJECTS.filter(isVideoWork);
-  const posterOf = ({ media }: Project) =>
-    media.type === "images" ? media.srcs[0] : media.type === "site" ? "" : (media.poster ?? "");
 
-  test("four entries in the order wide, tall, tall, wide", () => {
-    expect(entries.map((p) => p.orientation)).toEqual(["landscape", "portrait", "portrait", "landscape"]);
-  });
-
-  test("the two real shorts are portrait and the placeholders are marked as samples", () => {
-    expect(entries.map((p) => [p.id, Boolean(p.sample)])).toEqual([
-      ["sample-promo", true],
-      ["wiper-story", false],
-      ["tomato-pill", false],
-      ["sample-highlights", true],
+  test("only real work: no grey samples", () => {
+    expect(entries.map((p) => [p.id, p.orientation])).toEqual([
+      ["malolos-promo", "landscape"],
+      ["wiper-story", "portrait"],
+      ["tomato-pill", "portrait"],
     ]);
+    expect(entries.some((p) => p.sample)).toBe(false);
   });
 
-  test("sample posters are drawn in the entry's shape and say Sample", () => {
-    for (const entry of entries.filter((p) => p.sample)) {
-      const svg = readFileSync(join(process.cwd(), "public", posterOf(entry)), "utf8");
-      const box = entry.orientation === "landscape" ? "0 0 1600 900" : "0 0 900 1600";
-      expect(svg, entry.id).toContain(`viewBox="${box}"`);
-      expect(svg, entry.id).toContain(">Sample<");
+  test("every video has a length, a poster, and sound to go with its button", () => {
+    for (const { id, length, media } of entries) {
+      if (media.type !== "video") throw new Error(`${id} is not a video`);
+      expect(length, id).toMatch(/^\d+:\d\d$/);
+      const file = readFileSync(join(process.cwd(), "public", media.src));
+      expect(file.includes("mp4a"), `${id} has a sound track`).toBe(true);
+      expect(file.length, id).toBeLessThan(35 * 1024 * 1024);
+      expect(readFileSync(join(process.cwd(), "public", media.poster!)).length, id).toBeGreaterThan(1000);
     }
   });
 });

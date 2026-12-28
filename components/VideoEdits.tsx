@@ -2,14 +2,13 @@
 
 import Image from "next/image";
 import { useRef, useState } from "react";
+import { ReelVideo } from "@/components/ReelVideo";
 import { VideoPlayer } from "@/components/VideoPlayer";
 import { SITE } from "@/content/site";
 import type { Orientation, Project } from "@/content/types";
 
-/** The order the mosaic is drawn for: wide, tall, tall, wide, then the same again. */
-const PATTERN: Orientation[] = ["landscape", "portrait", "portrait", "landscape"];
-
 const orientationOf = (p: Project): Orientation => p.orientation ?? "portrait";
+const isWide = (p: Project) => orientationOf(p) === "landscape";
 
 function posterOf(p: Project) {
   const { media } = p;
@@ -19,23 +18,31 @@ function posterOf(p: Project) {
   return undefined;
 }
 
-/** A mosaic of video edits and animated shorts; a tile opens its video in a player. */
+/** Where a video sits from `md` up: wide ones take the row, tall ones pair up and meet in the middle. */
+function placeOf(tallIndex: number, tallCount: number) {
+  if (tallIndex < 0) return "md:col-span-2";
+  if (tallIndex % 2) return "md:max-w-[380px] md:justify-self-start";
+  if (tallIndex === tallCount - 1) return "md:max-w-[380px] md:col-span-2 md:justify-self-center";
+  return "md:max-w-[380px] md:justify-self-end";
+}
+
+/** Big videos that play silently on the page while they are on screen; pressing one opens it with sound. */
 export function VideoEdits({ videos }: { videos: Project[] }) {
   const [open, setOpen] = useState<Project | null>(null);
   const trigger = useRef<HTMLButtonElement | null>(null);
 
   function close() {
     setOpen(null);
-    // Back to the tile that opened it, so keyboard users keep their place.
+    // Back to the video that opened it, so keyboard users keep their place.
     trigger.current?.focus();
   }
 
-  // The columns 81fr 175fr 81fr give a 16:9 tile and a 9:16 tile the same height, but only when the
-  // shapes come in the pattern's order. Any other order gets equal columns, so nothing is stretched.
-  const mosaic = videos.every((v, i) => orientationOf(v) === PATTERN[i % PATTERN.length]);
+  // Wide ones first, so a wide video never leaves half a row empty beside a tall one.
+  const tall = videos.filter((v) => !isWide(v));
+  const ordered = [...videos.filter(isWide), ...tall];
 
   return (
-    <div className="mt-16">
+    <div className="mt-24">
       <h3
         id="videos-heading"
         className="rise text-center text-2xl font-semibold leading-[1.2] tracking-[-0.02em]"
@@ -44,15 +51,18 @@ export function VideoEdits({ videos }: { videos: Project[] }) {
       </h3>
       <ul
         aria-labelledby="videos-heading"
-        className={`mx-auto mt-8 grid max-w-3xl grid-cols-2 gap-3 ${mosaic ? "md:grid-cols-[81fr_175fr_81fr]" : "items-start md:grid-cols-4"}`}
+        className="mt-8 grid grid-cols-1 gap-y-12 md:grid-cols-2 md:gap-x-8 md:gap-y-16"
       >
-        {videos.map((video, i) => {
-          const span = orientationOf(video) === "landscape" ? "col-span-2" : "col-span-1";
+        {ordered.map((video) => {
+          const tallIndex = tall.indexOf(video);
           return (
-            <li key={video.id} className={`${i % 2 ? "rise rise-late" : "rise"} min-w-0 ${span}`}>
-              <Tile
+            <li
+              key={video.id}
+              className={`rise w-full min-w-0 ${tallIndex % 2 === 1 ? "rise-late " : ""}${placeOf(tallIndex, tall.length)}`}
+            >
+              <VideoCard
                 video={video}
-                fill={mosaic}
+                hold={open !== null}
                 onOpen={(button) => {
                   trigger.current = button;
                   setOpen(video);
@@ -67,120 +77,72 @@ export function VideoEdits({ videos }: { videos: Project[] }) {
   );
 }
 
-/** Hover previews are for mouse users who have not asked for less motion. */
-function canPreview() {
-  return (
-    typeof window.matchMedia === "function" &&
-    window.matchMedia("(hover: hover)").matches &&
-    !window.matchMedia("(prefers-reduced-motion: reduce)").matches
-  );
-}
-
-/** True when focus came from the keyboard; a click or a closing player should not start a preview. */
-function focusedByKeyboard(el: Element) {
-  try {
-    return el.matches(":focus-visible");
-  } catch {
-    return true;
-  }
-}
-
-function Tile({
+function VideoCard({
   video,
-  fill,
+  hold,
   onOpen,
 }: {
   video: Project;
-  /** Let the box take up the few pixels the grid gap leaves between a wide and a tall tile. */
-  fill: boolean;
+  /** True while the player is open: nothing plays behind it. */
+  hold: boolean;
   onOpen: (button: HTMLButtonElement) => void;
 }) {
-  const player = useRef<HTMLVideoElement>(null);
-  const [previewing, setPreviewing] = useState(false);
-  const poster = posterOf(video);
-  const wide = orientationOf(video) === "landscape";
   const { media } = video;
-
-  function startPreview() {
-    const el = player.current;
-    if (!el || !canPreview()) return;
-    // Set on the element too: browsers only allow unprompted playback when it is muted.
-    el.muted = true;
-    setPreviewing(true);
-    // A refused or interrupted play() just leaves the poster showing.
-    el.play()?.catch(() => {});
-  }
-
-  function stopPreview() {
-    const el = player.current;
-    if (!el) return;
-    el.pause();
-    el.currentTime = 0;
-    setPreviewing(false);
-  }
+  const poster = posterOf(video);
+  const shape = `${isWide(video) ? "aspect-video" : "aspect-[9/16]"} w-full`;
+  const plays = media.type !== "images";
 
   return (
-    <button
-      type="button"
-      onClick={(e) => {
-        stopPreview();
-        onOpen(e.currentTarget);
-      }}
-      onPointerEnter={startPreview}
-      onPointerLeave={stopPreview}
-      onFocus={(e) => focusedByKeyboard(e.currentTarget) && startPreview()}
-      onBlur={stopPreview}
-      aria-label={`Play ${video.title}`}
-      className="flex h-full w-full flex-col rounded-xl text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
-    >
-      <span
-        className={`relative block w-full overflow-hidden rounded-xl border border-line bg-surface ${wide ? "aspect-video" : "aspect-[9/16]"} ${fill ? "md:flex-1" : ""}`}
+    <>
+      <button
+        type="button"
+        onClick={(e) => onOpen(e.currentTarget)}
+        aria-label={`${plays ? "Play with sound:" : "Open"} ${video.title}`}
+        className="relative block w-full overflow-hidden rounded-xl bg-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
       >
-        {poster && (
-          <Image
-            src={poster}
-            alt=""
-            fill
-            sizes={wide ? "(max-width: 768px) 100vw, 55rem" : "(max-width: 768px) 50vw, 18rem"}
-            className="object-cover"
-          />
-        )}
-        {media.type === "video" && (
-          <video
-            ref={player}
-            src={media.src}
-            preload="none"
-            muted
-            loop
-            playsInline
-            aria-hidden="true"
-            tabIndex={-1}
-            className={`absolute inset-0 h-full w-full object-cover ${previewing ? "opacity-100" : "opacity-0"}`}
-          />
-        )}
-        <span className="absolute inset-0 grid place-items-center">
-          <span className="grid size-12 place-items-center rounded-full bg-ink/60 text-paper">
-            <svg viewBox="0 0 16 16" className="ml-0.5 size-4" aria-hidden="true">
-              <path d="M4 2.5v11l9-5.5z" fill="currentColor" />
-            </svg>
+        {media.type === "video" ? (
+          <ReelVideo src={media.src} poster={media.poster} className={shape} hold={hold} />
+        ) : (
+          <span className={`relative block ${shape}`}>
+            {poster && (
+              <Image
+                src={poster}
+                alt=""
+                fill
+                sizes={isWide(video) ? "(max-width: 768px) 100vw, 60rem" : "(max-width: 768px) 100vw, 24rem"}
+                className="object-cover"
+              />
+            )}
           </span>
-        </span>
-      </span>
-      <span className="flex items-center justify-center gap-2 px-1 py-3">
-        <span className="text-center text-base font-semibold text-balance">{video.title}</span>
-        {video.sample && (
+        )}
+        {plays && (
+          <span className="absolute bottom-3 right-3 inline-flex min-h-11 items-center gap-2 rounded-full bg-ink/80 px-4 text-sm font-medium text-paper">
+            <svg viewBox="0 0 16 16" className="size-4" aria-hidden="true">
+              <path d="M2 6v4h2.5L8 13V3L4.5 6z" fill="currentColor" />
+              <path d="M10.5 5.5a3.5 3.5 0 0 1 0 5M12.5 3.5a6.4 6.4 0 0 1 0 9" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
+            </svg>
+            <span>Play with sound</span>
+          </span>
+        )}
+      </button>
+      <div className="mt-4 flex items-baseline justify-between gap-4">
+        <h4 className="text-[17px] font-semibold leading-[1.4]">{video.title}</h4>
+        {video.sample ? (
           <span className="shrink-0 rounded-full border border-line bg-paper px-2.5 py-0.5 text-xs font-medium text-ink">
             Sample
           </span>
+        ) : (
+          video.length && <span className="shrink-0 text-[15px] tabular-nums text-muted">{video.length}</span>
         )}
-      </span>
-    </button>
+      </div>
+      <p className="mt-1 max-w-[60ch] text-[15px] leading-[1.6] text-muted">{video.description}</p>
+    </>
   );
 }
 
 function Player({ video, onClose }: { video: Project; onClose: () => void }) {
   const { media } = video;
-  const wide = orientationOf(video) === "landscape";
+  const wide = isWide(video);
   return (
     <VideoPlayer title={video.title} wide={wide} onClose={onClose}>
       {media.type === "video" && (
